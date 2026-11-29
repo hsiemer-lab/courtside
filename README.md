@@ -13,4 +13,4 @@ Phase 0 – Datenquellen-Spike.
 
 ## Secrets
 
-API-Keys gehören in `Secrets.xcconfig` (nicht eingecheckt, siehe `.gitignore`). Vorlage: `Secrets.example.xcconfig` ..
+API-Keys gehören in `Secrets.xcconfig` (nicht eingecheckt, siehe `.gitignore`). Vorlage: `Secrets.example.xcconfig`.
