@@ -190,7 +190,7 @@ final class PlaceAddressResolver {
 /// for "Basketball" (on iOS 17 filtered to names containing "basket").
 @MainActor
 final class ApplePlacesSearch {
-    static let sourceName = "Apple Karten"
+    nonisolated static let sourceName = "Apple Karten"
 
     func places(around center: GeoPoint, radiusKm: Double) async throws -> [BasketballPlace] {
         var results: [BasketballPlace] = []
