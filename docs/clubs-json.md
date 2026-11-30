@@ -75,4 +75,4 @@ Recherchiert und eingetragen, Details und Quellen pro Club: [`research/clubs-res
 - Widersprüchliche Quellen: Gießen (Karl-Reuter-Weg 3 laut Club, Otto-Behagel-Straße laut Liga), Bayreuth (PLZ 95448 statt 95444), Herne (KISEC-Arena laut Club, H2K-Arena laut Liga), Oldenburg (Europaplatz 12 ist die Adresse des Hallenbetreibers).
 - Ungenaue Koordinaten: RheinStars Köln (OSM-Treffer im Motorworld-Komplex), BG Göttingen (nur Straße „Schützenplatz“, keine Hausnummer).
 - Kein Ticket-Link: Herner TC.
-- News-Feeds: 21 Clubs haben einen geprüften RSS-Feed; der Rest bekommt in Phase 5 den Link „News auf der Club-Website“.
+- News-Feeds: 22 Clubs haben einen geprüften RSS-Feed (MBC und halfit Lions teilen sich einen); der Rest bekommt in Phase 5 den Link „News auf der Club-Website“.
