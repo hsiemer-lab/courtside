@@ -36,7 +36,14 @@ struct GameDetailView: View {
 
         return List {
             Section {
-                GameHeader(game: game, homeName: homeName, awayName: awayName, leagueName: context.staticData.league(game.league)?.shortName)
+                GameHeader(
+                    game: game,
+                    homeName: homeName,
+                    awayName: awayName,
+                    homeClub: homeClub,
+                    awayClub: context.staticData.club(game.awayClubId),
+                    leagueName: context.staticData.league(game.league)?.shortName
+                )
             }
 
             if !game.periodScores.isEmpty {
@@ -127,6 +134,8 @@ private struct GameHeader: View {
     let game: Game
     let homeName: String
     let awayName: String
+    let homeClub: Club?
+    let awayClub: Club?
     let leagueName: String?
 
     var body: some View {
@@ -143,16 +152,10 @@ private struct GameHeader: View {
             .foregroundStyle(.secondary)
 
             HStack(alignment: .center, spacing: 8) {
-                Text(homeName)
-                    .font(.headline)
-                    .multilineTextAlignment(.center)
-                    .frame(maxWidth: .infinity)
+                teamColumn(club: homeClub, name: homeName)
                 centerPiece
                     .frame(minWidth: 110)
-                Text(awayName)
-                    .font(.headline)
-                    .multilineTextAlignment(.center)
-                    .frame(maxWidth: .infinity)
+                teamColumn(club: awayClub, name: awayName)
             }
 
             HStack(spacing: 6) {
@@ -170,6 +173,16 @@ private struct GameHeader: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, 8)
         .accessibilityElement(children: .combine)
+    }
+
+    private func teamColumn(club: Club?, name: String) -> some View {
+        VStack(spacing: 6) {
+            ClubLogo(club: club, fallbackName: name, size: 64)
+            Text(name)
+                .font(.headline)
+                .multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity)
     }
 
     @ViewBuilder

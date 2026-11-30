@@ -27,12 +27,15 @@ public struct League: Identifiable, Codable, Sendable, Hashable {
     public let shortName: String
     public let gender: Gender
     public let season: String
+    /// Name of the logo in the app's asset catalog.
+    public let logoAsset: String?
 
-    public init(id: LeagueID, name: String, shortName: String, gender: Gender, season: String) {
+    public init(id: LeagueID, name: String, shortName: String, gender: Gender, season: String, logoAsset: String? = nil) {
         self.id = id
         self.name = name
         self.shortName = shortName
         self.gender = gender
         self.season = season
+        self.logoAsset = logoAsset
     }
 }

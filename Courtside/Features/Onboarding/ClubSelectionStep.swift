@@ -61,7 +61,8 @@ private struct ClubRow: View {
 
     var body: some View {
         Button(action: action) {
-            HStack {
+            HStack(spacing: 12) {
+                ClubLogo(club: club, size: 36)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(club.name)
                     if let city {

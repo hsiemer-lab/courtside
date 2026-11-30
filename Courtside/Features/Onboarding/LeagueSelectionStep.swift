@@ -33,13 +33,7 @@ private struct LeagueCard: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 16) {
-                // Neutral badge instead of league logos (trademarks, see PLAN.md § 8).
-                Text(league.shortName)
-                    .font(.headline)
-                    .minimumScaleFactor(0.6)
-                    .lineLimit(1)
-                    .frame(width: 56, height: 56)
-                    .background(Circle().fill(.tint.opacity(0.15)))
+                LeagueLogo(league: league, size: 56)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(league.name)
                         .font(.headline)

@@ -27,6 +27,18 @@ struct ClubsJSONTests {
         }
     }
 
+    @Test func everyLogoAssetExists() {
+        let logos = Fixtures.bundledClubsJSONURL
+            .deletingLastPathComponent()
+            .appendingPathComponent("Assets.xcassets/Logos")
+        let names = data.leagues.compactMap(\.logoAsset) + data.clubs.compactMap(\.logoAsset)
+        #expect(!names.isEmpty)
+        for name in names {
+            let image = logos.appendingPathComponent("\(name).imageset/\(name).png")
+            #expect(FileManager.default.fileExists(atPath: image.path), "missing logo \(name)")
+        }
+    }
+
     @Test func reportOpenTodos() {
         // Not a failure: shows how much master data is still missing.
         print("clubs.json: \(data.clubs.count) Clubs, \(data.openTodoCount) offene todo-Einträge")

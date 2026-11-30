@@ -33,11 +33,14 @@ struct LeaguesView: View {
 
     private func leagueRow(_ league: League) -> some View {
         NavigationLink(value: Route.league(league.id)) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(league.name)
-                Text("\(league.gender.label) · \(context.staticData.clubs(in: league.id).count) Clubs")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+            HStack(spacing: 12) {
+                LeagueLogo(league: league, size: 44)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(league.name)
+                    Text("\(league.gender.label) · \(context.staticData.clubs(in: league.id).count) Clubs")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
             }
         }
     }
@@ -175,6 +178,7 @@ struct LeagueDetailView: View {
         let club = context.staticData.club(row.clubId)
         return StandingRowView(
             row: row,
+            club: club,
             name: club?.displayShortName ?? row.teamName,
             isFavorite: context.isFavorite(row.clubId)
         )
@@ -190,12 +194,15 @@ struct LeagueDetailView: View {
             }
             ForEach(clubs) { club in
                 NavigationLink(value: Route.club(club.id)) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(club.name)
-                        if let city = context.staticData.venue(for: club)?.city {
-                            Text(city)
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
+                    HStack(spacing: 12) {
+                        ClubLogo(club: club, size: 32)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(club.name)
+                            if let city = context.staticData.venue(for: club)?.city {
+                                Text(city)
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
                         }
                     }
                 }
@@ -223,7 +230,7 @@ private struct StandingHeader: View {
     var body: some View {
         HStack(spacing: 8) {
             Text("Pl.").frame(width: 28, alignment: .trailing)
-            Text("Team")
+            Text("Team").padding(.leading, 28)
             Spacer()
             Text("Sp.").frame(width: 28, alignment: .trailing)
             Text("S:N").frame(width: 48, alignment: .trailing)
@@ -237,12 +244,14 @@ private struct StandingHeader: View {
 
 private struct StandingRowView: View {
     let row: StandingRow
+    let club: Club?
     let name: String
     let isFavorite: Bool
 
     var body: some View {
         HStack(spacing: 8) {
             Text("\(row.position)").frame(width: 28, alignment: .trailing)
+            ClubLogo(club: club, fallbackName: name, size: 20)
             Text(name)
                 .lineLimit(1)
                 .fontWeight(isFavorite ? .semibold : .regular)

@@ -8,28 +8,32 @@
       "name": "easyCredit BBL",
       "shortName": "BBL",
       "gender": "male",
-      "season": "2026-2027"
+      "season": "2026-2027",
+      "logoAsset": "league-bbl"
     },
     {
       "id": "proA",
       "name": "BARMER 2. Basketball Bundesliga ProA",
       "shortName": "ProA",
       "gender": "male",
-      "season": "2026-2027"
+      "season": "2026-2027",
+      "logoAsset": "league-proA"
     },
     {
       "id": "proB",
       "name": "BARMER 2. Basketball Bundesliga ProB",
       "shortName": "ProB",
       "gender": "male",
-      "season": "2026-2027"
+      "season": "2026-2027",
+      "logoAsset": "league-proB"
     },
     {
       "id": "dbbl1",
       "name": "Toyota 1. DBBL",
       "shortName": "DBBL",
       "gender": "female",
-      "season": "2026-2027"
+      "season": "2026-2027",
+      "logoAsset": "league-dbbl1"
     }
   ],
   "clubs": [
@@ -42,7 +46,7 @@
       "website": "https://www.albaberlin.de",
       "ticketURL": "https://www.albaberlin.de/tickets",
       "newsFeedURL": null,
-      "logoAsset": null,
+      "logoAsset": "club-bbl-alba-berlin",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 135416,
@@ -59,7 +63,7 @@
       "website": "https://www.basketball-loewen.de",
       "ticketURL": "https://www.eventimsports.de/ols/basketball-braunschweig",
       "newsFeedURL": "https://www.basketball-loewen.de/feed/",
-      "logoAsset": null,
+      "logoAsset": "club-bbl-braunschweig",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 135418,
@@ -76,7 +80,7 @@
       "website": "https://bamberg.basketball/",
       "ticketURL": "https://www.ticket-onlineshop.com/ols/bamberg/de",
       "newsFeedURL": null,
-      "logoAsset": null,
+      "logoAsset": "club-bbl-bamberg-baskets",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 135420,
@@ -93,7 +97,7 @@
       "website": "https://www.ewe-baskets.de",
       "ticketURL": "https://tickets-ewebaskets.reservix.de/",
       "newsFeedURL": null,
-      "logoAsset": null,
+      "logoAsset": "club-bbl-baskets-oldenburg",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 135423,
@@ -110,7 +114,7 @@
       "website": "https://fcbayern.com/basketball/de",
       "ticketURL": "https://tickets-bb.fcbayern.com/online/index.php?shopid=1",
       "newsFeedURL": null,
-      "logoAsset": null,
+      "logoAsset": "club-bbl-bayern-muenchen-basketball",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 135424,
@@ -127,7 +131,7 @@
       "website": "https://www.wuerzburg-baskets.de",
       "ticketURL": "https://www.eventimsports.de/ols/wuerzburg",
       "newsFeedURL": null,
-      "logoAsset": null,
+      "logoAsset": "club-bbl-s-oliver-wuerzburg",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 135918,
@@ -144,7 +148,7 @@
       "website": "https://www.mhp-riesen-ludwigsburg.de",
       "ticketURL": "https://www.ticket-onlineshop.com/ols/mhp-riesen",
       "newsFeedURL": "https://www.mhp-riesen-ludwigsburg.de/feed/",
-      "logoAsset": null,
+      "logoAsset": "club-bbl-ludwigsburg",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 135427,
@@ -161,7 +165,7 @@
       "website": "https://www.chemnitz99.de/",
       "ticketURL": "https://tickets.chemnitz99.de/",
       "newsFeedURL": null,
-      "logoAsset": null,
+      "logoAsset": "club-bbl-niners-chemnitz",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 140488,
@@ -178,7 +182,7 @@
       "website": "https://www.phoenix-hagen.de/",
       "ticketURL": "https://phoenix-hagen.reservix.de",
       "newsFeedURL": "https://www.phoenix-hagen.de/feed/",
-      "logoAsset": null,
+      "logoAsset": "club-bbl-phoenix-hagen",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 137370,
@@ -195,7 +199,7 @@
       "website": "https://www.rasta-vechta.de/home/",
       "ticketURL": "https://tickets-rastavechta.reservix.de/events",
       "newsFeedURL": null,
-      "logoAsset": null,
+      "logoAsset": "club-bbl-rasta-vechta",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 136335,
@@ -212,7 +216,7 @@
       "website": "https://www.ratiopharmulm.com",
       "ticketURL": "https://tickets.ratiopharmulm.com",
       "newsFeedURL": null,
-      "logoAsset": null,
+      "logoAsset": "club-bbl-ulm",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 135430,
@@ -229,7 +233,7 @@
       "website": "https://seawolves.de/",
       "ticketURL": "https://tickets.seawolves.de",
       "newsFeedURL": "https://seawolves.de/feed/",
-      "logoAsset": null,
+      "logoAsset": "club-bbl-rostock-seawolves",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 144604,
@@ -246,7 +250,7 @@
       "website": "https://www.baskets-jena.de",
       "ticketURL": "https://www.ticket-onlineshop.com/ols/sc-jena/de",
       "newsFeedURL": null,
-      "logoAsset": null,
+      "logoAsset": "club-bbl-science-city-jena",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 135919,
@@ -263,7 +267,7 @@
       "website": "https://www.frankfurt-skyliners.de",
       "ticketURL": "https://skyliners-ticketshop.reservix.de",
       "newsFeedURL": null,
-      "logoAsset": null,
+      "logoAsset": "club-bbl-skyliners-frankfurt",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 135425,
@@ -280,7 +284,7 @@
       "website": "https://syntainics-mbc.de/",
       "ticketURL": "https://mbc-0grc.vivenushop.com",
       "newsFeedURL": "https://syntainics-mbc.de/feed/",
-      "logoAsset": null,
+      "logoAsset": "club-bbl-mitteldeutscher-bc",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 135428,
@@ -297,7 +301,7 @@
       "website": "https://www.telekom-baskets-bonn.de",
       "ticketURL": "https://www.telekom-baskets-bonn.de/tickets",
       "newsFeedURL": null,
-      "logoAsset": null,
+      "logoAsset": "club-bbl-bonn",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 135432,
@@ -314,7 +318,7 @@
       "website": "https://www.hamburgtowers.de/",
       "ticketURL": "https://tickets.hamburgtowers.de",
       "newsFeedURL": "https://www.hamburgtowers.de/feed/",
-      "logoAsset": null,
+      "logoAsset": "club-bbl-hamburg-towers",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 137288,
@@ -331,7 +335,7 @@
       "website": "https://www.vetconceptgladiators.de",
       "ticketURL": "https://www.vetconceptgladiators.de/ticketshop",
       "newsFeedURL": "https://www.vetconceptgladiators.de/feed/",
-      "logoAsset": null,
+      "logoAsset": "club-bbl-gladiators-trier",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 137371,
@@ -348,7 +352,7 @@
       "website": "https://www.artland-dragons.de",
       "ticketURL": "https://tickets-artlanddragons.reservix.de/",
       "newsFeedURL": null,
-      "logoAsset": null,
+      "logoAsset": "club-proa-artland-dragons",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 137372,
@@ -365,7 +369,7 @@
       "website": "https://www.bggoettingen.de",
       "ticketURL": "https://www.ticket-onlineshop.com/ols/bggoettingen/de",
       "newsFeedURL": "https://www.bggoettingen.de/feed/",
-      "logoAsset": null,
+      "logoAsset": "club-proa-bg-goettingen",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 135419,
@@ -382,7 +386,7 @@
       "website": "https://www.dieeisbaeren.de",
       "ticketURL": "https://tickets.dieeisbaeren.de/",
       "newsFeedURL": null,
-      "logoAsset": null,
+      "logoAsset": "club-proa-eisbaeren-bremerhaven",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 135422,
@@ -399,7 +403,7 @@
       "website": "https://www.epgbasketskoblenz.de",
       "ticketURL": "https://epgbasketskoblenz.de/einzelkarten/",
       "newsFeedURL": "https://www.epgbasketskoblenz.de/feed/",
-      "logoAsset": null,
+      "logoAsset": "club-proa-baskets-koblenz",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 148299,
@@ -416,7 +420,7 @@
       "website": "https://miners.ruhr",
       "ticketURL": "https://minersruhr.reservix.de/events",
       "newsFeedURL": "https://miners.ruhr/feed/",
-      "logoAsset": null,
+      "logoAsset": "club-proa-etb-miners-essen",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 156113,
@@ -433,7 +437,7 @@
       "website": "https://www.giessen46ers.de",
       "ticketURL": "https://www.ticket-onlineshop.com/ols/46ers/",
       "newsFeedURL": null,
-      "logoAsset": null,
+      "logoAsset": "club-proa-giessen-46ers",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 135916,
@@ -450,7 +454,7 @@
       "website": "https://www.hakro-merlins.com",
       "ticketURL": "https://ticket.hakro-merlins.com/",
       "newsFeedURL": "https://www.hakro-merlins.com/feed/",
-      "logoAsset": null,
+      "logoAsset": "club-proa-crailsheim-merlins",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 135421,
@@ -467,7 +471,7 @@
       "website": "https://www.kirchheim-knights.de",
       "ticketURL": "https://vfl-kirchheim-knights-mqsj.vivenushop.com/",
       "newsFeedURL": "https://www.kirchheim-knights.de/feed/",
-      "logoAsset": null,
+      "logoAsset": "club-proa-kirchheim-knights",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 144607,
@@ -484,7 +488,7 @@
       "website": "https://www.bayreuth-basketball.de",
       "ticketURL": "https://tickets-bbc-bayreuth.reservix.de/",
       "newsFeedURL": null,
-      "logoAsset": null,
+      "logoAsset": "club-proa-bayreuth",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 135426,
@@ -501,7 +505,7 @@
       "website": "https://www.mlp-academics.de",
       "ticketURL": "https://tickets.mlp-academics.de/",
       "newsFeedURL": "https://www.mlp-academics.de/feed/",
-      "logoAsset": null,
+      "logoAsset": "club-proa-usc-heidelberg",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 143917,
@@ -518,7 +522,7 @@
       "website": "https://www.nuernberg-falcons.de",
       "ticketURL": "https://tickets.nuernberg-falcons.de/",
       "newsFeedURL": null,
-      "logoAsset": null,
+      "logoAsset": "club-proa-nuernberg-falcons-bc",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 144602,
@@ -535,7 +539,7 @@
       "website": "https://orangeacademy.one",
       "ticketURL": "https://tickets.ratiopharmulm.com/p/tagestickets-proa",
       "newsFeedURL": null,
-      "logoAsset": null,
+      "logoAsset": "club-proa-orangeacademy",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 156112,
@@ -552,7 +556,7 @@
       "website": "https://paderborn-baskets.de",
       "ticketURL": "https://paderborn-baskets-qekn.vivenushop.com/",
       "newsFeedURL": "https://paderborn-baskets.de/feed/",
-      "logoAsset": null,
+      "logoAsset": "club-proa-paderborn-baskets",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 144606,
@@ -569,7 +573,7 @@
       "website": "https://www.psk-lions.de",
       "ticketURL": "https://tickets.psk-lions.de/",
       "newsFeedURL": null,
-      "logoAsset": null,
+      "logoAsset": "club-proa-ps-karlsruhe-lions",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 144603,
@@ -586,7 +590,7 @@
       "website": "https://www.rheinstars-koeln.de",
       "ticketURL": "https://www.ticket-onlineshop.com/ols/rheinstars/",
       "newsFeedURL": null,
-      "logoAsset": null,
+      "logoAsset": "club-proa-rheinstars-koeln",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 146989,
@@ -603,7 +607,7 @@
       "website": "https://www.sbb-baskets.de",
       "ticketURL": "https://sbbboerdebaskets-tickets.reservix.de/",
       "newsFeedURL": null,
-      "logoAsset": null,
+      "logoAsset": "club-proa-baskets-wolmirstedt",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 153392,
@@ -620,7 +624,7 @@
       "website": "https://www.sparkassenstars.de",
       "ticketURL": "https://tickets-sparkassenstars.reservix.de/",
       "newsFeedURL": "https://www.sparkassenstars.de/feed/",
-      "logoAsset": null,
+      "logoAsset": "club-proa-sparkassenstars-bochum",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 144608,
@@ -637,7 +641,7 @@
       "website": "https://tigers-tuebingen.de",
       "ticketURL": "https://tigers-tuebingen.reservix.de/",
       "newsFeedURL": "https://tigers-tuebingen.de/feed/",
-      "logoAsset": null,
+      "logoAsset": "club-proa-tigers-tuebingen",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 135433,
@@ -654,7 +658,7 @@
       "website": "https://www.albaberlin.de",
       "ticketURL": "https://www.albaberlin.de/tickets/einzeltickets-frauen",
       "newsFeedURL": null,
-      "logoAsset": null,
+      "logoAsset": "club-dbbl1-alba-berlin-women",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 147728,
@@ -671,7 +675,7 @@
       "website": "https://bc-marburg.de",
       "ticketURL": "https://bc-marburg.de/tickets/",
       "newsFeedURL": "https://bc-marburg.de/feed/",
-      "logoAsset": null,
+      "logoAsset": "club-dbbl1-marburg-women",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 150289,
@@ -688,7 +692,7 @@
       "website": "https://eigner-angels.de",
       "ticketURL": "https://vivenu.com/seller/xcyde-angels-nordlingen-gh7o",
       "newsFeedURL": "https://eigner-angels.de/feed/",
-      "logoAsset": null,
+      "logoAsset": "club-dbbl1-angels-noerdlingen-women",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 154122,
@@ -705,7 +709,7 @@
       "website": "https://www.usc-eisvoegel.de",
       "ticketURL": "https://www.usc-eisvoegel.de/tickets",
       "newsFeedURL": null,
-      "logoAsset": null,
+      "logoAsset": "club-dbbl1-eisvoegel-usc-freiburg",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 154123,
@@ -722,7 +726,7 @@
       "website": "https://girolive-panthers.de",
       "ticketURL": "https://tickets.girolive-panthers.de/",
       "newsFeedURL": "https://girolive-panthers.de/feed/",
-      "logoAsset": null,
+      "logoAsset": "club-dbbl1-panthers-osnabrueck-women",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 151607,
@@ -739,7 +743,7 @@
       "website": "https://syntainics-mbc.de",
       "ticketURL": "https://syntainics-mbc.de/tickets-syntainics-mbc/tickets-syntainics-mbc-frauen/",
       "newsFeedURL": "https://syntainics-mbc.de/feed/",
-      "logoAsset": null,
+      "logoAsset": "club-dbbl1-mitteldeutscher-bc-women",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 154121,
@@ -756,7 +760,7 @@
       "website": "https://htc-bb.de",
       "ticketURL": null,
       "newsFeedURL": "https://htc-bb.de/feed/",
-      "logoAsset": null,
+      "logoAsset": "club-dbbl1-herner-tc-women",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 154124,
@@ -773,7 +777,7 @@
       "website": "https://rutronik-stars-keltern.de",
       "ticketURL": "https://rutronik-stars-keltern.reservix.de/events",
       "newsFeedURL": "https://rutronik-stars-keltern.de/feed/",
-      "logoAsset": null,
+      "logoAsset": "club-dbbl1-stars-keltern",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 151534,
@@ -790,7 +794,7 @@
       "website": "https://www.saarlouis-royals.net",
       "ticketURL": "https://tickets.saarlouis-royals.net",
       "newsFeedURL": null,
-      "logoAsset": null,
+      "logoAsset": "club-dbbl1-saarlouis-royals",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 153193,
@@ -807,7 +811,7 @@
       "website": "https://tkh-luchse.de",
       "ticketURL": "https://tkh-bb.reservix.de/events",
       "newsFeedURL": null,
-      "logoAsset": null,
+      "logoAsset": "club-dbbl1-tk-hannover-luchse-women",
       "primaryColorHex": null,
       "providerIds": {
         "theSportsDB": 154125,

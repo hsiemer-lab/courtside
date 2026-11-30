@@ -39,6 +39,14 @@ struct ClubView: View {
 
         return List {
             Section {
+                VStack(spacing: 8) {
+                    ClubLogo(club: club, size: 96)
+                    Text(club.name)
+                        .font(.title3.bold())
+                        .multilineTextAlignment(.center)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 8)
                 if let league = context.staticData.league(club.league) {
                     NavigationLink(value: Route.league(league.id)) {
                         LabeledContent("Liga", value: league.name)

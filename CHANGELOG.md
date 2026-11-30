@@ -16,6 +16,12 @@
 - **Zeiten** immer in Europe/Berlin.
 - **API-Key:** `Secrets.xcconfig` → `Config/Base.xcconfig` → Info.plist. Ohne Datei baut die App und meldet „Kein API-Key hinterlegt“.
 
+Nachtrag Logos:
+- Logos aller 46 Clubs und der vier Ligen im Asset-Katalog (`Assets.xcassets/Logos`), aus TheSportsDB (512 px) bzw. für die ProB von API-Basketball. Bei TheSportsDB waren die Logos von Paderborn und RheinStars Köln vertauscht; korrigiert. Werkzeug: `tools/fetch_logos.py`.
+- Angezeigt im Onboarding (Ligen und Clubs), in Spielzeilen, Spieldetail, Clubseite, Ligenliste, Clubliste und Tabelle. Ohne Logo: Kürzel-Abzeichen.
+- Abweichung vom Plan: Logos statt neutraler Kürzel. Für die private Version und Präsentationen; vor einer Veröffentlichung Erlaubnis der Clubs und Ligen einholen (PLAN.md § 8).
+- Test: jedes `logoAsset` in `clubs.json` hat eine Bilddatei.
+
 Geprüft: `swift test` im Paket, 57 Tests grün (u. a. Adapter mit echten API-Antworten, Status-Mapping, 12-h-Regel, Feed, Spieltage, Kalender, Halle), keine Compiler-Warnungen.
 
 Nicht geprüft: Die App ist nicht gebaut (kein Xcode hier). Die Abnahme „alle Spiele der Favoriten 2026/27 mit Halle“ braucht den Pro-Tarif von API-Basketball; der Free-Plan liefert die laufende Saison nicht. Offline-Start mit „Stand: …“ ist umgesetzt, aber nur auf dem Gerät prüfbar.

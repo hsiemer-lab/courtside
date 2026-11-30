@@ -46,6 +46,7 @@ Keine Werte schätzen oder erfinden. Was nicht belegt ist, bleibt `null`, und de
 - `league`: `bbl`, `proA`, `proB` oder `dbbl1`.
 - `providerIds`: Team-IDs beim jeweiligen Anbieter, z. B. `"apiBasketball": 533`, `"theSportsDB": 135430`.
 - `primaryColorHex`: Format `#RRGGBB`.
+- `logoAsset`: Name des Logos im Asset-Katalog (`Courtside/Resources/Assets.xcassets/Logos/<name>.imageset`), auch bei Ligen. Ohne Logo zeigt die App ein Kürzel. Logos neu laden: `python3 tools/fetch_logos.py download <ordner>`, Übersicht `sheet.png` prüfen, dann `python3 tools/fetch_logos.py install <ordner>`.
 - Teilen sich zwei Clubs eine Halle, zeigen beide `venueId` auf dieselbe Halle; die doppelte Halle kann dann gelöscht werden.
 
 ## Was der Validator prüft
@@ -75,4 +76,5 @@ Recherchiert und eingetragen, Details und Quellen pro Club: [`research/clubs-res
 - Widersprüchliche Quellen: Gießen (Karl-Reuter-Weg 3 laut Club, Otto-Behagel-Straße laut Liga), Bayreuth (PLZ 95448 statt 95444), Herne (KISEC-Arena laut Club, H2K-Arena laut Liga), Oldenburg (Europaplatz 12 ist die Adresse des Hallenbetreibers).
 - Ungenaue Koordinaten: RheinStars Köln (OSM-Treffer im Motorworld-Komplex), BG Göttingen (nur Straße „Schützenplatz“, keine Hausnummer).
 - Kein Ticket-Link: Herner TC.
+- Logos mit veraltetem Stand: Kirchheim Knights (noch „Bozic Estriche“), halfit Lions (Logo von SYNTAINICS MBC), Paderborn Baskets (noch „Uni Baskets“). Bessere Logos gab es bei keinem der beiden Anbieter; bei Bedarf die PNG im jeweiligen `.imageset` ersetzen.
 - News-Feeds: 22 Clubs haben einen geprüften RSS-Feed (MBC und halfit Lions teilen sich einen); der Rest bekommt in Phase 5 den Link „News auf der Club-Website“.

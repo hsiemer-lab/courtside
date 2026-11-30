@@ -22,8 +22,8 @@ struct GameRow: View {
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
-                teamLine(homeName, score: game.homeScore, isWinner: winner == .home, isFavorite: context.isFavorite(game.homeClubId))
-                teamLine(awayName, score: game.awayScore, isWinner: winner == .away, isFavorite: context.isFavorite(game.awayClubId))
+                teamLine(game.homeClubId, homeName, score: game.homeScore, isWinner: winner == .home)
+                teamLine(game.awayClubId, awayName, score: game.awayScore, isWinner: winner == .away)
             }
             VStack(alignment: .trailing, spacing: 2) {
                 if game.status.isLive {
@@ -50,12 +50,13 @@ struct GameRow: View {
         .accessibilityLabel(accessibilityText)
     }
 
-    private func teamLine(_ name: String, score: Int?, isWinner: Bool, isFavorite: Bool) -> some View {
+    private func teamLine(_ clubId: String, _ name: String, score: Int?, isWinner: Bool) -> some View {
         HStack(spacing: 6) {
+            ClubLogo(club: context.staticData.club(clubId), fallbackName: name, size: 22)
             Text(name)
                 .fontWeight(isWinner ? .semibold : .regular)
                 .lineLimit(1)
-            if isFavorite {
+            if context.isFavorite(clubId) {
                 Image(systemName: "star.fill")
                     .font(.caption2)
                     .foregroundStyle(.tint)
