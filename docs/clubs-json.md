@@ -61,7 +61,18 @@ Keine Werte schätzen oder erfinden. Was nicht belegt ist, bleibt `null`, und de
 
 ## Aktueller Stand (30.11.2026)
 
-- **BBL (18) und ProA (18):** Clubnamen und TheSportsDB-IDs aus den ersten Spielen der Saison 2026-2027 bei TheSportsDB. Die Namen sind Kurzformen des Anbieters („Bonn“, „Ulm“) und sollten durch die offiziellen Namen ersetzt werden.
-- **DBBL (10):** wie oben, aber unvollständig. Bei API-Basketball tauchten weitere Teams auf (z. B. „halfit Lions“).
-- **ProB:** noch keine Clubs. Kein Anbieter liefert die Saison 2026-2027.
-- **Alle Hallen, Adressen, Koordinaten, Website-, Ticket- und Feed-URLs:** offen.
+Recherchiert und eingetragen, Details und Quellen pro Club: [`research/clubs-research-report.md`](research/clubs-research-report.md). Rohdaten der Recherche: `research/*.json`. Erneut einspielen mit `python3 tools/merge_research.py docs/research/*.json` (auf einer frischen `clubs.json`).
+
+- **Offizielle Namen 2026/27** für alle 46 Clubs (z. B. „Fitness First Würzburg Baskets“, „halfit Lions“, „MLP Academics Heidelberg“).
+- **DBBL hat 10 Teams** (Liga-Spielplan 2026/27), die Liste ist also vollständig. „halfit Lions“ ist der neue Name von SYNTAINICS MBC (Halle).
+- **Hallen mit Adresse und Koordinaten:** 43 von 46. Koordinaten aus Wikipedia oder per OpenStreetMap aus der Adresse.
+- **Noch offen (todo):** Hallenadressen für Eigner Angels Nördlingen (Hermann-Keßler-Halle), BC Marburg (Georg-Gaßmann-Halle) und halfit Lions (SWH.arena, Koordinaten vorhanden).
+- **ProB:** noch keine Clubs.
+
+### Bitte prüfen
+- Haupthalle bei mehreren Spielstätten: ALBA (Uber Arena statt Max-Schmeling-Halle), Bayern (BMW Park statt SAP Garden), MBC (Weißenfels statt Leipzig), Hamburg, Bonn, Rostock.
+- Ungewöhnliche Spielorte: Paderborn spielt 2026/27 in Lemgo, SBB Börde Baskets in Magdeburg, Crailsheim in Ilshofen, ratiopharm ulm in Neu-Ulm.
+- Widersprüchliche Quellen: Gießen (Karl-Reuter-Weg 3 laut Club, Otto-Behagel-Straße laut Liga), Bayreuth (PLZ 95448 statt 95444), Herne (KISEC-Arena laut Club, H2K-Arena laut Liga), Oldenburg (Europaplatz 12 ist die Adresse des Hallenbetreibers).
+- Ungenaue Koordinaten: RheinStars Köln (OSM-Treffer im Motorworld-Komplex), BG Göttingen (nur Straße „Schützenplatz“, keine Hausnummer).
+- Kein Ticket-Link: Herner TC.
+- News-Feeds: 21 Clubs haben einen geprüften RSS-Feed; der Rest bekommt in Phase 5 den Link „News auf der Club-Website“.

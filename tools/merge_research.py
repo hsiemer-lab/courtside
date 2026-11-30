@@ -19,6 +19,7 @@ import json
 import sys
 import time
 import urllib.parse
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -40,9 +41,15 @@ def geocode(venue):
     }
     url = "https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode(params)
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    time.sleep(1.1)  # Nominatim usage policy: max 1 request per second
-    with urllib.request.urlopen(request, timeout=30) as response:
-        results = json.load(response)
+    for attempt in range(3):
+        time.sleep(1.1 + attempt * 5)  # Nominatim usage policy: max 1 request per second
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                results = json.load(response)
+            break
+        except urllib.error.HTTPError as error:
+            if error.code < 500 or attempt == 2:
+                raise
     if not results:
         return None, "kein Treffer"
     hit = results[0]

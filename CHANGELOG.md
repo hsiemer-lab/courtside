@@ -21,8 +21,12 @@ Abweichungen vom Plan:
 - Ligakarten zeigen ein neutrales Kürzel statt Logos (Markenrechte, PLAN.md § 8).
 - Bundle-ID vorläufig `de.courtside.app`.
 
+Nachtrag Stammdaten:
+- `clubs.json` mit recherchierten offiziellen Namen, Hallen, Adressen, Websites, Ticket-Links und geprüften RSS-Feeds befüllt (Quellen in `docs/research/clubs-research-report.md`). 43 von 46 Clubs vollständig.
+- `tools/merge_research.py` spielt Recherche-Ergebnisse ein und geokodiert fehlende Koordinaten über OpenStreetMap Nominatim.
+
 Offen:
-- `clubs.json` befüllen: offizielle Clubnamen, Hallen, Adressen, Koordinaten, Ticket- und Feed-URLs, fehlende DBBL-Clubs, ProB-Clubs.
+- `clubs.json`: drei Hallenadressen (Nördlingen, Marburg, Halle), ProB-Clubs, Prüfpunkte in `docs/clubs-json.md`.
 - App-Icon fehlt.
 - Ordner `Data/Providers/` kommt mit Phase 2.
 
