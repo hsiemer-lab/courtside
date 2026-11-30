@@ -11,7 +11,7 @@ struct RoutedProviderTests {
     ]
 
     @Test func routesPerLeague() async throws {
-        let mock = MockGameDataProvider(clubs: clubs, referenceDate: GameFactory.now)
+        let mock = MockGameDataProvider(clubs: clubs, referenceDate: GameFactory.now, now: { GameFactory.now })
         let empty = MockGameDataProvider(clubs: [], referenceDate: GameFactory.now)
         let router = RoutedGameDataProvider([
             .init(provider: mock, leagues: [.bbl]),

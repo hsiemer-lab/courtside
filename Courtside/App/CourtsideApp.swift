@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import UserNotifications
 import CourtsideCore
 
 @main
@@ -8,6 +9,12 @@ struct CourtsideApp: App {
 
     init() {
         Theme.applyNavigationBarAppearance()
+        UNUserNotificationCenter.current().delegate = NotificationPresenter.shared
+    }
+
+    private var repository: GameRepository? {
+        if case .ready(_, _, let repository) = bootstrap { return repository }
+        return nil
     }
 
     var body: some Scene {
@@ -24,6 +31,9 @@ struct CourtsideApp: App {
                     description: Text(message)
                 )
             }
+        }
+        .backgroundTask(.appRefresh(GameRepository.backgroundTaskIdentifier)) { [repository] in
+            await repository?.backgroundRefresh()
         }
     }
 }

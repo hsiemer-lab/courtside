@@ -95,6 +95,26 @@ public struct APIBasketballProvider: GameDataProvider {
     }
 }
 
+extension APIBasketballProvider: PlayerDataProvider {
+    public func roster(league: LeagueID, clubId: String, season: String) async throws -> [Player] {
+        guard league.hasRosters, let teamId = mapper.teamId(forClub: clubId) else { return [] }
+        let players: [APIBPlayer] = try await request("players", ["team": String(teamId), "season": season])
+        return players.map(mapper.player).sorted {
+            (Int($0.number ?? "") ?? 999, $0.name) < (Int($1.number ?? "") ?? 999, $1.name)
+        }
+    }
+
+    public func boxScore(game: Game) async throws -> BoxScore {
+        guard game.league.hasBoxScores, game.id.hasPrefix(APIBasketballMapper.gameIDPrefix) else {
+            return BoxScore(gameId: game.id, players: [], teams: [], fetchedAt: now())
+        }
+        let providerId = String(game.id.dropFirst(APIBasketballMapper.gameIDPrefix.count))
+        let players: [APIBPlayerStats] = try await request("games/statistics/players", ["id": providerId])
+        let teams: [APIBTeamStats] = try await request("games/statistics/teams", ["id": providerId])
+        return BoxScore(gameId: game.id, players: players.map(mapper.playerStats), teams: teams.map(mapper.teamStats), fetchedAt: now())
+    }
+}
+
 /// `HTTPClient` using `URLSession`.
 public struct URLSessionHTTPClient: HTTPClient {
     private let timeout: TimeInterval

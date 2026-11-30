@@ -90,6 +90,31 @@ struct ClubView: View {
                 }
             }
 
+            if club.league.hasRosters {
+                Section {
+                    if let players = repository.rosters[club.id] {
+                        if players.isEmpty {
+                            Text("Der Datenanbieter hat für diese Saison noch keinen Kader.")
+                                .foregroundStyle(.secondary)
+                        }
+                        ForEach(players) { player in
+                            RosterRow(player: player)
+                        }
+                    } else if let error = repository.statsErrors[club.id] {
+                        Text("Kader nicht verfügbar: \(error)")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    } else {
+                        HStack {
+                            ProgressView()
+                            Text("Kader wird geladen …").foregroundStyle(.secondary)
+                        }
+                    }
+                } header: {
+                    SectionTitle(title: "Kader", systemImage: "person.3.fill")
+                }
+            }
+
             Section("Nächste Spiele") {
                 if upcoming.isEmpty {
                     Text(repository.isLoading ? "Wird geladen …" : "Keine anstehenden Spiele.")
@@ -136,6 +161,7 @@ struct ClubView: View {
         }
         .task(id: club.id) {
             await repository.refresh(leagues: [club.league], includeToday: false)
+            await repository.loadRoster(for: club)
         }
     }
 
@@ -151,6 +177,28 @@ struct ClubView: View {
             saveError = "Der Favorit konnte nicht gespeichert werden. (\(error.localizedDescription))"
             isShowingSaveError = true
         }
+    }
+}
+
+private struct RosterRow: View {
+    let player: Player
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Text(player.number ?? "–")
+                .font(Theme.scoreboard(18, weight: .heavy))
+                .monospacedDigit()
+                .foregroundStyle(.white)
+                .frame(width: 36, height: 36)
+                .background(Circle().fill(Theme.arena))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(player.name)
+                Text([player.positionLabel, player.age.map { "\($0) Jahre" }, player.country].compactMap { $0 }.joined(separator: " · "))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 

@@ -1,5 +1,18 @@
 # Changelog
 
+## Phase 4 – Live
+
+- **Live-Abfrage** (`LiveUpdater`, Regeln in `LivePollingPolicy`): nur im Vordergrund und nur, wenn ein Spiel läuft oder in ≤ 15 min beginnt (auch wenn der Anbieter den Status verspätet setzt, bis 4 h nach Anwurf). Eine Anfrage für alle Spiele des Tages, alle 30 s; bei Fehlern 60/120/240/300 s. Ohne aktives Spiel keine Anfrage. Status, nächste Abfrage und Anzahl in Einstellungen → Live; jede Abfrage im Abrufprotokoll.
+- **Anzeige:** LIVE-Badge, animierte Spielstände (Liste, Spieldetail, Boxscore), Viertelstände.
+- **Boxscore** im Spieldetail (BBL): Teamvergleich (Würfe, Dreier, Freiwürfe, Rebounds, Assists, Steals, Ballverluste, Teamfouls) und Spielerstatistik je Team (Punkte, Rebounds, Assists, Minuten, Startformation). Live jede Minute, beendete Spiele einmal. Fouls pro Spieler und Spielverlauf liefert der Anbieter nicht.
+- **Kader** auf der Clubseite (BBL, ProA): Trikotnummer, Name, Position, Alter, Land; höchstens einmal am Tag geladen.
+- **Benachrichtigungen** (Einstellungen): „Spielbeginn meiner Clubs“ als zeitgesteuerte lokale Mitteilung zur Anwurfzeit (zuverlässig, max. 50 geplant); „Endergebnis meiner Clubs“ beim Wechsel auf Endstand, im Hintergrund über `BGAppRefreshTask` (Best Effort, im UI erklärt). Keine Mitteilungen für Ergebnisse, die schon beim ersten Laden fertig waren; jedes Spiel höchstens einmal.
+- **Demo-Modus:** Das Demo-Livespiel zählt mit der Zeit hoch (alle 20 s ein Korb, nach 15 min Endstand), Demo-Kader und -Boxscore.
+
+Geprüft: `swift test`, 94 Tests grün (Boxscore und Kader mit echten API-Antworten, Live-Regeln inkl. Backoff, Benachrichtigungsplanung, Demo-Livespiel).
+
+Nicht geprüft: App-Build auf dem Mac; Abnahme „Score aktualisiert sich ohne Neuladen“ an einem echten Spieltag braucht API-Basketball Pro; Hintergrund-Aktualisierung lässt sich im Simulator nur eingeschränkt testen.
+
 ## Phase 3 – „In der Nähe“
 
 - **Standort:** aktueller Standort (When-In-Use, Genauigkeit ~1 km) oder frei gesuchter Ort über Apple-Karten-Suche („Hamburg“, „München“).

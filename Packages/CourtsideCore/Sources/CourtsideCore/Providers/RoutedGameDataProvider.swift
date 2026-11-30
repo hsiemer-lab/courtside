@@ -76,3 +76,17 @@ public struct RoutedGameDataProvider: GameDataProvider {
         return try await provider.standings(league: league, season: season)
     }
 }
+
+extension RoutedGameDataProvider: PlayerDataProvider {
+    public func roster(league: LeagueID, clubId: String, season: String) async throws -> [Player] {
+        guard let provider = provider(for: league) as? any PlayerDataProvider else { return [] }
+        return try await provider.roster(league: league, clubId: clubId, season: season)
+    }
+
+    public func boxScore(game: Game) async throws -> BoxScore {
+        guard let provider = provider(for: game.league) as? any PlayerDataProvider else {
+            return BoxScore(gameId: game.id, players: [], teams: [], fetchedAt: Date())
+        }
+        return try await provider.boxScore(game: game)
+    }
+}

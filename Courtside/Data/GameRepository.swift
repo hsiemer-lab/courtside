@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import SwiftData
+import BackgroundTasks
 import CourtsideCore
 
 struct FetchLogEntry: Identifiable, Sendable {
@@ -27,8 +28,14 @@ final class GameRepository {
     private(set) var lastSuccess: Date?
     private(set) var log: [FetchLogEntry] = []
     private(set) var isDemo: Bool
+    private(set) var boxScores: [String: BoxScore] = [:]
+    private(set) var rosters: [String: [Player]] = [:]
+    private(set) var statsErrors: [String: String] = [:]
 
-    @ObservationIgnored private var provider: any GameDataProvider
+    @ObservationIgnored private var provider: any GameDataProvider & PlayerDataProvider
+    @ObservationIgnored private var preferences: UserPreferences?
+    @ObservationIgnored private var rosterDates: [String: Date] = [:]
+    @ObservationIgnored private var notifiedFinals: Set<String> = Set(UserDefaults.standard.stringArray(forKey: "notifiedFinals") ?? [])
     private let context: ModelContext
     private let staticData: StaticData
     @ObservationIgnored private var fetchDates: [String: Date] = [:]
@@ -71,6 +78,10 @@ final class GameRepository {
         provider = APIConfiguration.makeProvider(staticData: staticData, demo: enabled)
         games = [:]
         standings = [:]
+        boxScores = [:]
+        rosters = [:]
+        rosterDates = [:]
+        statsErrors = [:]
         fetchDates = [:]
         lastSuccess = nil
         state = .idle
@@ -186,7 +197,138 @@ final class GameRepository {
             lastSuccess = now
             setFetchDate(FetchKey.lastSuccess, now)
         }
+        if !plan.schedules.isEmpty {
+            rescheduleTipOffReminders()
+        }
         save()
+    }
+
+    // MARK: - Live
+
+    /// One request for today's games of the given leagues (live polling). Returns false on error.
+    @discardableResult
+    func refreshLive(leagues: Set<LeagueID>) async -> Bool {
+        guard !leagues.isEmpty, !isRefreshing else { return true }
+        let provider = self.provider
+        let label = "Live " + LeagueID.allCases.filter { leagues.contains($0) }.map(\.rawValue).joined(separator: ", ")
+        let error = await run(label) {
+            let fetched = try await provider.games(on: Date(), leagues: leagues)
+            try store(fetched)
+        }
+        if let error {
+            state = .failed(error)
+        } else {
+            if state != .loading { state = .idle }
+            lastSuccess = Date()
+            setFetchDate(FetchKey.lastSuccess, Date())
+        }
+        save()
+        return error == nil
+    }
+
+    // MARK: - Box scores and rosters
+
+    /// Loads the box score of a live or finished game. Finished games are loaded only once.
+    func loadBoxScore(for game: Game, force: Bool = false) async {
+        guard game.league.hasBoxScores, game.status.isLive || game.status == .finished else { return }
+        if !force, game.status == .finished, boxScores[game.id] != nil { return }
+        let provider = self.provider
+        var result: BoxScore?
+        let error = await run("Boxscore \(game.id)") {
+            result = try await provider.boxScore(game: game)
+        }
+        if let result {
+            boxScores[game.id] = result
+            statsErrors[game.id] = nil
+        } else if let error {
+            statsErrors[game.id] = error
+        }
+    }
+
+    /// Loads the roster of a club at most once a day.
+    func loadRoster(for club: Club) async {
+        guard club.league.hasRosters else { return }
+        if let date = rosterDates[club.id], Date().timeIntervalSince(date) < 24 * 60 * 60 { return }
+        let provider = self.provider
+        let season = self.season
+        var players: [Player]?
+        let error = await run("Kader \(club.id)") {
+            players = try await provider.roster(league: club.league, clubId: club.id, season: season)
+        }
+        if let players {
+            rosters[club.id] = players
+            rosterDates[club.id] = Date()
+            statsErrors[club.id] = nil
+        } else if let error {
+            statsErrors[club.id] = error
+        }
+    }
+
+    // MARK: - Notifications and background refresh
+
+    nonisolated static let backgroundTaskIdentifier = "de.courtside.app.refresh"
+
+    /// Called whenever the saved preferences change.
+    func apply(preferences: UserPreferences) {
+        let old = self.preferences
+        self.preferences = preferences
+        if old?.notifyOnTipOff != preferences.notifyOnTipOff || old?.favoriteClubIds != preferences.favoriteClubIds {
+            rescheduleTipOffReminders()
+        }
+    }
+
+    private func rescheduleTipOffReminders() {
+        guard let preferences, !isDemo else { return }
+        guard preferences.notifyOnTipOff else {
+            NotificationService.removeTipOffReminders()
+            return
+        }
+        let planned = NotificationPlanner.tipOffReminders(
+            games: Array(games.values), favoriteClubIds: preferences.favoriteClubIds, data: staticData, now: Date()
+        )
+        NotificationService.replaceTipOffReminders(planned)
+    }
+
+    private func notifyFinals(before: [String: Game], incoming: [Game]) {
+        guard let preferences, preferences.notifyOnFinal else { return }
+        let messages = NotificationPlanner.finalResults(
+            before: before, after: incoming, favoriteClubIds: preferences.favoriteClubIds,
+            data: staticData, alreadyNotified: notifiedFinals
+        )
+        guard !messages.isEmpty else { return }
+        NotificationService.deliver(messages)
+        notifiedFinals.formUnion(messages.map(\.gameId))
+        UserDefaults.standard.set(Array(notifiedFinals.suffix(300)), forKey: "notifiedFinals")
+    }
+
+    /// Background app refresh (best effort, iOS decides when): updates the favorites' results
+    /// and posts final-result notifications.
+    func backgroundRefresh() async {
+        if preferences == nil {
+            preferences = (try? context.fetch(FetchDescriptor<StoredPreferences>()).first)
+                .flatMap { try? $0.loadPreferences().get() }
+        }
+        guard let preferences else { return }
+        let leagues = Set(staticData.clubs.filter { preferences.favoriteClubIds.contains($0.id) }.map(\.league))
+        await refresh(leagues: leagues, includeToday: true)
+        scheduleBackgroundRefresh()
+    }
+
+    /// Asks iOS for the next background refresh: about 2 h after the next favorite tip-off,
+    /// or in 30 minutes while a favorite game is running.
+    func scheduleBackgroundRefresh() {
+        guard let preferences, preferences.notifyOnFinal, !isDemo else { return }
+        let now = Date()
+        let favoriteGames = games.values.filter { $0.involvesAny(of: preferences.favoriteClubIds) && !$0.status.isOver }
+        let running = favoriteGames.contains { $0.status.isLive || ($0.tipOff < now && now.timeIntervalSince($0.tipOff) < 4 * 3600) }
+        let nextEnd = favoriteGames.map { $0.tipOff.addingTimeInterval(2 * 3600) }.filter { $0 > now }.min()
+        let request = BGAppRefreshTaskRequest(identifier: Self.backgroundTaskIdentifier)
+        request.earliestBeginDate = running ? now.addingTimeInterval(30 * 60) : (nextEnd ?? now.addingTimeInterval(6 * 3600))
+        do {
+            try BGTaskScheduler.shared.submit(request)
+        } catch {
+            appendLog("Hintergrund-Aktualisierung planen", error: error.localizedDescription)
+        }
     }
 
     /// Updates a single game (pull to refresh in the game detail).
@@ -241,7 +383,9 @@ final class GameRepository {
 
     private func store(_ fetched: [Game]) throws {
         let current = fetched.filter { $0.season == season || $0.season.isEmpty }
+        let before = games
         games = GameMerger.merge(cached: games, incoming: current)
+        notifyFinals(before: before, incoming: current)
         guard !isDemo, !current.isEmpty else { return }
 
         let ids = current.map(\.id)

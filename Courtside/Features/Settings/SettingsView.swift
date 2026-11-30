@@ -3,8 +3,13 @@ import CourtsideCore
 
 struct SettingsView: View {
     @Environment(GameRepository.self) private var repository
+    @Environment(LiveUpdater.self) private var live
     @Environment(\.appContext) private var context
+    @Environment(\.modelContext) private var modelContext
     @State private var isEditingSelection = false
+    @State private var notificationMessage: String?
+    @State private var notifyOnTipOff = false
+    @State private var notifyOnFinal = false
     #if DEBUG
     @AppStorage(AppBootstrap.demoDefaultsKey) private var useDemoData = false
     #endif
@@ -16,6 +21,35 @@ struct SettingsView: View {
         return names.isEmpty ? "keine" : names.joined(separator: ", ")
     }
 
+    private var liveStatus: String {
+        guard live.isActive else { return "pausiert – kein Spiel läuft" }
+        let leagues = context.staticData.orderedLeagues.filter { live.activeLeagues.contains($0.id) }.map(\.shortName)
+        let errors = live.consecutiveErrors > 0 ? ", \(live.consecutiveErrors) Fehler in Folge" : ""
+        return "aktiv (\(leagues.joined(separator: ", "))\(errors))"
+    }
+
+    /// Asks for permission when a switch is turned on, then saves both switches.
+    private func saveNotificationSwitches(turnedOn: Bool) async {
+        if turnedOn {
+            let granted = await NotificationService.requestAuthorization()
+            guard granted else {
+                notificationMessage = "Mitteilungen sind für Courtside nicht erlaubt. Du kannst das in den iOS-Einstellungen ändern."
+                notifyOnTipOff = context.preferences.notifyOnTipOff
+                notifyOnFinal = context.preferences.notifyOnFinal
+                return
+            }
+        }
+        notificationMessage = nil
+        var preferences = context.preferences
+        preferences.notifyOnTipOff = notifyOnTipOff
+        preferences.notifyOnFinal = notifyOnFinal
+        do {
+            try PreferencesStore.save(preferences, in: modelContext)
+        } catch {
+            notificationMessage = "Die Einstellung konnte nicht gespeichert werden. (\(error.localizedDescription))"
+        }
+    }
+
     var body: some View {
         NavigationStack {
             Form {
@@ -23,6 +57,32 @@ struct SettingsView: View {
                     LabeledContent("Ligen", value: selectedLeaguesText)
                     LabeledContent("Favoriten", value: "\(context.preferences.favoriteClubIds.count)")
                     Button("Ligen und Clubs ändern") { isEditingSelection = true }
+                }
+
+                Section {
+                    Toggle("Spielbeginn meiner Clubs", isOn: $notifyOnTipOff)
+                    Toggle("Endergebnis meiner Clubs", isOn: $notifyOnFinal)
+                    if let notificationMessage {
+                        Text(notificationMessage)
+                            .font(.footnote)
+                            .foregroundStyle(.orange)
+                    }
+                } header: {
+                    Text("Benachrichtigungen")
+                } footer: {
+                    Text("Spielbeginn kommt zuverlässig zur Anwurfzeit. Endergebnisse holt iOS im Hintergrund ab, wann es das System erlaubt – sie können sich ohne eigenen Server deutlich verspäten.")
+                }
+
+                Section {
+                    LabeledContent("Status", value: liveStatus)
+                    if let next = live.nextPoll {
+                        LabeledContent("Nächste Abfrage", value: "\(BerlinTime.time(next)):\(String(format: "%02d", Calendar.current.component(.second, from: next))) Uhr")
+                    }
+                    LabeledContent("Live-Abfragen seit App-Start", value: "\(live.requestCount)")
+                } header: {
+                    Text("Live")
+                } footer: {
+                    Text("Live-Stände werden nur abgefragt, solange die App offen ist und ein Spiel läuft oder in den nächsten 15 Minuten beginnt – alle 30 Sekunden, bei Fehlern seltener. Sonst erfolgt keine Abfrage.")
                 }
 
                 Section {
@@ -65,6 +125,18 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Einstellungen")
+            .onAppear {
+                notifyOnTipOff = context.preferences.notifyOnTipOff
+                notifyOnFinal = context.preferences.notifyOnFinal
+            }
+            .onChange(of: notifyOnTipOff) { _, enabled in
+                guard enabled != context.preferences.notifyOnTipOff else { return }
+                Task { await saveNotificationSwitches(turnedOn: enabled) }
+            }
+            .onChange(of: notifyOnFinal) { _, enabled in
+                guard enabled != context.preferences.notifyOnFinal else { return }
+                Task { await saveNotificationSwitches(turnedOn: enabled) }
+            }
             .sheet(isPresented: $isEditingSelection) {
                 OnboardingView(staticData: context.staticData, preferences: context.preferences, mode: .edit)
             }
@@ -112,5 +184,6 @@ private struct FetchLogView: View {
 
 #Preview {
     SettingsView()
+        .environment(LiveUpdater())
         .previewEnvironment()
 }

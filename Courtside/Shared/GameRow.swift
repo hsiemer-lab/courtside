@@ -67,6 +67,8 @@ struct GameRow: View {
                     .font(Theme.scoreboard(19, weight: isWinner ? .heavy : .semibold))
                     .monospacedDigit()
                     .foregroundStyle(isWinner ? AnyShapeStyle(.primary) : AnyShapeStyle(.secondary))
+                    .contentTransition(.numericText())
+                    .animation(.snappy, value: score)
             }
         }
     }

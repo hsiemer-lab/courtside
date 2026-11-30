@@ -4,5 +4,13 @@
 <dict>
 	<key>APIBasketballKey</key>
 	<string>$(API_BASKETBALL_KEY)</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+	</array>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>de.courtside.app.refresh</string>
+	</array>
 </dict>
 </plist>

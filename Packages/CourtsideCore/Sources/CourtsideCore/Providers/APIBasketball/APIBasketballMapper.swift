@@ -26,6 +26,41 @@ struct APIBasketballMapper: Sendable {
         clubsByTeamId = index
     }
 
+    func teamId(forClub clubId: String) -> Int? {
+        clubsByTeamId.first { $0.value.id == clubId }?.key
+    }
+
+    func player(_ dto: APIBPlayer) -> Player {
+        Player(
+            id: String(dto.id), name: dto.name,
+            number: dto.number?.value.flatMap { $0.isEmpty ? nil : $0 },
+            position: dto.position, country: dto.country, age: dto.age
+        )
+    }
+
+    static func shots(_ dto: APIBShots?) -> ShotLine {
+        ShotLine(made: dto?.total ?? 0, attempts: dto?.attempts ?? 0)
+    }
+
+    func playerStats(_ dto: APIBPlayerStats) -> PlayerGameStats {
+        PlayerGameStats(
+            playerId: String(dto.player.id), name: dto.player.name, clubId: clubId(forTeam: dto.team.id),
+            isStarter: dto.type == "starters", minutes: dto.minutes, points: dto.points ?? 0,
+            fieldGoals: Self.shots(dto.fieldGoals), threePointers: Self.shots(dto.threepointGoals),
+            freeThrows: Self.shots(dto.freethrowsGoals), rebounds: dto.rebounds?.total ?? 0, assists: dto.assists ?? 0
+        )
+    }
+
+    func teamStats(_ dto: APIBTeamStats) -> TeamGameStats {
+        TeamGameStats(
+            clubId: clubId(forTeam: dto.team.id), fieldGoals: Self.shots(dto.fieldGoals),
+            threePointers: Self.shots(dto.threepointGoals), freeThrows: Self.shots(dto.freethrowsGoals),
+            rebounds: dto.rebounds?.total ?? 0, offensiveRebounds: dto.rebounds?.offence,
+            defensiveRebounds: dto.rebounds?.defense, assists: dto.assists ?? 0, steals: dto.steals,
+            blocks: dto.blocks, turnovers: dto.turnovers, fouls: dto.personalFouls
+        )
+    }
+
     func clubId(forTeam teamId: Int) -> String {
         clubsByTeamId[teamId]?.id ?? "\(Self.providerKey):\(teamId)"
     }

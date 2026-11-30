@@ -15,7 +15,7 @@ enum APIConfiguration {
 
     /// Provider per league. All leagues use API-Basketball for now (see docs/data-sources.md);
     /// ProB returns no games until the provider adds the 2026-27 season.
-    static func makeProvider(staticData: StaticData, demo: Bool) -> any GameDataProvider {
+    static func makeProvider(staticData: StaticData, demo: Bool) -> any GameDataProvider & PlayerDataProvider {
         if demo {
             return MockGameDataProvider(clubs: staticData.clubs, referenceDate: Date())
         }

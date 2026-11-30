@@ -222,7 +222,7 @@ struct GamePresentationTests {
 struct MockProviderTests {
     @Test func generatesLiveFinishedAndUpcomingGames() async throws {
         let clubs = (1...4).map { Club(id: "c\($0)", name: "Club \($0)", league: .bbl, venueId: "v", todo: true) }
-        let provider = MockGameDataProvider(clubs: clubs, referenceDate: GameFactory.now)
+        let provider = MockGameDataProvider(clubs: clubs, referenceDate: GameFactory.now, now: { GameFactory.now })
         let games = try await provider.schedule(league: .bbl, season: "2026-2027")
         #expect(games.count == 12)
         #expect(games.contains { $0.status.isLive })

@@ -54,6 +54,8 @@ struct GameDetailView: View {
                 }
             }
 
+            BoxScoreSections(game: game, homeName: homeName, awayName: awayName)
+
             Section("Teams") {
                 teamLink(clubId: game.homeClubId, name: homeName, role: "Heim")
                 teamLink(clubId: game.awayClubId, name: awayName, role: "Gast")
@@ -117,7 +119,30 @@ struct GameDetailView: View {
         }
         .refreshable {
             await repository.refreshGame(id: gameId)
+            if let game = repository.game(id: gameId) {
+                await repository.loadBoxScore(for: game, force: game.status.isLive)
+            }
         }
+        // Box score: once for finished games, every minute while the game is live.
+        .task(id: BoxScoreKey(id: game.id, isLive: game.status.isLive, isFinished: game.status == .finished)) {
+            await repository.loadBoxScore(for: game)
+            while game.status.isLive {
+                do {
+                    try await Task.sleep(for: .seconds(LivePollingPolicy.boxScoreInterval))
+                } catch {
+                    return
+                }
+                if let current = repository.game(id: gameId) {
+                    await repository.loadBoxScore(for: current, force: true)
+                }
+            }
+        }
+    }
+
+    private struct BoxScoreKey: Hashable {
+        let id: String
+        let isLive: Bool
+        let isFinished: Bool
     }
 
     @ViewBuilder
