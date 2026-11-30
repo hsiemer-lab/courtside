@@ -64,8 +64,9 @@ struct GameRow: View {
             Spacer(minLength: 4)
             if let score {
                 Text("\(score)")
-                    .fontWeight(isWinner ? .semibold : .regular)
+                    .font(Theme.scoreboard(19, weight: isWinner ? .heavy : .semibold))
                     .monospacedDigit()
+                    .foregroundStyle(isWinner ? AnyShapeStyle(.primary) : AnyShapeStyle(.secondary))
             }
         }
     }

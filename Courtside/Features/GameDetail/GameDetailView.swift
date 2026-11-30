@@ -36,7 +36,7 @@ struct GameDetailView: View {
 
         return List {
             Section {
-                GameHeader(
+                ScoreboardHeader(
                     game: game,
                     homeName: homeName,
                     awayName: awayName,
@@ -44,6 +44,8 @@ struct GameDetailView: View {
                     awayClub: context.staticData.club(game.awayClubId),
                     leagueName: context.staticData.league(game.league)?.shortName
                 )
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(ArenaBackground())
             }
 
             if !game.periodScores.isEmpty {
@@ -130,7 +132,8 @@ struct GameDetailView: View {
     }
 }
 
-private struct GameHeader: View {
+/// Scoreboard on an arena surface: logos, big condensed score, status and date.
+private struct ScoreboardHeader: View {
     let game: Game
     let homeName: String
     let awayName: String
@@ -139,8 +142,8 @@ private struct GameHeader: View {
     let leagueName: String?
 
     var body: some View {
-        VStack(spacing: 12) {
-            HStack {
+        VStack(spacing: 14) {
+            HStack(spacing: 6) {
                 if let leagueName {
                     Text(leagueName)
                 }
@@ -148,13 +151,14 @@ private struct GameHeader: View {
                     Text("· \(round). Spieltag")
                 }
             }
-            .font(.caption)
-            .foregroundStyle(.secondary)
+            .font(.caption.weight(.heavy).width(.condensed))
+            .textCase(.uppercase)
+            .foregroundStyle(.white.opacity(0.7))
 
             HStack(alignment: .center, spacing: 8) {
                 teamColumn(club: homeClub, name: homeName)
                 centerPiece
-                    .frame(minWidth: 110)
+                    .frame(minWidth: 120)
                 teamColumn(club: awayClub, name: awayName)
             }
 
@@ -163,24 +167,31 @@ private struct GameHeader: View {
                     LiveBadge()
                 }
                 Text(GamePresentation.statusText(game))
-                    .font(.subheadline)
-                    .foregroundStyle(game.status.isLive ? AnyShapeStyle(.red) : AnyShapeStyle(.secondary))
+                    .font(.subheadline.weight(.bold).width(.condensed))
+                    .textCase(.uppercase)
+                    .foregroundStyle(game.status.isLive ? AnyShapeStyle(Theme.scoreOrange) : AnyShapeStyle(.white.opacity(0.8)))
             }
             Text("\(BerlinTime.longDay(game.tipOff)), \(BerlinTime.time(game.tipOff)) Uhr")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.white.opacity(0.7))
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
+        .padding(.vertical, 20)
+        .padding(.horizontal, 12)
+        .environment(\.colorScheme, .dark)
         .accessibilityElement(children: .combine)
     }
 
     private func teamColumn(club: Club?, name: String) -> some View {
-        VStack(spacing: 6) {
+        VStack(spacing: 8) {
             ClubLogo(club: club, fallbackName: name, size: 64)
+                .padding(6)
+                .background(Circle().fill(.white.opacity(0.08)))
             Text(name)
-                .font(.headline)
+                .font(.subheadline.weight(.bold).width(.condensed))
                 .multilineTextAlignment(.center)
+                .foregroundStyle(.white)
+                .lineLimit(3)
         }
         .frame(maxWidth: .infinity)
     }
@@ -188,15 +199,23 @@ private struct GameHeader: View {
     @ViewBuilder
     private var centerPiece: some View {
         if let home = game.homeScore, let away = game.awayScore {
-            Text("\(home) : \(away)")
-                .font(.system(.largeTitle, design: .rounded).weight(.bold))
-                .monospacedDigit()
-                .contentTransition(.numericText())
-                .animation(.default, value: home + away)
+            HStack(spacing: 6) {
+                Text("\(home)")
+                Text(":").foregroundStyle(.white.opacity(0.5))
+                Text("\(away)")
+            }
+            .font(Theme.scoreboard(52, weight: .black))
+            .monospacedDigit()
+            .foregroundStyle(Theme.scoreOrange)
+            .contentTransition(.numericText())
+            .animation(.default, value: home + away)
+            .minimumScaleFactor(0.6)
+            .lineLimit(1)
         } else {
             Text(BerlinTime.time(game.tipOff))
-                .font(.system(.title, design: .rounded).weight(.semibold))
+                .font(Theme.scoreboard(40, weight: .heavy))
                 .monospacedDigit()
+                .foregroundStyle(.white)
         }
     }
 }

@@ -6,6 +6,10 @@ import CourtsideCore
 struct CourtsideApp: App {
     @State private var bootstrap = AppBootstrap.start()
 
+    init() {
+        Theme.applyNavigationBarAppearance()
+    }
+
     var body: some Scene {
         WindowGroup {
             switch bootstrap {

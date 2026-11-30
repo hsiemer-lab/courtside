@@ -40,4 +40,5 @@ public enum GameDataError: LocalizedError, Sendable, Equatable {
 /// Minimal HTTP abstraction so providers can be tested without network.
 public protocol HTTPClient: Sendable {
     func get(_ url: URL, headers: [String: String]) async throws -> (data: Data, status: Int)
+    func post(_ url: URL, body: Data, headers: [String: String]) async throws -> (data: Data, status: Int)
 }

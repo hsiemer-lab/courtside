@@ -39,14 +39,28 @@ struct ClubView: View {
 
         return List {
             Section {
-                VStack(spacing: 8) {
+                VStack(spacing: 10) {
                     ClubLogo(club: club, size: 96)
+                        .padding(10)
+                        .background(Circle().fill(.white.opacity(0.08)))
                     Text(club.name)
-                        .font(.title3.bold())
+                        .font(Theme.scoreboard(26, weight: .black))
                         .multilineTextAlignment(.center)
+                        .foregroundStyle(.white)
+                    if let city = context.staticData.venue(for: club)?.city {
+                        Text(city.uppercased())
+                            .font(.caption.weight(.heavy).width(.condensed))
+                            .foregroundStyle(Theme.scoreOrange)
+                    }
                 }
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 8)
+                .padding(.vertical, 24)
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(ArenaBackground())
+                .accessibilityElement(children: .combine)
+            }
+
+            Section {
                 if let league = context.staticData.league(club.league) {
                     NavigationLink(value: Route.league(league.id)) {
                         LabeledContent("Liga", value: league.name)

@@ -1,7 +1,7 @@
 import SwiftUI
 import CourtsideCore
 
-/// Feed of the favorite clubs: live, today, next games, last results.
+/// Feed of the favorite clubs: featured game, live, today, next games, last results.
 struct MyGamesView: View {
     @Environment(GameRepository.self) private var repository
     @Environment(\.appContext) private var context
@@ -18,6 +18,15 @@ struct MyGamesView: View {
         NavigationStack {
             content
                 .navigationTitle("Meine Spiele")
+                .toolbar {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Image("AppLogo")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 28, height: 28)
+                            .accessibilityLabel("Courtside")
+                    }
+                }
                 .appRoutes()
         }
         .task(id: context.favoriteLeagues) {
@@ -30,12 +39,22 @@ struct MyGamesView: View {
         if context.preferences.favoriteClubIds.isEmpty {
             ContentUnavailableView(
                 "Keine Favoriten",
-                systemImage: "star",
+                systemImage: "basketball",
                 description: Text("Wähle unter Einstellungen → „Ligen und Clubs ändern“ deine Lieblingsclubs aus.")
             )
         } else {
             let feed = self.feed
+            let featured = feed.live.first ?? feed.today.first(where: { !$0.status.isOver }) ?? feed.upcoming.first
             List {
+                if let featured {
+                    Section {
+                        NavigationLink(value: Route.game(featured.id)) {
+                            FeaturedGameCard(game: featured)
+                        }
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(ArenaBackground())
+                    }
+                }
                 if let message = repository.errorMessage {
                     Section {
                         LoadErrorBanner(message: message) { [repository, leagues = context.favoriteLeagues] in
@@ -57,10 +76,10 @@ struct MyGamesView: View {
                         }
                     }
                 }
-                gameSection("Live", feed.live, showsDate: false)
-                gameSection("Heute", feed.today, showsDate: false)
-                gameSection("Nächste Spiele", feed.upcoming, showsDate: true)
-                gameSection("Letzte Ergebnisse", feed.recent, showsDate: true)
+                gameSection("Live", systemImage: "dot.radiowaves.left.and.right", color: .red, feed.live, showsDate: false)
+                gameSection("Heute", systemImage: "calendar", feed.today, showsDate: false)
+                gameSection("Nächste Spiele", systemImage: "clock", feed.upcoming, showsDate: true)
+                gameSection("Letzte Ergebnisse", systemImage: "flag.checkered", feed.recent, showsDate: true)
                 Section {
                     DataStatusView()
                 }
@@ -72,16 +91,100 @@ struct MyGamesView: View {
     }
 
     @ViewBuilder
-    private func gameSection(_ title: String, _ games: [Game], showsDate: Bool) -> some View {
+    private func gameSection(_ title: String, systemImage: String, color: Color = .accentColor, _ games: [Game], showsDate: Bool) -> some View {
         if !games.isEmpty {
-            Section(title) {
+            Section {
                 ForEach(games) { game in
                     NavigationLink(value: Route.game(game.id)) {
                         GameRow(game: game, showsDate: showsDate, showsLeague: true)
                     }
                 }
+            } header: {
+                SectionTitle(title: title, systemImage: systemImage, color: color)
             }
         }
+    }
+}
+
+/// Large card for the live or next game of the favorites, on an arena surface.
+private struct FeaturedGameCard: View {
+    let game: Game
+
+    @Environment(\.appContext) private var context
+
+    var body: some View {
+        let homeName = context.teamName(game.homeClubId, fallback: game.homeTeamName)
+        let awayName = context.teamName(game.awayClubId, fallback: game.awayTeamName)
+        VStack(spacing: 12) {
+            HStack {
+                Text(game.status.isLive ? "Jetzt live" : "Nächstes Spiel")
+                    .font(.caption.weight(.heavy).width(.condensed))
+                    .textCase(.uppercase)
+                    .foregroundStyle(Theme.scoreOrange)
+                Spacer()
+                if let league = context.staticData.league(game.league) {
+                    Text(league.shortName)
+                        .font(.caption.weight(.heavy).width(.condensed))
+                        .foregroundStyle(.white.opacity(0.7))
+                }
+            }
+            HStack(spacing: 10) {
+                team(game.homeClubId, homeName)
+                VStack(spacing: 4) {
+                    if game.status.isLive, let home = game.homeScore, let away = game.awayScore {
+                        Text("\(home) : \(away)")
+                            .font(Theme.scoreboard(36, weight: .black))
+                            .monospacedDigit()
+                            .foregroundStyle(Theme.scoreOrange)
+                        LiveBadge()
+                    } else {
+                        Text(BerlinTime.time(game.tipOff))
+                            .font(Theme.scoreboard(30, weight: .heavy))
+                            .monospacedDigit()
+                            .foregroundStyle(.white)
+                        Text(relativeDay)
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.white.opacity(0.75))
+                    }
+                }
+                .frame(minWidth: 100)
+                team(game.awayClubId, awayName)
+            }
+            if let venue = context.staticData.venues.first(where: { $0.id == game.venueId }), let name = venue.name {
+                Label(name, systemImage: "mappin.and.ellipse")
+                    .font(.caption)
+                    .foregroundStyle(.white.opacity(0.7))
+                    .lineLimit(1)
+            }
+        }
+        .padding(16)
+        .environment(\.colorScheme, .dark)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(game.status.isLive ? "Live" : "Nächstes Spiel"): \(homeName) gegen \(awayName), \(GamePresentation.statusText(game)), \(BerlinTime.longDay(game.tipOff))")
+    }
+
+    private var relativeDay: String {
+        let calendar = BerlinTime.calendar
+        let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: Date()), to: calendar.startOfDay(for: game.tipOff)).day ?? 0
+        switch days {
+        case ..<1: return "Heute"
+        case 1: return "Morgen"
+        default: return "\(BerlinTime.shortDay(game.tipOff)) · in \(days) Tagen"
+        }
+    }
+
+    private func team(_ clubId: String, _ name: String) -> some View {
+        VStack(spacing: 6) {
+            ClubLogo(club: context.staticData.club(clubId), fallbackName: name, size: 52)
+                .padding(5)
+                .background(Circle().fill(.white.opacity(0.08)))
+            Text(name)
+                .font(.caption.weight(.bold).width(.condensed))
+                .multilineTextAlignment(.center)
+                .foregroundStyle(.white)
+                .lineLimit(2)
+        }
+        .frame(maxWidth: .infinity)
     }
 }
 

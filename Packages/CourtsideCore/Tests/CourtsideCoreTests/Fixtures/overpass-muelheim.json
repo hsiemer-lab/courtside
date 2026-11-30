@@ -1,0 +1,172 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-30T23:05:58Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 13249710469,
+  "lat": 51.4517085,
+  "lon": 6.8301674,
+  "tags": {
+    "leisure": "pitch",
+    "sport": "basketball",
+    "surface": "grass"
+  }
+},
+{
+  "type": "node",
+  "id": 13580333636,
+  "lat": 51.4228101,
+  "lon": 6.8810835,
+  "tags": {
+    "leisure": "pitch",
+    "sport": "basketball"
+  }
+},
+{
+  "type": "node",
+  "id": 14192124299,
+  "lat": 51.4373446,
+  "lon": 6.8958988,
+  "tags": {
+    "leisure": "pitch",
+    "sport": "basketball"
+  }
+},
+{
+  "type": "way",
+  "id": 155565933,
+  "center": {
+    "lat": 51.4401836,
+    "lon": 6.8916901
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "no",
+    "sport": "basketball",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 158473901,
+  "center": {
+    "lat": 51.4355300,
+    "lon": 6.9045953
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "basketball"
+  }
+},
+{
+  "type": "way",
+  "id": 249786551,
+  "center": {
+    "lat": 51.4250252,
+    "lon": 6.8950621
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "basketball"
+  }
+},
+{
+  "type": "way",
+  "id": 252455500,
+  "center": {
+    "lat": 51.4107772,
+    "lon": 6.8736226
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "basketball"
+  }
+},
+{
+  "type": "way",
+  "id": 258069814,
+  "center": {
+    "lat": 51.4205097,
+    "lon": 6.8651746
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "basketball",
+    "surface": "rubber"
+  }
+},
+{
+  "type": "way",
+  "id": 293752720,
+  "center": {
+    "lat": 51.4582589,
+    "lon": 6.8449590
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "no",
+    "sport": "soccer;basketball",
+    "surface": "rubber"
+  }
+},
+{
+  "type": "way",
+  "id": 367120562,
+  "center": {
+    "lat": 51.4537431,
+    "lon": 6.8602362
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "basketball"
+  }
+},
+{
+  "type": "way",
+  "id": 393467876,
+  "center": {
+    "lat": 51.4521085,
+    "lon": 6.9028091
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "no",
+    "sport": "basketball",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 963801587,
+  "center": {
+    "lat": 51.4272799,
+    "lon": 6.9405364
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "basketball"
+  }
+},
+{
+  "type": "way",
+  "id": 1388301052,
+  "center": {
+    "lat": 51.4538339,
+    "lon": 6.8638907
+  },
+  "tags": {
+    "hoops": "1",
+    "leisure": "pitch",
+    "sport": "basketball",
+    "surface": "asphalt"
+  }
+}
+
+  ]
+}

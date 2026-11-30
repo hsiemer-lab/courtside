@@ -95,32 +95,57 @@ public enum PlaceFinder {
 
 /// Basketball courts and halls from OpenStreetMap via the Overpass API.
 /// Data © OpenStreetMap contributors, ODbL.
+///
+/// The main instance often rejects requests under load, so further public instances are
+/// tried in order until one answers with valid JSON.
 public struct OverpassPlacesProvider: PlacesProvider {
-    public static let endpoint = URL(string: "https://overpass-api.de/api/interpreter")
-    private let http: any HTTPClient
+    public static let defaultEndpoints: [URL] = [
+        "https://overpass-api.de/api/interpreter",
+        "https://overpass.private.coffee/api/interpreter",
+        "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
+    ].compactMap { URL(string: $0) }
 
-    public init(http: any HTTPClient = URLSessionHTTPClient()) {
+    private let http: any HTTPClient
+    private let endpoints: [URL]
+
+    public init(http: any HTTPClient = URLSessionHTTPClient(timeout: 12), endpoints: [URL] = OverpassPlacesProvider.defaultEndpoints) {
         self.http = http
+        self.endpoints = endpoints
     }
 
     public func places(around center: GeoPoint, radiusKm: Double) async throws -> [BasketballPlace] {
-        guard let endpoint = Self.endpoint,
-              var components = URLComponents(url: endpoint, resolvingAgainstBaseURL: false)
-        else { throw GameDataError.network("invalid URL") }
-        components.queryItems = [URLQueryItem(name: "data", value: OverpassQuery.basketball(around: center, radiusMeters: Int(radiusKm * 1000)))]
-        guard let url = components.url else { throw GameDataError.network("invalid URL") }
-        let (data, status): (Data, Int)
-        do {
-            (data, status) = try await http.get(url, headers: ["User-Agent": "Courtside/0.1 (private iOS app)"])
-        } catch {
-            throw GameDataError.network(String(describing: error))
+        let query = OverpassQuery.basketball(around: center, radiusMeters: Int(radiusKm * 1000))
+        let body = Data("data=\(Self.formEncode(query))".utf8)
+        let headers = [
+            "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
+            "Accept": "application/json",
+            "User-Agent": "Courtside/0.1 (private iOS app)"
+        ]
+        var lastError = GameDataError.network("Kein Overpass-Server erreichbar")
+        for endpoint in endpoints {
+            do {
+                let (data, status) = try await http.post(endpoint, body: body, headers: headers)
+                guard (200..<300).contains(status) else {
+                    lastError = .http(status: status)
+                    continue
+                }
+                return try OverpassParser.parse(data)
+            } catch let error as GameDataError {
+                lastError = error
+            } catch is DecodingError {
+                lastError = .decoding("\(endpoint.host ?? "") lieferte kein JSON")
+            } catch {
+                lastError = .network("\(endpoint.host ?? ""): \(error.localizedDescription)")
+            }
         }
-        guard (200..<300).contains(status) else { throw GameDataError.http(status: status) }
-        do {
-            return try OverpassParser.parse(data)
-        } catch {
-            throw GameDataError.decoding(String(describing: error))
-        }
+        throw lastError
+    }
+
+    /// `application/x-www-form-urlencoded` value encoding.
+    static func formEncode(_ value: String) -> String {
+        var allowed = CharacterSet.alphanumerics
+        allowed.insert(charactersIn: "-._~")
+        return value.addingPercentEncoding(withAllowedCharacters: allowed) ?? value
     }
 }
 
@@ -207,6 +232,7 @@ public enum OverpassParser {
         case "rubber": "Gummi"
         case "wood": "Holz"
         case "paving_stones": "Pflaster"
+        case "grass": "Rasen"
         default: value
         }
     }

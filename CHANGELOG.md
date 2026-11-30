@@ -12,6 +12,10 @@ Geprüft: `swift test` im Paket, 73 Tests grün, u. a. Abnahme mit echten Stammd
 
 Nicht geprüft: App-Build auf dem Mac steht aus. Die Overpass-API war aus der Entwicklungsumgebung nicht erreichbar; der Parser ist mit einer Beispielantwort im dokumentierten Format getestet, echte Plätze erst auf dem Gerät.
 
+Nachtrag:
+- **Basketball-Orte:** Overpass-Abfrage per POST mit Fallback auf weitere Server (overpass-api.de → overpass.private.coffee → maps.mail.ru), weil der Hauptserver Anfragen ablehnte. Getestet mit einer echten Antwort für Mülheim (13 Freiplätze).
+- **Design „Arena“:** App-Icon und Logo (Basketball über Dreierlinie, `tools/make_brand.py`), dunkle Arena-Flächen mit Spielfeldlinien, Anzeigetafel-Schrift (schmal, fett) für Spielstände und Titel, Anzeigetafel-Kopf im Spieldetail, große Karte „Nächstes Spiel / Jetzt live“ in Meine Spiele, Club-Kopf auf Arena-Hintergrund, Begrüßung mit Wortmarke im Onboarding, gefüllte Tab-Symbole.
+
 Offen:
 - Echte Spiele erst mit API-Basketball Pro; bis dahin Demo-Daten zum Testen.
 

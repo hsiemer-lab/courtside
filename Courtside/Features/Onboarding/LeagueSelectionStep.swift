@@ -7,6 +7,18 @@ struct LeagueSelectionStep: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
+                VStack(spacing: 10) {
+                    CourtsideWordmark(size: 40, color: .white)
+                    Text("Deutscher Profi-Basketball an einem Ort – BBL, ProA, ProB und DBBL.")
+                        .font(.subheadline)
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(.white.opacity(0.8))
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 28)
+                .padding(.horizontal)
+                .background { ArenaBackground() }
+                .clipShape(RoundedRectangle(cornerRadius: 20))
                 Text("Welche Ligen möchtest du verfolgen? Du kannst mehrere auswählen.")
                     .foregroundStyle(.secondary)
                 ForEach(model.staticData.orderedLeagues) { league in

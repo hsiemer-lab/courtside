@@ -13,6 +13,15 @@ final class RequestRecorder: @unchecked Sendable {
         headers.append(header)
     }
 
+    private var bodies: [Data] = []
+
+    func recordBody(_ body: Data) {
+        lock.lock(); defer { lock.unlock() }
+        bodies.append(body)
+    }
+
+    var recordedBodies: [Data] { lock.lock(); defer { lock.unlock() }; return bodies }
+
     var recordedURLs: [URL] { lock.lock(); defer { lock.unlock() }; return urls }
     var recordedHeaders: [[String: String]] { lock.lock(); defer { lock.unlock() }; return headers }
 }
@@ -23,6 +32,13 @@ struct StubHTTPClient: HTTPClient {
 
     func get(_ url: URL, headers: [String: String]) async throws -> (data: Data, status: Int) {
         recorder.record(url, headers)
+        let (data, status) = try handler(url)
+        return (data, status)
+    }
+
+    func post(_ url: URL, body: Data, headers: [String: String]) async throws -> (data: Data, status: Int) {
+        recorder.record(url, headers)
+        recorder.recordBody(body)
         let (data, status) = try handler(url)
         return (data, status)
     }

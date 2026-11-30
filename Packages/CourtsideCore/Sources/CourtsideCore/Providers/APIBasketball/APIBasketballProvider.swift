@@ -97,11 +97,25 @@ public struct APIBasketballProvider: GameDataProvider {
 
 /// `HTTPClient` using `URLSession`.
 public struct URLSessionHTTPClient: HTTPClient {
-    public init() {}
+    private let timeout: TimeInterval
+
+    public init(timeout: TimeInterval = 20) {
+        self.timeout = timeout
+    }
 
     public func get(_ url: URL, headers: [String: String]) async throws -> (data: Data, status: Int) {
+        try await send(url: url, method: "GET", body: nil, headers: headers)
+    }
+
+    public func post(_ url: URL, body: Data, headers: [String: String]) async throws -> (data: Data, status: Int) {
+        try await send(url: url, method: "POST", body: body, headers: headers)
+    }
+
+    private func send(url: URL, method: String, body: Data?, headers: [String: String]) async throws -> (data: Data, status: Int) {
         var request = URLRequest(url: url)
-        request.timeoutInterval = 20
+        request.httpMethod = method
+        request.httpBody = body
+        request.timeoutInterval = timeout
         for (name, value) in headers {
             request.setValue(value, forHTTPHeaderField: name)
         }

@@ -5,15 +5,15 @@ struct MainTabView: View {
     var body: some View {
         TabView {
             MyGamesView()
-                .tabItem { Label("Meine Spiele", systemImage: "star") }
+                .tabItem { Label("Meine Spiele", systemImage: "basketball.fill") }
             NewsView()
-                .tabItem { Label("News", systemImage: "newspaper") }
+                .tabItem { Label("News", systemImage: "newspaper.fill") }
             LeaguesView()
-                .tabItem { Label("Ligen", systemImage: "list.number") }
+                .tabItem { Label("Ligen", systemImage: "trophy.fill") }
             NearbyView()
-                .tabItem { Label("In der Nähe", systemImage: "location") }
+                .tabItem { Label("In der Nähe", systemImage: "mappin.and.ellipse") }
             SettingsView()
-                .tabItem { Label("Einstellungen", systemImage: "gearshape") }
+                .tabItem { Label("Einstellungen", systemImage: "gearshape.fill") }
         }
     }
 }
