@@ -6,12 +6,12 @@ Persönliche iPhone-App für den deutschen Profi-Basketball: easyCredit BBL, Pro
 
 - Plan und Phasen: [`PLAN.md`](PLAN.md)
 - Datenquellen (Phase 0): [`docs/data-sources.md`](docs/data-sources.md)
-- Stammdaten pflegen: [`docs/clubs-json.md`](docs/clubs-json.md)
+- Stammdaten pflegen: [`docs/clubs-json.md`](docs/clubs-json.md), besondere Orte: [`docs/places-json.md`](docs/places-json.md)
 - Änderungen pro Phase: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Status
 
-Phase 2 – Spielplan, Feed, Spieldetail.
+Phase 3 – „In der Nähe“ mit Basketball-Orten.
 
 ## Aufbau
 

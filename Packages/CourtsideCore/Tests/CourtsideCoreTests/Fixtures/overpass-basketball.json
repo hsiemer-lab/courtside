@@ -1,0 +1,47 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API (synthetic test fixture in the documented JSON format, not real OSM data)",
+  "elements": [
+    {
+      "type": "node",
+      "id": 1001,
+      "lat": 51.428,
+      "lon": 6.883,
+      "tags": { "leisure": "pitch", "sport": "basketball", "hoops": "2", "lit": "yes", "surface": "asphalt" }
+    },
+    {
+      "type": "way",
+      "id": 2002,
+      "center": { "lat": 51.43, "lon": 6.88 },
+      "tags": {
+        "leisure": "sports_hall", "sport": "basketball;volleyball", "name": "Sporthalle Beispiel",
+        "addr:street": "Beispielstraße", "addr:housenumber": "5", "addr:postcode": "45468", "addr:city": "Mülheim an der Ruhr"
+      }
+    },
+    {
+      "type": "way",
+      "id": 3003,
+      "center": { "lat": 51.431, "lon": 6.889 },
+      "tags": { "leisure": "pitch", "sport": "basketball", "covered": "yes" }
+    },
+    {
+      "type": "node",
+      "id": 4004,
+      "lat": 51.429,
+      "lon": 6.884,
+      "tags": { "leisure": "pitch", "sport": "basketball", "access": "private" }
+    },
+    {
+      "type": "way",
+      "id": 5005,
+      "tags": { "leisure": "pitch", "sport": "basketball" }
+    },
+    {
+      "type": "node",
+      "id": 1001,
+      "lat": 51.428,
+      "lon": 6.883,
+      "tags": { "leisure": "pitch", "sport": "basketball" }
+    }
+  ]
+}

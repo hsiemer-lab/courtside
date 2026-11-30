@@ -29,3 +29,17 @@ enum BundleStaticData {
         }
     }
 }
+
+extension BundleStaticData {
+    /// Curated basketball places (`places.json`).
+    static func loadPlaces(from bundle: Bundle = .main) -> Result<[BasketballPlace], StaticDataLoadError> {
+        guard let url = bundle.url(forResource: "places", withExtension: "json") else {
+            return .failure(.missingFile)
+        }
+        do {
+            return .success(try CuratedPlacesFile.decode(from: Data(contentsOf: url)))
+        } catch {
+            return .failure(.unreadable(String(describing: error)))
+        }
+    }
+}

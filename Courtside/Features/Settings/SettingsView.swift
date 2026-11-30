@@ -59,7 +59,7 @@ struct SettingsView: View {
                 }
 
                 Section("Hinweis") {
-                    Text("Spieldaten: API-Basketball (api-sports.io). Clubs, Hallen und Links: eigene Stammdaten. Karten: Apple Karten. Vereins- und Ligamarken gehören ihren Inhabern.")
+                    Text("Spieldaten: API-Basketball (api-sports.io). Clubs, Hallen und Links: eigene Stammdaten. Karten: Apple Karten. Basketball-Plätze: © OpenStreetMap-Mitwirkende (ODbL). Vereins- und Ligamarken gehören ihren Inhabern.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }

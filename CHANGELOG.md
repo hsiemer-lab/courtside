@@ -1,5 +1,20 @@
 # Changelog
 
+## Phase 3 – „In der Nähe“
+
+- **Standort:** aktueller Standort (When-In-Use, Genauigkeit ~1 km) oder frei gesuchter Ort über Apple-Karten-Suche („Hamburg“, „München“).
+- **Spiele aller Ligen** im Umkreis, nicht nur Favoriten; Favoriten farbig hervorgehoben. Distanz als Luftlinie. Filter: Umkreis 25/50/75/100/150 km (Standard aus den Einstellungen), Zeitraum Heute / Dieses Wochenende (Fr–So) / 7 Tage / eigener Zeitraum, Ligen. Liste (nach Tagen) und Karte (Hallen-Pins mit Club-Logo, nächstes Spiel beim Antippen) teilen denselben Filter.
+- **Basketball-Orte:** Freiplätze und Hallen aus OpenStreetMap (Overpass-API, bis 10 km um den Mittelpunkt), plus eigene Liste besonderer Orte (`places.json`, erster Eintrag ORANGE DNA in Mülheim mit Buchungslink und Open Gym). Ein- und ausblendbar, Detailansicht mit Route, Website, Buchung, Körben, Belag und Beleuchtung.
+- **Tabs** neu sortiert: Meine Spiele, News, Ligen, In der Nähe, Einstellungen.
+- Logik in `CourtsideCore` (`NearbyFinder`, `NearbyPeriod`, `PlaceFinder`, `OverpassParser`) mit Tests.
+
+Geprüft: `swift test` im Paket, 73 Tests grün, u. a. Abnahme mit echten Stammdaten: Viersen/75 km findet Köln, Essen, Bochum und Herne (Bonn und Hagen liegen mit ~77 km knapp außerhalb, bei 100 km dabei); „München“ wechselt die Liste auf FC Bayern.
+
+Nicht geprüft: App-Build auf dem Mac steht aus. Die Overpass-API war aus der Entwicklungsumgebung nicht erreichbar; der Parser ist mit einer Beispielantwort im dokumentierten Format getestet, echte Plätze erst auf dem Gerät.
+
+Offen:
+- Echte Spiele erst mit API-Basketball Pro; bis dahin Demo-Daten zum Testen.
+
 ## Phase 2 – Spielplan, Feed, Spieldetail
 
 - **Datenmodell:** `Game`, `GameStatus`, `PeriodScore`, `StandingRow` in `CourtsideCore`.

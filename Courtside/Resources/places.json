@@ -1,0 +1,17 @@
+{
+  "notes": "Kuratierte Basketball-Orte, die in OpenStreetMap fehlen oder besondere Angebote haben. Quellen je Eintrag in docs/places-json.md. Keine Werte schätzen.",
+  "places": [
+    {
+      "id": "curated-orangedna-muelheim",
+      "name": "ORANGE DNA – Basketball Performance Center",
+      "kind": "center",
+      "coordinate": { "latitude": 51.4353977, "longitude": 6.8808959 },
+      "address": "Sandstraße 65, 45473 Mülheim an der Ruhr",
+      "website": "https://www.orangedna.de/",
+      "bookingURL": "https://backoffice.bsport.io/m/Sportmix%20GmbH/5640/private-service/?lng=de",
+      "openingHours": "Mo–Fr 14:00–22:00, Sa–So 09:30–22:00",
+      "notes": "Halfcourt stundenweise mieten, Open Gym täglich 20–22 Uhr (Einlass 19:30), Camps, Mitgliedschaften.",
+      "source": "Courtside"
+    }
+  ]
+}
