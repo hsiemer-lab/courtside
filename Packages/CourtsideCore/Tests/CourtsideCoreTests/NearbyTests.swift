@@ -176,17 +176,29 @@ struct BasketballPlacesTests {
     }
 
     @Test func providerFallsBackToNextServer() async throws {
-        let mirror = try #require(URL(string: "https://maps.mail.ru/osm/tools/overpass/api/interpreter"))
         let http = StubHTTPClient { url in
             switch url.host {
             case "overpass-api.de": throw URLError(.networkConnectionLost)
-            case "overpass.private.coffee": return (Data("<html>busy</html>".utf8), 200)
+            case "overpass.kumi.systems": return (Data("<html>busy</html>".utf8), 200)
             default: return (try loadFixture("overpass-muelheim"), 200)
             }
         }
         let places = try await OverpassPlacesProvider(http: http).places(around: muelheim, radiusKm: 5)
         #expect(places.count == 13)
-        #expect(http.recorder.recordedURLs.map(\.host) == ["overpass-api.de", "overpass.private.coffee", mirror.host])
+        #expect(http.recorder.recordedURLs.map(\.host) == ["overpass-api.de", "overpass.kumi.systems", "overpass.private.coffee"])
+        #expect(!OverpassPlacesProvider.defaultEndpoints.contains { $0.host?.contains("mail.ru") == true })
+
+        let mixed = StubHTTPClient { url in
+            if url.host == "overpass-api.de" { throw URLError(.timedOut) }
+            return (Data(), 503)
+        }
+        do {
+            _ = try await OverpassPlacesProvider(http: mixed).places(around: muelheim, radiusKm: 5)
+            Issue.record("expected an error")
+        } catch let error as OverpassError {
+            let text = error.errorDescription ?? ""
+            #expect(text.contains("overpass-api.de:") && text.contains("overpass.kumi.systems: HTTP 503"))
+        }
 
         let failing = StubHTTPClient { _ in (Data(), 429) }
         await #expect(throws: GameDataError.http(status: 429)) {
@@ -195,7 +207,7 @@ struct BasketballPlacesTests {
     }
 
     @Test func parsesRealMuelheimResponse() throws {
-        // Real answer of an Overpass instance for Mülheim an der Ruhr, 5 km (30.11.2026).
+        // Real answer of a public Overpass instance for Mülheim an der Ruhr, 5 km (30.11.2026).
         // Data © OpenStreetMap contributors, ODbL.
         let places = try OverpassParser.parse(loadFixture("overpass-muelheim"))
         #expect(places.count == 13)

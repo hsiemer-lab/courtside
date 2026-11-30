@@ -133,3 +133,54 @@ final class PlaceSearch {
         }
     }
 }
+
+/// Street and district for places without an address (most OpenStreetMap courts), resolved
+/// on the device via Apple's reverse geocoder, one request at a time and cached.
+@MainActor
+@Observable
+final class PlaceAddressResolver {
+    private(set) var addresses: [String: String] = [:]
+
+    @ObservationIgnored private var pending: [BasketballPlace] = []
+    @ObservationIgnored private var requested: Set<String> = []
+    @ObservationIgnored private var isRunning = false
+    @ObservationIgnored private let geocoder = CLGeocoder()
+
+    func address(for place: BasketballPlace) -> String? {
+        place.address ?? addresses[place.id]
+    }
+
+    func request(_ place: BasketballPlace) {
+        guard place.address == nil, !requested.contains(place.id) else { return }
+        requested.insert(place.id)
+        pending.append(place)
+        if !isRunning {
+            Task { await run() }
+        }
+    }
+
+    private func run() async {
+        isRunning = true
+        defer { isRunning = false }
+        while !pending.isEmpty {
+            let place = pending.removeFirst()
+            if let text = await reverseGeocode(place.coordinate) {
+                addresses[place.id] = text
+            }
+        }
+    }
+
+    private func reverseGeocode(_ point: GeoPoint) async -> String? {
+        let location = CLLocation(latitude: point.latitude, longitude: point.longitude)
+        let geocoder = self.geocoder
+        return await withCheckedContinuation { continuation in
+            geocoder.reverseGeocodeLocation(location, preferredLocale: Locale(identifier: "de_DE")) { placemarks, _ in
+                let placemark = placemarks?.first
+                let street = placemark?.thoroughfare ?? placemark?.name
+                let area = placemark?.subLocality ?? placemark?.locality
+                let text = [street, area].compactMap { $0 }.joined(separator: ", ")
+                continuation.resume(returning: text.isEmpty ? nil : text)
+            }
+        }
+    }
+}

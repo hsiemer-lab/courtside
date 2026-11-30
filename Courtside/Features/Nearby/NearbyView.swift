@@ -9,6 +9,7 @@ struct NearbyView: View {
     @Environment(\.appContext) private var context
     @State private var model = NearbyModel()
     @State private var location = LocationService()
+    @State private var addresses = PlaceAddressResolver()
     @State private var isChoosingLocation = false
     @State private var isEditingCustomRange = false
     @State private var selectedPlace: NearbyPlace?
@@ -63,6 +64,7 @@ struct NearbyView: View {
                 PlaceDetailView(place: place)
             }
         }
+        .environment(addresses)
         .onAppear {
             model.applyDefaults(context.preferences)
             if location.isAuthorized && location.location == nil {
@@ -302,13 +304,15 @@ private struct PlacesSection: View {
 struct PlaceRow: View {
     let item: NearbyPlace
 
+    @Environment(PlaceAddressResolver.self) private var addresses
+
     var body: some View {
         HStack(spacing: 12) {
             PlaceIcon(kind: item.place.kind)
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.place.displayName)
                     .lineLimit(1)
-                Text([item.place.kind.label, item.place.address].compactMap { $0 }.joined(separator: " · "))
+                Text(addresses.address(for: item.place) ?? "Adresse wird ermittelt …")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
@@ -320,6 +324,7 @@ struct PlaceRow: View {
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
+        .onAppear { addresses.request(item.place) }
     }
 }
 
@@ -547,6 +552,7 @@ struct PlaceDetailView: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
+    @Environment(PlaceAddressResolver.self) private var addresses
     @State private var safariLink: IdentifiedURL?
 
     private var venue: Venue {
@@ -566,8 +572,8 @@ struct PlaceDetailView: View {
                                 .foregroundStyle(.secondary)
                         }
                     }
-                    if let address = place.place.address {
-                        Text(address)
+                    if let address = addresses.address(for: place.place) {
+                        Label(address, systemImage: "mappin.and.ellipse")
                     }
                     Map(initialPosition: .region(MKCoordinateRegion(center: place.place.coordinate.coordinate, latitudinalMeters: 600, longitudinalMeters: 600))) {
                         Marker(place.place.displayName, systemImage: place.place.kind.symbol, coordinate: place.place.coordinate.coordinate)
@@ -646,4 +652,5 @@ struct PlaceDetailView: View {
         ),
         distanceKm: 1.4
     ))
+    .environment(PlaceAddressResolver())
 }

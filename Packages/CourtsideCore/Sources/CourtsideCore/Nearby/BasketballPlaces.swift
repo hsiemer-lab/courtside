@@ -101,8 +101,8 @@ public enum PlaceFinder {
 public struct OverpassPlacesProvider: PlacesProvider {
     public static let defaultEndpoints: [URL] = [
         "https://overpass-api.de/api/interpreter",
-        "https://overpass.private.coffee/api/interpreter",
-        "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
+        "https://overpass.kumi.systems/api/interpreter",
+        "https://overpass.private.coffee/api/interpreter"
     ].compactMap { URL(string: $0) }
 
     private let http: any HTTPClient
@@ -121,24 +121,28 @@ public struct OverpassPlacesProvider: PlacesProvider {
             "Accept": "application/json",
             "User-Agent": "Courtside/0.1 (private iOS app)"
         ]
-        var lastError = GameDataError.network("Kein Overpass-Server erreichbar")
+        var failures: [String] = []
+        var lastStatus: Int?
         for endpoint in endpoints {
+            let host = endpoint.host ?? endpoint.absoluteString
             do {
                 let (data, status) = try await http.post(endpoint, body: body, headers: headers)
                 guard (200..<300).contains(status) else {
-                    lastError = .http(status: status)
+                    lastStatus = status
+                    failures.append("\(host): HTTP \(status)")
                     continue
                 }
                 return try OverpassParser.parse(data)
-            } catch let error as GameDataError {
-                lastError = error
             } catch is DecodingError {
-                lastError = .decoding("\(endpoint.host ?? "") lieferte kein JSON")
+                failures.append("\(host): keine gültige Antwort")
             } catch {
-                lastError = .network("\(endpoint.host ?? ""): \(error.localizedDescription)")
+                failures.append("\(host): \(error.localizedDescription)")
             }
         }
-        throw lastError
+        if failures.count == endpoints.count, let lastStatus, failures.allSatisfy({ $0.hasSuffix("HTTP \(lastStatus)") }) {
+            throw GameDataError.http(status: lastStatus)
+        }
+        throw OverpassError.allServersFailed(failures)
     }
 
     /// `application/x-www-form-urlencoded` value encoding.
@@ -146,6 +150,17 @@ public struct OverpassPlacesProvider: PlacesProvider {
         var allowed = CharacterSet.alphanumerics
         allowed.insert(charactersIn: "-._~")
         return value.addingPercentEncoding(withAllowedCharacters: allowed) ?? value
+    }
+}
+
+public enum OverpassError: LocalizedError, Equatable, Sendable {
+    case allServersFailed([String])
+
+    public var errorDescription: String? {
+        switch self {
+        case .allServersFailed(let failures):
+            "Kein OpenStreetMap-Server erreichbar – " + failures.joined(separator: "; ")
+        }
     }
 }
 
