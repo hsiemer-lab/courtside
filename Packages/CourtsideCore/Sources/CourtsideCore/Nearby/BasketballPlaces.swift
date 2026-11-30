@@ -64,6 +64,11 @@ public struct NearbyPlace: Identifiable, Sendable, Equatable {
     public let place: BasketballPlace
     public let distanceKm: Double
     public var id: String { place.id }
+
+    public init(place: BasketballPlace, distanceKm: Double) {
+        self.place = place
+        self.distanceKm = distanceKm
+    }
 }
 
 public protocol PlacesProvider: Sendable {
