@@ -5,6 +5,7 @@ import CourtsideCore
 struct MyGamesView: View {
     @Environment(GameRepository.self) private var repository
     @Environment(\.appContext) private var context
+    @State private var isPlayingShootout = false
 
     private var feed: GameFeed {
         GameFeed.build(
@@ -20,14 +21,21 @@ struct MyGamesView: View {
                 .navigationTitle("Meine Spiele")
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
-                        Image("AppLogo")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 28, height: 28)
-                            .accessibilityLabel("Courtside")
+                        Button {
+                            isPlayingShootout = true
+                        } label: {
+                            Image("AppLogo")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 28, height: 28)
+                        }
+                        .accessibilityLabel("Mini-Spiel Shootout starten")
                     }
                 }
                 .appRoutes()
+        }
+        .fullScreenCover(isPresented: $isPlayingShootout) {
+            HoopGameView()
         }
         .task(id: context.favoriteLeagues) {
             await repository.refresh(leagues: context.favoriteLeagues, includeToday: false)

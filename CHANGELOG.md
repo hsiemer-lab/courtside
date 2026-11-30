@@ -16,6 +16,9 @@ Nachtrag:
 - **Basketball-Orte:** Overpass-Abfrage per POST mit Fallback auf weitere Server (overpass-api.de → overpass.private.coffee → maps.mail.ru), weil der Hauptserver Anfragen ablehnte. Getestet mit einer echten Antwort für Mülheim (13 Freiplätze).
 - **Design „Arena“:** App-Icon und Logo (Basketball über Dreierlinie, `tools/make_brand.py`), dunkle Arena-Flächen mit Spielfeldlinien, Anzeigetafel-Schrift (schmal, fett) für Spielstände und Titel, Anzeigetafel-Kopf im Spieldetail, große Karte „Nächstes Spiel / Jetzt live“ in Meine Spiele, Club-Kopf auf Arena-Hintergrund, Begrüßung mit Wortmarke im Onboarding, gefüllte Tab-Symbole.
 
+- **Basketball-Orte:** Unter jedem Platz steht Straße und Stadtteil (Apple-Geocoder auf dem Gerät, zwischengespeichert). Server-Kette jetzt overpass-api.de → overpass.kumi.systems → overpass.private.coffee (maps.mail.ru entfernt); bei Fehlern zeigt die App den Grund je Server.
+- **Mini-Spiel „Courtside Shootout“:** Tipp auf den Ball oben links in „Meine Spiele“. Ball in 30 Sekunden per Wischgeste in den Korb werfen, ab dem dritten Treffer wandert der Korb, Bestwert wird gespeichert, Haptik bei Treffer und Ringberührung. Physik in `CourtsideCore` (`HoopGame`) mit Tests.
+
 Offen:
 - Echte Spiele erst mit API-Basketball Pro; bis dahin Demo-Daten zum Testen.
 
