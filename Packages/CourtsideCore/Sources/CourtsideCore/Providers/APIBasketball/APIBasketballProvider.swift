@@ -1,0 +1,111 @@
+import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
+
+/// `GameDataProvider` backed by API-Basketball (v1.basketball.api-sports.io).
+public struct APIBasketballProvider: GameDataProvider {
+    public static let baseURL = URL(string: "https://v1.basketball.api-sports.io")
+
+    private let apiKey: String
+    private let http: any HTTPClient
+    private let mapper: APIBasketballMapper
+    private let now: @Sendable () -> Date
+
+    public init(apiKey: String, clubs: [Club], http: any HTTPClient = URLSessionHTTPClient(), now: @escaping @Sendable () -> Date = { Date() }) {
+        self.apiKey = apiKey
+        self.http = http
+        self.mapper = APIBasketballMapper(clubs: clubs)
+        self.now = now
+    }
+
+    public func schedule(league: LeagueID, season: String) async throws -> [Game] {
+        guard let leagueId = APIBasketballLeagues.ids[league] else { return [] }
+        return try await fetchGames(["league": String(leagueId), "season": season])
+    }
+
+    public func games(on day: Date, leagues: Set<LeagueID>) async throws -> [Game] {
+        let games = try await fetchGames(["date": BerlinTime.isoDay(day)])
+        return games.filter { leagues.contains($0.league) }
+    }
+
+    public func liveGames(leagues: Set<LeagueID>) async throws -> [Game] {
+        try await games(on: now(), leagues: leagues).filter { $0.status.isLive }
+    }
+
+    public func game(id: String) async throws -> Game {
+        guard id.hasPrefix(APIBasketballMapper.gameIDPrefix) else { throw GameDataError.notFound }
+        let providerId = String(id.dropFirst(APIBasketballMapper.gameIDPrefix.count))
+        guard let game = try await fetchGames(["id": providerId]).first else { throw GameDataError.notFound }
+        return game
+    }
+
+    public func standings(league: LeagueID, season: String) async throws -> [StandingRow] {
+        guard let leagueId = APIBasketballLeagues.ids[league] else { return [] }
+        let groups: [[APIBStanding]] = try await request("standings", ["league": String(leagueId), "season": season])
+        return groups.flatMap { $0 }.map(mapper.standingRow)
+    }
+
+    // MARK: - Request
+
+    private func fetchGames(_ query: [String: String]) async throws -> [Game] {
+        var parameters = query
+        parameters["timezone"] = BerlinTime.timeZoneIdentifier
+        let dtos: [APIBGame] = try await request("games", parameters)
+        let fetchedAt = now()
+        return dtos.compactMap { mapper.game($0, fetchedAt: fetchedAt) }
+    }
+
+    private func request<Response: Decodable>(_ path: String, _ query: [String: String]) async throws -> Response {
+        guard !apiKey.isEmpty else { throw GameDataError.missingAPIKey }
+        guard let base = Self.baseURL,
+              var components = URLComponents(url: base.appendingPathComponent(path), resolvingAgainstBaseURL: false)
+        else { throw GameDataError.network("invalid URL") }
+        components.queryItems = query.keys.sorted().map { URLQueryItem(name: $0, value: query[$0]) }
+        guard let url = components.url else { throw GameDataError.network("invalid URL") }
+
+        let (data, status): (Data, Int)
+        do {
+            (data, status) = try await http.get(url, headers: ["x-apisports-key": apiKey])
+        } catch let error as GameDataError {
+            throw error
+        } catch {
+            throw GameDataError.network(String(describing: error))
+        }
+        guard (200..<300).contains(status) else { throw GameDataError.http(status: status) }
+
+        let envelope: APIBEnvelope<Response>
+        do {
+            envelope = try JSONDecoder().decode(APIBEnvelope<Response>.self, from: data)
+        } catch {
+            // Error responses may carry `errors` with a non-decodable `response`.
+            if let errors = try? JSONDecoder().decode(ErrorsOnly.self, from: data), let message = errors.errors.messages.first {
+                throw GameDataError.provider(message: message)
+            }
+            throw GameDataError.decoding(String(describing: error))
+        }
+        if let message = envelope.errors.messages.first {
+            throw GameDataError.provider(message: message)
+        }
+        return envelope.response
+    }
+
+    private struct ErrorsOnly: Decodable {
+        let errors: APIBErrors
+    }
+}
+
+/// `HTTPClient` using `URLSession`.
+public struct URLSessionHTTPClient: HTTPClient {
+    public init() {}
+
+    public func get(_ url: URL, headers: [String: String]) async throws -> (data: Data, status: Int) {
+        var request = URLRequest(url: url)
+        request.timeoutInterval = 20
+        for (name, value) in headers {
+            request.setValue(value, forHTTPHeaderField: name)
+        }
+        let (data, response) = try await URLSession.shared.data(for: request)
+        return (data, (response as? HTTPURLResponse)?.statusCode ?? 0)
+    }
+}

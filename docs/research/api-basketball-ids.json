@@ -1,0 +1,19 @@
+{
+  "_notes": "Zuordnung Club-ID -> API-Basketball-Team-ID. Quelle: /teams?league=40|41|42|43&season=2024-2025, Spiele 2023-2024 und /games?date=2026-11-29 (Abruf 30.11.2026, Free-Plan). Per Namensvergleich manuell zugeordnet. Unsicher: proa-rheinstars-koeln (API-Name 'Koln', ProB 2024-25), proa-etb-miners-essen ('ETB Miners', ProB 2024-25). Nach dem Upgrade auf Pro mit /teams?league=...&season=2026-2027 prüfen.",
+  "bbl-alba-berlin": 519, "bbl-bamberg-baskets": 520, "bbl-baskets-oldenburg": 532,
+  "bbl-bayern-muenchen-basketball": 522, "bbl-bonn": 524, "bbl-braunschweig": 521,
+  "bbl-gladiators-trier": 563, "bbl-hamburg-towers": 529, "bbl-ludwigsburg": 530,
+  "bbl-mitteldeutscher-bc": 2263, "bbl-niners-chemnitz": 550, "bbl-phoenix-hagen": 560,
+  "bbl-rasta-vechta": 534, "bbl-rostock-seawolves": 561, "bbl-s-oliver-wuerzburg": 5923,
+  "bbl-science-city-jena": 553, "bbl-skyliners-frankfurt": 526, "bbl-ulm": 533,
+  "proa-artland-dragons": 548, "proa-baskets-koblenz": 2267, "proa-baskets-wolmirstedt": 3065,
+  "proa-bayreuth": 523, "proa-bg-goettingen": 528, "proa-crailsheim-merlins": 525,
+  "proa-eisbaeren-bremerhaven": 549, "proa-etb-miners-essen": 6492, "proa-giessen-46ers": 527,
+  "proa-kirchheim-knights": 554, "proa-nuernberg-falcons-bc": 556, "proa-orangeacademy": 583,
+  "proa-paderborn-baskets": 558, "proa-ps-karlsruhe-lions": 557, "proa-rheinstars-koeln": 1516,
+  "proa-sparkassenstars-bochum": 569, "proa-tigers-tuebingen": 564, "proa-usc-heidelberg": 552,
+  "dbbl1-alba-berlin-women": 5559, "dbbl1-angels-noerdlingen-women": 3189,
+  "dbbl1-eisvoegel-usc-freiburg": 537, "dbbl1-herner-tc-women": 541, "dbbl1-marburg-women": 543,
+  "dbbl1-mitteldeutscher-bc-women": 6527, "dbbl1-panthers-osnabrueck-women": 3376,
+  "dbbl1-saarlouis-royals": 544, "dbbl1-stars-keltern": 542, "dbbl1-tk-hannover-luchse-women": 545
+}

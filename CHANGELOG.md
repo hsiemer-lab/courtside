@@ -1,5 +1,29 @@
 # Changelog
 
+## Phase 2 – Spielplan, Feed, Spieldetail
+
+- **Datenmodell:** `Game`, `GameStatus`, `PeriodScore`, `StandingRow` in `CourtsideCore`.
+- **Provider:** `GameDataProvider` mit Adapter `APIBasketballProvider` (Spielplan, Spiele eines Tages, Einzelspiel, Tabelle; Status-Codes inkl. Viertel, Halbzeit, Verlängerung). Anbieter-Typen bleiben im Adapter. `RoutedGameDataProvider` ordnet jeder Liga einen Anbieter zu. `MockGameDataProvider` für Previews, Tests und den Demo-Modus (nur Debug-Builds).
+- **Zuordnung Clubs ↔ Anbieter:** API-Basketball-Team-IDs für alle 46 Clubs in `clubs.json` (`docs/research/api-basketball-ids.json`). Unbekannte Teams werden mit dem Anbieternamen angezeigt.
+- **Caching in SwiftData:** Spiele, Tabellen und Abrufzeiten. Spielplan höchstens alle 12 Stunden, beendete Spiele werden nie erneut abgerufen; begonnene Spiele ohne Endstand mit einer Anfrage pro Tag (`RefreshPlanner`). Pull-to-refresh lädt zusätzlich die Spiele von heute.
+- **Screens:**
+  - „Meine Spiele“: Live, Heute, Nächste Spiele, Letzte Ergebnisse, mit „Stand: …“ und Fehlerhinweis samt „Erneut versuchen“.
+  - „Ligen“: Spieltag (blätterbar, startet beim aktuellen), Tabelle, alle Clubs.
+  - Spieldetail: Score, Viertel, Teams, Halle mit Adresse und Karte, Buttons Tickets / Route / In Kalender / Teilen. Abweichende Halle laut Anbieter wird markiert.
+  - Clubseite: Halle, Tickets, Website, nächste Spiele, Ergebnisse, Favorit an/aus.
+  - Einstellungen: Datenquelle mit API-Key-Status, letztem Abruf, letztem Fehler und Abrufprotokoll.
+- **Tickets** öffnen `ticketURL`, sonst die Club-Website, sonst kein Button (`SFSafariViewController`). **Route** über Apple Karten. **Kalender:** Systemdialog mit „Heim – Gast“, Ort = Halle, 2 h 15 min, Erinnerung 2 h vorher.
+- **Zeiten** immer in Europe/Berlin.
+- **API-Key:** `Secrets.xcconfig` → `Config/Base.xcconfig` → Info.plist. Ohne Datei baut die App und meldet „Kein API-Key hinterlegt“.
+
+Geprüft: `swift test` im Paket, 57 Tests grün (u. a. Adapter mit echten API-Antworten, Status-Mapping, 12-h-Regel, Feed, Spieltage, Kalender, Halle), keine Compiler-Warnungen.
+
+Nicht geprüft: Die App ist nicht gebaut (kein Xcode hier). Die Abnahme „alle Spiele der Favoriten 2026/27 mit Halle“ braucht den Pro-Tarif von API-Basketball; der Free-Plan liefert die laufende Saison nicht. Offline-Start mit „Stand: …“ ist umgesetzt, aber nur auf dem Gerät prüfbar.
+
+Offen:
+- Upgrade auf API-Basketball Pro, dann Team-IDs mit `/teams?league=…&season=2026-2027` gegenprüfen (unsicher: RheinStars Köln, ETB Miners).
+- News im Spieldetail folgen mit Phase 5.
+
 ## Phase 1 – Grundgerüst, Stammdaten, Onboarding
 
 - Xcode-Projekt `Courtside.xcodeproj` (iOS 17+, Swift 6, nur iPhone, Hochformat) mit Ordnern `App/`, `Features/`, `Data/Static/`, `Data/Persistence/`, `Resources/`. Xcode übernimmt neue Dateien in diesen Ordnern automatisch.

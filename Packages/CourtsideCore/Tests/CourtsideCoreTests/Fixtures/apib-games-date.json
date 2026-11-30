@@ -1,0 +1,301 @@
+{
+ "get": "games",
+ "parameters": {
+  "date": "2026-11-29",
+  "timezone": "Europe/Berlin"
+ },
+ "errors": [],
+ "results": 5,
+ "response": [
+  {
+   "id": 503349,
+   "date": "2026-11-29T16:00:00+01:00",
+   "time": "16:00",
+   "timestamp": 1795964400,
+   "timezone": "Europe/Berlin",
+   "stage": null,
+   "week": "8",
+   "venue": null,
+   "status": {
+    "long": "Game Finished",
+    "short": "FT",
+    "timer": null
+   },
+   "league": {
+    "id": 41,
+    "name": "DBBL Women",
+    "type": "League",
+    "season": "2026-2027",
+    "logo": "https://media.api-sports.io/basketball/leagues/41.png"
+   },
+   "country": {
+    "id": 17,
+    "name": "Germany",
+    "code": "DE",
+    "flag": "https://media.api-sports.io/flags/de.svg"
+   },
+   "teams": {
+    "home": {
+     "id": 537,
+     "name": "Freiburg W",
+     "logo": "https://media.api-sports.io/basketball/teams/537.png"
+    },
+    "away": {
+     "id": 3376,
+     "name": "Osnabruck W",
+     "logo": "https://media.api-sports.io/basketball/teams/3376.png"
+    }
+   },
+   "scores": {
+    "home": {
+     "quarter_1": 18,
+     "quarter_2": 22,
+     "quarter_3": 10,
+     "quarter_4": 19,
+     "over_time": null,
+     "total": 69
+    },
+    "away": {
+     "quarter_1": 23,
+     "quarter_2": 15,
+     "quarter_3": 17,
+     "quarter_4": 10,
+     "over_time": null,
+     "total": 65
+    }
+   }
+  },
+  {
+   "id": 503350,
+   "date": "2026-11-29T16:00:00+01:00",
+   "time": "16:00",
+   "timestamp": 1795964400,
+   "timezone": "Europe/Berlin",
+   "stage": null,
+   "week": "8",
+   "venue": null,
+   "status": {
+    "long": "Game Finished",
+    "short": "FT",
+    "timer": null
+   },
+   "league": {
+    "id": 41,
+    "name": "DBBL Women",
+    "type": "League",
+    "season": "2026-2027",
+    "logo": "https://media.api-sports.io/basketball/leagues/41.png"
+   },
+   "country": {
+    "id": 17,
+    "name": "Germany",
+    "code": "DE",
+    "flag": "https://media.api-sports.io/flags/de.svg"
+   },
+   "teams": {
+    "home": {
+     "id": 541,
+     "name": "Herner W",
+     "logo": "https://media.api-sports.io/basketball/teams/541.png"
+    },
+    "away": {
+     "id": 542,
+     "name": "Keltern W",
+     "logo": "https://media.api-sports.io/basketball/teams/542.png"
+    }
+   },
+   "scores": {
+    "home": {
+     "quarter_1": 13,
+     "quarter_2": 11,
+     "quarter_3": 15,
+     "quarter_4": 14,
+     "over_time": null,
+     "total": 53
+    },
+    "away": {
+     "quarter_1": 26,
+     "quarter_2": 27,
+     "quarter_3": 12,
+     "quarter_4": 27,
+     "over_time": null,
+     "total": 92
+    }
+   }
+  },
+  {
+   "id": 503351,
+   "date": "2026-11-29T17:00:00+01:00",
+   "time": "17:00",
+   "timestamp": 1795968000,
+   "timezone": "Europe/Berlin",
+   "stage": null,
+   "week": "8",
+   "venue": null,
+   "status": {
+    "long": "Game Finished",
+    "short": "FT",
+    "timer": null
+   },
+   "league": {
+    "id": 41,
+    "name": "DBBL Women",
+    "type": "League",
+    "season": "2026-2027",
+    "logo": "https://media.api-sports.io/basketball/leagues/41.png"
+   },
+   "country": {
+    "id": 17,
+    "name": "Germany",
+    "code": "DE",
+    "flag": "https://media.api-sports.io/flags/de.svg"
+   },
+   "teams": {
+    "home": {
+     "id": 544,
+     "name": "Saarlouis W",
+     "logo": "https://media.api-sports.io/basketball/teams/544.png"
+    },
+    "away": {
+     "id": 6527,
+     "name": "halfit Lions W",
+     "logo": "https://media.api-sports.io/basketball/teams/6527.png"
+    }
+   },
+   "scores": {
+    "home": {
+     "quarter_1": 25,
+     "quarter_2": 21,
+     "quarter_3": 13,
+     "quarter_4": 17,
+     "over_time": null,
+     "total": 76
+    },
+    "away": {
+     "quarter_1": 16,
+     "quarter_2": 18,
+     "quarter_3": 12,
+     "quarter_4": 13,
+     "over_time": null,
+     "total": 59
+    }
+   }
+  },
+  {
+   "id": 515504,
+   "date": "2026-11-29T00:00:00+01:00",
+   "time": "00:00",
+   "timestamp": 1795906800,
+   "timezone": "Europe/Berlin",
+   "stage": null,
+   "week": null,
+   "venue": null,
+   "status": {
+    "long": "Game Finished",
+    "short": "FT",
+    "timer": null
+   },
+   "league": {
+    "id": 116,
+    "name": "NCAA",
+    "type": "League",
+    "season": "2026-2027",
+    "logo": "https://media.api-sports.io/basketball/leagues/116.png"
+   },
+   "country": {
+    "id": 5,
+    "name": "USA",
+    "code": "US",
+    "flag": "https://media.api-sports.io/flags/us.svg"
+   },
+   "teams": {
+    "home": {
+     "id": 2092,
+     "name": "Richmond Spiders",
+     "logo": "https://media.api-sports.io/basketball/teams/2092.png"
+    },
+    "away": {
+     "id": 2183,
+     "name": "VMI",
+     "logo": "https://media.api-sports.io/basketball/teams/2183.png"
+    }
+   },
+   "scores": {
+    "home": {
+     "quarter_1": 0,
+     "quarter_2": 48,
+     "quarter_3": 0,
+     "quarter_4": 41,
+     "over_time": null,
+     "total": 89
+    },
+    "away": {
+     "quarter_1": 0,
+     "quarter_2": 37,
+     "quarter_3": 0,
+     "quarter_4": 50,
+     "over_time": null,
+     "total": 87
+    }
+   }
+  },
+  {
+   "id": 517020,
+   "date": "2026-11-29T00:00:00+01:00",
+   "time": "00:00",
+   "timestamp": 1795906800,
+   "timezone": "Europe/Berlin",
+   "stage": null,
+   "week": null,
+   "venue": null,
+   "status": {
+    "long": "Game Finished",
+    "short": "FT",
+    "timer": null
+   },
+   "league": {
+    "id": 20,
+    "name": "NBA - G League",
+    "type": "League",
+    "season": "2026-2027",
+    "logo": "https://media.api-sports.io/basketball/leagues/20.png"
+   },
+   "country": {
+    "id": 5,
+    "name": "USA",
+    "code": "US",
+    "flag": "https://media.api-sports.io/flags/us.svg"
+   },
+   "teams": {
+    "home": {
+     "id": 259,
+     "name": "Greensboro Swarm",
+     "logo": "https://media.api-sports.io/basketball/teams/259.png"
+    },
+    "away": {
+     "id": 254,
+     "name": "College Park Skyhawks",
+     "logo": "https://media.api-sports.io/basketball/teams/254.png"
+    }
+   },
+   "scores": {
+    "home": {
+     "quarter_1": 22,
+     "quarter_2": 22,
+     "quarter_3": 34,
+     "quarter_4": 33,
+     "over_time": null,
+     "total": 111
+    },
+    "away": {
+     "quarter_1": 29,
+     "quarter_2": 25,
+     "quarter_3": 28,
+     "quarter_4": 26,
+     "over_time": null,
+     "total": 108
+    }
+   }
+  }
+ ]
+}

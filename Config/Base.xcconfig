@@ -1,0 +1,4 @@
+// Shared build settings for the Courtside app target.
+// Secrets.xcconfig (git-ignored, see Secrets.example.xcconfig) is optional: without it the
+// app builds and shows "Kein API-Key hinterlegt".
+#include? "../Secrets.xcconfig"

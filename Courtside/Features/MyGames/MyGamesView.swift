@@ -1,54 +1,97 @@
 import SwiftUI
 import CourtsideCore
 
-/// Placeholder until phase 2: shows the saved favorites so the selection can be checked.
+/// Feed of the favorite clubs: live, today, next games, last results.
 struct MyGamesView: View {
-    let staticData: StaticData
-    let preferences: UserPreferences
+    @Environment(GameRepository.self) private var repository
+    @Environment(\.appContext) private var context
 
-    private var favoriteSections: [ClubSection] {
-        staticData.orderedLeagues.compactMap { league in
-            let clubs = staticData.clubs(in: league.id)
-                .filter { preferences.favoriteClubIds.contains($0.id) }
-            return clubs.isEmpty ? nil : ClubSection(league: league, clubs: clubs)
-        }
+    private var feed: GameFeed {
+        GameFeed.build(
+            games: Array(repository.games.values),
+            favoriteClubIds: context.preferences.favoriteClubIds,
+            now: Date()
+        )
     }
 
     var body: some View {
         NavigationStack {
-            Group {
-                if favoriteSections.isEmpty {
-                    ContentUnavailableView(
-                        "Keine Favoriten",
-                        systemImage: "star",
-                        description: Text("Wähle unter Einstellungen deine Lieblingsclubs aus.")
-                    )
-                } else {
-                    List {
-                        Section {
-                            Label("Spielpläne und Ergebnisse folgen in Phase 2.", systemImage: "info.circle")
-                                .font(.footnote)
-                                .foregroundStyle(.secondary)
-                        }
-                        ForEach(favoriteSections) { section in
-                            Section(section.league.name) {
-                                ForEach(section.clubs) { club in
-                                    Text(club.name)
-                                }
-                            }
+            content
+                .navigationTitle("Meine Spiele")
+                .appRoutes()
+        }
+        .task(id: context.favoriteLeagues) {
+            await repository.refresh(leagues: context.favoriteLeagues, includeToday: false)
+        }
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        if context.preferences.favoriteClubIds.isEmpty {
+            ContentUnavailableView(
+                "Keine Favoriten",
+                systemImage: "star",
+                description: Text("Wähle unter Einstellungen → „Ligen und Clubs ändern“ deine Lieblingsclubs aus.")
+            )
+        } else {
+            let feed = self.feed
+            List {
+                if let message = repository.errorMessage {
+                    Section {
+                        LoadErrorBanner(message: message) { [repository, leagues = context.favoriteLeagues] in
+                            await repository.refresh(leagues: leagues, includeToday: true)
                         }
                     }
                 }
+                if feed.isEmpty {
+                    Section {
+                        if repository.isLoading {
+                            HStack {
+                                ProgressView()
+                                Text("Spiele werden geladen …")
+                                    .foregroundStyle(.secondary)
+                            }
+                        } else {
+                            Text("Für deine Clubs liegen noch keine Spiele vor.")
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                gameSection("Live", feed.live, showsDate: false)
+                gameSection("Heute", feed.today, showsDate: false)
+                gameSection("Nächste Spiele", feed.upcoming, showsDate: true)
+                gameSection("Letzte Ergebnisse", feed.recent, showsDate: true)
+                Section {
+                    DataStatusView()
+                }
             }
-            .navigationTitle("Meine Spiele")
+            .refreshable {
+                await repository.refresh(leagues: context.favoriteLeagues, includeToday: true)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func gameSection(_ title: String, _ games: [Game], showsDate: Bool) -> some View {
+        if !games.isEmpty {
+            Section(title) {
+                ForEach(games) { game in
+                    NavigationLink(value: Route.game(game.id)) {
+                        GameRow(game: game, showsDate: showsDate, showsLeague: true)
+                    }
+                }
+            }
         }
     }
 }
 
 #Preview {
-    MyGamesView(staticData: PreviewData.staticData, preferences: PreviewData.preferences)
+    MyGamesView()
+        .previewEnvironment()
 }
 
 #Preview("Ohne Favoriten") {
-    MyGamesView(staticData: PreviewData.staticData, preferences: UserPreferences())
+    MyGamesView()
+        .previewEnvironment()
+        .environment(\.appContext, AppContext(staticData: PreviewData.staticData, preferences: UserPreferences()))
 }

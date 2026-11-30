@@ -11,17 +11,21 @@ Persönliche iPhone-App für den deutschen Profi-Basketball: easyCredit BBL, Pro
 
 ## Status
 
-Phase 1 – Grundgerüst, Stammdaten, Onboarding.
+Phase 2 – Spielplan, Feed, Spieldetail.
 
 ## Aufbau
 
 ```
 Courtside.xcodeproj           Xcode-Projekt (iOS 17+, Swift 6)
+Config/Base.xcconfig          bindet Secrets.xcconfig ein
 Courtside/
   App/                        App-Einstieg, Tab-Navigation, Preview-Daten
   Features/                   Onboarding, MyGames, Nearby, Leagues, News, Settings
+  Data/                       GameRepository (Cache + Abruf)
   Data/Static/                Laden von clubs.json
-  Data/Persistence/           SwiftData (gespeicherte Auswahl)
+  Data/Persistence/           SwiftData (Auswahl, Spiele, Tabellen, Abrufzeiten)
+  Data/Providers/             API-Key und Anbieter pro Liga
+  Shared/                     Wiederverwendbare Views (GameRow, Halle, Safari, Kalender)
   Resources/                  clubs.json, Assets
 Packages/CourtsideCore/       Modelle, Validator, Onboarding-Logik (ohne UI, mit Tests)
 tools/data-spike.sh           Abrufe bei den Datenanbietern (Phase 0)
@@ -43,6 +47,10 @@ cd Packages/CourtsideCore && swift test
 
 In Xcode: `Packages/CourtsideCore/Package.swift` öffnen und mit ⌘U testen.
 
-## Secrets
+## API-Key
 
-API-Keys gehören in `Secrets.xcconfig` (nicht eingecheckt, siehe `.gitignore`). Vorlage: `Secrets.example.xcconfig`. Ab Phase 2 relevant.
+1. `Secrets.example.xcconfig` nach `Secrets.xcconfig` kopieren (die Datei ist in `.gitignore`).
+2. Hinter `API_BASKETBALL_KEY =` deinen Key von api-sports.io eintragen, ohne Anführungszeichen.
+3. App neu bauen. In Einstellungen → Datenquelle steht dann „API-Key: hinterlegt“.
+
+Der Free-Plan von API-Basketball liefert die laufende Saison nicht; dafür ist der Pro-Tarif nötig. Ohne Key oder für Tests gibt es in Debug-Builds unter Einstellungen den Schalter „Demo-Daten verwenden“ (erfundene Spiele, deutlich markiert).

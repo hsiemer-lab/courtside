@@ -9,6 +9,10 @@ let package = Package(
     ],
     targets: [
         .target(name: "CourtsideCore"),
-        .testTarget(name: "CourtsideCoreTests", dependencies: ["CourtsideCore"])
+        .testTarget(
+            name: "CourtsideCoreTests",
+            dependencies: ["CourtsideCore"],
+            resources: [.copy("Fixtures")]
+        )
     ]
 )

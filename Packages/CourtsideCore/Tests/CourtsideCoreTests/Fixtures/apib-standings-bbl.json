@@ -1,0 +1,142 @@
+{
+ "get": "standings",
+ "parameters": {
+  "league": "40",
+  "season": "2023-2024"
+ },
+ "errors": [],
+ "results": 1,
+ "response": [
+  [
+   {
+    "position": 1,
+    "stage": "BBL - Regular Season",
+    "group": {
+     "name": "Regular Season",
+     "points": 0
+    },
+    "team": {
+     "id": 522,
+     "name": "Bayern",
+     "logo": "https://media.api-sports.io/basketball/teams/522.png"
+    },
+    "league": {
+     "id": 40,
+     "name": "BBL",
+     "type": "League",
+     "season": "2023-2024",
+     "logo": "https://media.api-sports.io/basketball/leagues/40.png"
+    },
+    "country": {
+     "id": 17,
+     "name": "Germany",
+     "code": "DE",
+     "flag": "https://media.api-sports.io/flags/de.svg"
+    },
+    "games": {
+     "played": 34,
+     "win": {
+      "total": 28,
+      "percentage": "0.824"
+     },
+     "lose": {
+      "total": 6,
+      "percentage": "0.176"
+     }
+    },
+    "points": {
+     "for": 2989,
+     "against": 2584
+    },
+    "form": null,
+    "description": "Promotion - BBL (Play Offs: Quarter-finals)"
+   },
+   {
+    "position": 2,
+    "stage": "BBL - Regular Season",
+    "group": {
+     "name": "Regular Season",
+     "points": 0
+    },
+    "team": {
+     "id": 519,
+     "name": "Alba Berlin",
+     "logo": "https://media.api-sports.io/basketball/teams/519.png"
+    },
+    "league": {
+     "id": 40,
+     "name": "BBL",
+     "type": "League",
+     "season": "2023-2024",
+     "logo": "https://media.api-sports.io/basketball/leagues/40.png"
+    },
+    "country": {
+     "id": 17,
+     "name": "Germany",
+     "code": "DE",
+     "flag": "https://media.api-sports.io/flags/de.svg"
+    },
+    "games": {
+     "played": 34,
+     "win": {
+      "total": 27,
+      "percentage": "0.794"
+     },
+     "lose": {
+      "total": 7,
+      "percentage": "0.206"
+     }
+    },
+    "points": {
+     "for": 3048,
+     "against": 2748
+    },
+    "form": null,
+    "description": "Promotion - BBL (Play Offs: Quarter-finals)"
+   },
+   {
+    "position": 3,
+    "stage": "BBL - Regular Season",
+    "group": {
+     "name": "Regular Season",
+     "points": 0
+    },
+    "team": {
+     "id": 550,
+     "name": "Chemnitz",
+     "logo": "https://media.api-sports.io/basketball/teams/550.png"
+    },
+    "league": {
+     "id": 40,
+     "name": "BBL",
+     "type": "League",
+     "season": "2023-2024",
+     "logo": "https://media.api-sports.io/basketball/leagues/40.png"
+    },
+    "country": {
+     "id": 17,
+     "name": "Germany",
+     "code": "DE",
+     "flag": "https://media.api-sports.io/flags/de.svg"
+    },
+    "games": {
+     "played": 34,
+     "win": {
+      "total": 26,
+      "percentage": "0.765"
+     },
+     "lose": {
+      "total": 8,
+      "percentage": "0.235"
+     }
+    },
+    "points": {
+     "for": 3019,
+     "against": 2680
+    },
+    "form": null,
+    "description": "Promotion - BBL (Play Offs: Quarter-finals)"
+   }
+  ]
+ ]
+}

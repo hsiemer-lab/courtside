@@ -2,14 +2,16 @@ import SwiftUI
 import CourtsideCore
 
 struct SettingsView: View {
-    let staticData: StaticData
-    let preferences: UserPreferences
-
+    @Environment(GameRepository.self) private var repository
+    @Environment(\.appContext) private var context
     @State private var isEditingSelection = false
+    #if DEBUG
+    @AppStorage(AppBootstrap.demoDefaultsKey) private var useDemoData = false
+    #endif
 
     private var selectedLeaguesText: String {
-        let names = staticData.orderedLeagues
-            .filter { preferences.selectedLeagues.contains($0.id) }
+        let names = context.staticData.orderedLeagues
+            .filter { context.preferences.selectedLeagues.contains($0.id) }
             .map(\.shortName)
         return names.isEmpty ? "keine" : names.joined(separator: ", ")
     }
@@ -19,35 +21,96 @@ struct SettingsView: View {
             Form {
                 Section("Meine Auswahl") {
                     LabeledContent("Ligen", value: selectedLeaguesText)
-                    LabeledContent("Favoriten", value: "\(preferences.favoriteClubIds.count)")
+                    LabeledContent("Favoriten", value: "\(context.preferences.favoriteClubIds.count)")
                     Button("Ligen und Clubs ändern") { isEditingSelection = true }
                 }
 
                 Section {
-                    LabeledContent("Saison", value: staticData.season)
-                    LabeledContent("Clubs", value: "\(staticData.clubs.count)")
-                    LabeledContent("Offene Einträge", value: "\(staticData.openTodoCount)")
+                    LabeledContent("Anbieter", value: repository.isDemo ? "Demo-Daten" : "API-Basketball")
+                    LabeledContent("API-Key", value: repository.hasAPIKey ? "hinterlegt" : "fehlt")
+                    LabeledContent(
+                        "Letzter Abruf",
+                        value: repository.lastSuccess.map { "\(BerlinTime.dateTime($0)) Uhr" } ?? "noch keiner"
+                    )
+                    if let message = repository.errorMessage {
+                        LabeledContent("Letzter Fehler") {
+                            Text(message)
+                                .foregroundStyle(.orange)
+                        }
+                    }
+                    NavigationLink("Abrufprotokoll") { FetchLogView() }
+                    #if DEBUG
+                    Toggle("Demo-Daten verwenden", isOn: $useDemoData)
+                    #endif
+                } header: {
+                    Text("Datenquelle")
+                } footer: {
+                    Text("Spielpläne werden höchstens alle 12 Stunden neu geladen, Ergebnisse beendeter Spiele nicht erneut abgerufen. Den API-Key trägst du in Secrets.xcconfig ein.")
+                }
+
+                Section {
+                    LabeledContent("Saison", value: context.staticData.season)
+                    LabeledContent("Clubs", value: "\(context.staticData.clubs.count)")
+                    LabeledContent("Offene Einträge", value: "\(context.staticData.openTodoCount)")
                 } header: {
                     Text("Stammdaten")
                 } footer: {
                     Text("Offene Einträge sind Clubs und Hallen, deren Angaben noch ergänzt oder geprüft werden müssen. Fehlende Angaben blendet die App aus.")
                 }
 
-                Section("Datenquellen") {
-                    Text("Clubs und Hallen: eigene Stammdaten-Datei. Spieldaten: API-Basketball (ab Phase 2). News: Feeds der Clubs und Ligen (ab Phase 5).")
+                Section("Hinweis") {
+                    Text("Spieldaten: API-Basketball (api-sports.io). Clubs, Hallen und Links: eigene Stammdaten. Karten: Apple Karten. Vereins- und Ligamarken gehören ihren Inhabern.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
             }
             .navigationTitle("Einstellungen")
             .sheet(isPresented: $isEditingSelection) {
-                OnboardingView(staticData: staticData, preferences: preferences, mode: .edit)
+                OnboardingView(staticData: context.staticData, preferences: context.preferences, mode: .edit)
             }
+            #if DEBUG
+            .onChange(of: useDemoData) { _, enabled in
+                repository.setDemoMode(enabled)
+            }
+            #endif
         }
     }
 }
 
+private struct FetchLogView: View {
+    @Environment(GameRepository.self) private var repository
+
+    var body: some View {
+        List {
+            if repository.log.isEmpty {
+                Text("Seit dem App-Start wurde noch nichts abgerufen.")
+                    .foregroundStyle(.secondary)
+            }
+            ForEach(repository.log.reversed()) { entry in
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack {
+                        Image(systemName: entry.error == nil ? "checkmark.circle" : "xmark.octagon")
+                            .foregroundStyle(entry.error == nil ? AnyShapeStyle(.green) : AnyShapeStyle(.red))
+                            .accessibilityLabel(entry.error == nil ? "Erfolgreich" : "Fehler")
+                        Text(entry.request)
+                        Spacer()
+                        Text(BerlinTime.time(entry.date))
+                            .monospacedDigit()
+                            .foregroundStyle(.secondary)
+                    }
+                    if let error = entry.error {
+                        Text(error)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
+        }
+        .navigationTitle("Abrufprotokoll")
+    }
+}
+
 #Preview {
-    SettingsView(staticData: PreviewData.staticData, preferences: PreviewData.preferences)
-        .modelContainer(for: StoredPreferences.self, inMemory: true)
+    SettingsView()
+        .previewEnvironment()
 }
