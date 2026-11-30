@@ -1,10 +1,10 @@
-#if DEBUG
 import Foundation
 import SwiftData
 import SwiftUI
 import CourtsideCore
 
-/// Fictional mock data for SwiftUI previews only. Never shipped as real master data.
+/// Fictional mock data for SwiftUI previews only. Never used as real master data.
+/// Not wrapped in `#if DEBUG`, because `#Preview` blocks are compiled in Release builds too.
 @MainActor
 enum PreviewData {
     static let season = "2026-2027"
@@ -45,7 +45,6 @@ enum PreviewData {
 
     static let container: ModelContainer = {
         let configuration = ModelConfiguration(isStoredInMemoryOnly: true)
-        // swiftlint:disable:next force_try
         return try! ModelContainer(
             for: StoredPreferences.self, CachedGame.self, CachedStandings.self, FetchRecord.self,
             configurations: configuration
@@ -73,4 +72,3 @@ extension View {
             .modelContainer(PreviewData.container)
     }
 }
-#endif

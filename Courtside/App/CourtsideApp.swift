@@ -31,7 +31,7 @@ enum AppBootstrap {
         case failed(String)
     }
 
-    static let demoDefaultsKey = "useDemoData"
+    nonisolated static let demoDefaultsKey = "useDemoData"
 
     static func start() -> State {
         let staticData: StaticData

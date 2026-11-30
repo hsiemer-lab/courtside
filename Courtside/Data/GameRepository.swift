@@ -220,7 +220,7 @@ final class GameRepository {
     }
 
     /// Runs one request; returns the user-facing error message on failure.
-    private func run(_ label: String, _ operation: () async throws -> Void) async -> String? {
+    private func run(_ label: String, _ operation: @MainActor () async throws -> Void) async -> String? {
         do {
             try await operation()
             appendLog(label, error: nil)

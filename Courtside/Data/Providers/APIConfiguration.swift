@@ -8,7 +8,8 @@ enum APIConfiguration {
     static var apiBasketballKey: String? {
         guard let raw = Bundle.main.object(forInfoDictionaryKey: apiBasketballInfoKey) as? String else { return nil }
         let key = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        // An unresolved build setting stays as "$(...)".
+        // Without Secrets.xcconfig the build setting expands to an empty string; also guard
+        // against a literal "$(...)" left in the Info.plist.
         return key.isEmpty || key.hasPrefix("$(") ? nil : key
     }
 
