@@ -1,0 +1,1235 @@
+{
+  "schemaVersion": 1,
+  "season": "2026-2027",
+  "notes": "Clubnamen und theSportsDB-IDs stammen aus den Spielen der Saison 2026-2027 bei TheSportsDB (Abruf 30.11.2026, nur die ersten 15 Spiele je Liga). Namen sind Kurzformen des Anbieters und sollten durch die offiziellen Namen ersetzt werden. DBBL ist unvollständig (z. B. fehlen die halfit Lions), ProB fehlt komplett. Alle Hallen, Adressen, Koordinaten und URLs sind offen (todo). Nichts davon wurde geschätzt.",
+  "leagues": [
+    {
+      "id": "bbl",
+      "name": "easyCredit BBL",
+      "shortName": "BBL",
+      "gender": "male",
+      "season": "2026-2027"
+    },
+    {
+      "id": "proA",
+      "name": "BARMER 2. Basketball Bundesliga ProA",
+      "shortName": "ProA",
+      "gender": "male",
+      "season": "2026-2027"
+    },
+    {
+      "id": "proB",
+      "name": "BARMER 2. Basketball Bundesliga ProB",
+      "shortName": "ProB",
+      "gender": "male",
+      "season": "2026-2027"
+    },
+    {
+      "id": "dbbl1",
+      "name": "Toyota 1. DBBL",
+      "shortName": "DBBL",
+      "gender": "female",
+      "season": "2026-2027"
+    }
+  ],
+  "clubs": [
+    {
+      "id": "bbl-alba-berlin",
+      "name": "ALBA Berlin",
+      "shortName": null,
+      "league": "bbl",
+      "venueId": "venue-bbl-alba-berlin",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 135416
+      },
+      "todo": true
+    },
+    {
+      "id": "bbl-bamberg-baskets",
+      "name": "Bamberg Baskets",
+      "shortName": null,
+      "league": "bbl",
+      "venueId": "venue-bbl-bamberg-baskets",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 135420
+      },
+      "todo": true
+    },
+    {
+      "id": "bbl-baskets-oldenburg",
+      "name": "Baskets Oldenburg",
+      "shortName": null,
+      "league": "bbl",
+      "venueId": "venue-bbl-baskets-oldenburg",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 135423
+      },
+      "todo": true
+    },
+    {
+      "id": "bbl-bayern-muenchen-basketball",
+      "name": "Bayern München Basketball",
+      "shortName": null,
+      "league": "bbl",
+      "venueId": "venue-bbl-bayern-muenchen-basketball",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 135424
+      },
+      "todo": true
+    },
+    {
+      "id": "bbl-bonn",
+      "name": "Bonn",
+      "shortName": null,
+      "league": "bbl",
+      "venueId": "venue-bbl-bonn",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 135432
+      },
+      "todo": true
+    },
+    {
+      "id": "bbl-braunschweig",
+      "name": "Braunschweig",
+      "shortName": null,
+      "league": "bbl",
+      "venueId": "venue-bbl-braunschweig",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 135418
+      },
+      "todo": true
+    },
+    {
+      "id": "bbl-gladiators-trier",
+      "name": "Gladiators Trier",
+      "shortName": null,
+      "league": "bbl",
+      "venueId": "venue-bbl-gladiators-trier",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 137371
+      },
+      "todo": true
+    },
+    {
+      "id": "bbl-hamburg-towers",
+      "name": "Hamburg Towers",
+      "shortName": null,
+      "league": "bbl",
+      "venueId": "venue-bbl-hamburg-towers",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 137288
+      },
+      "todo": true
+    },
+    {
+      "id": "bbl-ludwigsburg",
+      "name": "Ludwigsburg",
+      "shortName": null,
+      "league": "bbl",
+      "venueId": "venue-bbl-ludwigsburg",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 135427
+      },
+      "todo": true
+    },
+    {
+      "id": "bbl-mitteldeutscher-bc",
+      "name": "Mitteldeutscher BC",
+      "shortName": null,
+      "league": "bbl",
+      "venueId": "venue-bbl-mitteldeutscher-bc",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 135428
+      },
+      "todo": true
+    },
+    {
+      "id": "bbl-niners-chemnitz",
+      "name": "Niners Chemnitz",
+      "shortName": null,
+      "league": "bbl",
+      "venueId": "venue-bbl-niners-chemnitz",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 140488
+      },
+      "todo": true
+    },
+    {
+      "id": "bbl-phoenix-hagen",
+      "name": "Phoenix Hagen",
+      "shortName": null,
+      "league": "bbl",
+      "venueId": "venue-bbl-phoenix-hagen",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 137370
+      },
+      "todo": true
+    },
+    {
+      "id": "bbl-rasta-vechta",
+      "name": "Rasta Vechta",
+      "shortName": null,
+      "league": "bbl",
+      "venueId": "venue-bbl-rasta-vechta",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 136335
+      },
+      "todo": true
+    },
+    {
+      "id": "bbl-rostock-seawolves",
+      "name": "Rostock Seawolves",
+      "shortName": null,
+      "league": "bbl",
+      "venueId": "venue-bbl-rostock-seawolves",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 144604
+      },
+      "todo": true
+    },
+    {
+      "id": "bbl-s-oliver-wuerzburg",
+      "name": "s.Oliver Würzburg",
+      "shortName": null,
+      "league": "bbl",
+      "venueId": "venue-bbl-s-oliver-wuerzburg",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 135918
+      },
+      "todo": true
+    },
+    {
+      "id": "bbl-science-city-jena",
+      "name": "Science City Jena",
+      "shortName": null,
+      "league": "bbl",
+      "venueId": "venue-bbl-science-city-jena",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 135919
+      },
+      "todo": true
+    },
+    {
+      "id": "bbl-skyliners-frankfurt",
+      "name": "Skyliners Frankfurt",
+      "shortName": null,
+      "league": "bbl",
+      "venueId": "venue-bbl-skyliners-frankfurt",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 135425
+      },
+      "todo": true
+    },
+    {
+      "id": "bbl-ulm",
+      "name": "Ulm",
+      "shortName": null,
+      "league": "bbl",
+      "venueId": "venue-bbl-ulm",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 135430
+      },
+      "todo": true
+    },
+    {
+      "id": "proa-artland-dragons",
+      "name": "Artland Dragons",
+      "shortName": null,
+      "league": "proA",
+      "venueId": "venue-proa-artland-dragons",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 137372
+      },
+      "todo": true
+    },
+    {
+      "id": "proa-baskets-koblenz",
+      "name": "Baskets Koblenz",
+      "shortName": null,
+      "league": "proA",
+      "venueId": "venue-proa-baskets-koblenz",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 148299
+      },
+      "todo": true
+    },
+    {
+      "id": "proa-baskets-wolmirstedt",
+      "name": "Baskets Wolmirstedt",
+      "shortName": null,
+      "league": "proA",
+      "venueId": "venue-proa-baskets-wolmirstedt",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 153392
+      },
+      "todo": true
+    },
+    {
+      "id": "proa-bayreuth",
+      "name": "Bayreuth",
+      "shortName": null,
+      "league": "proA",
+      "venueId": "venue-proa-bayreuth",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 135426
+      },
+      "todo": true
+    },
+    {
+      "id": "proa-bg-goettingen",
+      "name": "BG Göttingen",
+      "shortName": null,
+      "league": "proA",
+      "venueId": "venue-proa-bg-goettingen",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 135419
+      },
+      "todo": true
+    },
+    {
+      "id": "proa-crailsheim-merlins",
+      "name": "Crailsheim Merlins",
+      "shortName": null,
+      "league": "proA",
+      "venueId": "venue-proa-crailsheim-merlins",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 135421
+      },
+      "todo": true
+    },
+    {
+      "id": "proa-eisbaeren-bremerhaven",
+      "name": "Eisbären Bremerhaven",
+      "shortName": null,
+      "league": "proA",
+      "venueId": "venue-proa-eisbaeren-bremerhaven",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 135422
+      },
+      "todo": true
+    },
+    {
+      "id": "proa-etb-miners-essen",
+      "name": "ETB Miners Essen",
+      "shortName": null,
+      "league": "proA",
+      "venueId": "venue-proa-etb-miners-essen",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 156113
+      },
+      "todo": true
+    },
+    {
+      "id": "proa-giessen-46ers",
+      "name": "Gießen 46ers",
+      "shortName": null,
+      "league": "proA",
+      "venueId": "venue-proa-giessen-46ers",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 135916
+      },
+      "todo": true
+    },
+    {
+      "id": "proa-kirchheim-knights",
+      "name": "Kirchheim Knights",
+      "shortName": null,
+      "league": "proA",
+      "venueId": "venue-proa-kirchheim-knights",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 144607
+      },
+      "todo": true
+    },
+    {
+      "id": "proa-nuernberg-falcons-bc",
+      "name": "Nürnberg Falcons BC",
+      "shortName": null,
+      "league": "proA",
+      "venueId": "venue-proa-nuernberg-falcons-bc",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 144602
+      },
+      "todo": true
+    },
+    {
+      "id": "proa-orangeacademy",
+      "name": "OrangeAcademy",
+      "shortName": null,
+      "league": "proA",
+      "venueId": "venue-proa-orangeacademy",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 156112
+      },
+      "todo": true
+    },
+    {
+      "id": "proa-paderborn-baskets",
+      "name": "Paderborn Baskets",
+      "shortName": null,
+      "league": "proA",
+      "venueId": "venue-proa-paderborn-baskets",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 144606
+      },
+      "todo": true
+    },
+    {
+      "id": "proa-ps-karlsruhe-lions",
+      "name": "PS Karlsruhe Lions",
+      "shortName": null,
+      "league": "proA",
+      "venueId": "venue-proa-ps-karlsruhe-lions",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 144603
+      },
+      "todo": true
+    },
+    {
+      "id": "proa-rheinstars-koeln",
+      "name": "RheinStars Köln",
+      "shortName": null,
+      "league": "proA",
+      "venueId": "venue-proa-rheinstars-koeln",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 146989
+      },
+      "todo": true
+    },
+    {
+      "id": "proa-sparkassenstars-bochum",
+      "name": "SparkassenStars Bochum",
+      "shortName": null,
+      "league": "proA",
+      "venueId": "venue-proa-sparkassenstars-bochum",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 144608
+      },
+      "todo": true
+    },
+    {
+      "id": "proa-tigers-tuebingen",
+      "name": "Tigers Tübingen",
+      "shortName": null,
+      "league": "proA",
+      "venueId": "venue-proa-tigers-tuebingen",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 135433
+      },
+      "todo": true
+    },
+    {
+      "id": "proa-usc-heidelberg",
+      "name": "USC Heidelberg",
+      "shortName": null,
+      "league": "proA",
+      "venueId": "venue-proa-usc-heidelberg",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 143917
+      },
+      "todo": true
+    },
+    {
+      "id": "dbbl1-alba-berlin-women",
+      "name": "Alba Berlin Women",
+      "shortName": null,
+      "league": "dbbl1",
+      "venueId": "venue-dbbl1-alba-berlin-women",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 147728
+      },
+      "todo": true
+    },
+    {
+      "id": "dbbl1-angels-noerdlingen-women",
+      "name": "Angels Nördlingen Women",
+      "shortName": null,
+      "league": "dbbl1",
+      "venueId": "venue-dbbl1-angels-noerdlingen-women",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 154122
+      },
+      "todo": true
+    },
+    {
+      "id": "dbbl1-eisvoegel-usc-freiburg",
+      "name": "Eisvögel USC Freiburg",
+      "shortName": null,
+      "league": "dbbl1",
+      "venueId": "venue-dbbl1-eisvoegel-usc-freiburg",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 154123
+      },
+      "todo": true
+    },
+    {
+      "id": "dbbl1-herner-tc-women",
+      "name": "Herner TC Women",
+      "shortName": null,
+      "league": "dbbl1",
+      "venueId": "venue-dbbl1-herner-tc-women",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 154124
+      },
+      "todo": true
+    },
+    {
+      "id": "dbbl1-marburg-women",
+      "name": "Marburg Women",
+      "shortName": null,
+      "league": "dbbl1",
+      "venueId": "venue-dbbl1-marburg-women",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 150289
+      },
+      "todo": true
+    },
+    {
+      "id": "dbbl1-mitteldeutscher-bc-women",
+      "name": "Mitteldeutscher BC Women",
+      "shortName": null,
+      "league": "dbbl1",
+      "venueId": "venue-dbbl1-mitteldeutscher-bc-women",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 154121
+      },
+      "todo": true
+    },
+    {
+      "id": "dbbl1-panthers-osnabrueck-women",
+      "name": "Panthers Osnabrück Women",
+      "shortName": null,
+      "league": "dbbl1",
+      "venueId": "venue-dbbl1-panthers-osnabrueck-women",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 151607
+      },
+      "todo": true
+    },
+    {
+      "id": "dbbl1-saarlouis-royals",
+      "name": "Saarlouis Royals",
+      "shortName": null,
+      "league": "dbbl1",
+      "venueId": "venue-dbbl1-saarlouis-royals",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 153193
+      },
+      "todo": true
+    },
+    {
+      "id": "dbbl1-stars-keltern",
+      "name": "Stars Keltern",
+      "shortName": null,
+      "league": "dbbl1",
+      "venueId": "venue-dbbl1-stars-keltern",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 151534
+      },
+      "todo": true
+    },
+    {
+      "id": "dbbl1-tk-hannover-luchse-women",
+      "name": "TK Hannover Luchse Women",
+      "shortName": null,
+      "league": "dbbl1",
+      "venueId": "venue-dbbl1-tk-hannover-luchse-women",
+      "website": null,
+      "ticketURL": null,
+      "newsFeedURL": null,
+      "logoAsset": null,
+      "primaryColorHex": null,
+      "providerIds": {
+        "theSportsDB": 154125
+      },
+      "todo": true
+    }
+  ],
+  "venues": [
+    {
+      "id": "venue-bbl-alba-berlin",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-bbl-bamberg-baskets",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-bbl-baskets-oldenburg",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-bbl-bayern-muenchen-basketball",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-bbl-bonn",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-bbl-braunschweig",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-bbl-gladiators-trier",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-bbl-hamburg-towers",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-bbl-ludwigsburg",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-bbl-mitteldeutscher-bc",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-bbl-niners-chemnitz",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-bbl-phoenix-hagen",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-bbl-rasta-vechta",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-bbl-rostock-seawolves",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-bbl-s-oliver-wuerzburg",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-bbl-science-city-jena",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-bbl-skyliners-frankfurt",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-bbl-ulm",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-proa-artland-dragons",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-proa-baskets-koblenz",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-proa-baskets-wolmirstedt",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-proa-bayreuth",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-proa-bg-goettingen",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-proa-crailsheim-merlins",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-proa-eisbaeren-bremerhaven",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-proa-etb-miners-essen",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-proa-giessen-46ers",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-proa-kirchheim-knights",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-proa-nuernberg-falcons-bc",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-proa-orangeacademy",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-proa-paderborn-baskets",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-proa-ps-karlsruhe-lions",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-proa-rheinstars-koeln",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-proa-sparkassenstars-bochum",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-proa-tigers-tuebingen",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-proa-usc-heidelberg",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-dbbl1-alba-berlin-women",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-dbbl1-angels-noerdlingen-women",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-dbbl1-eisvoegel-usc-freiburg",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-dbbl1-herner-tc-women",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-dbbl1-marburg-women",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-dbbl1-mitteldeutscher-bc-women",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-dbbl1-panthers-osnabrueck-women",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-dbbl1-saarlouis-royals",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-dbbl1-stars-keltern",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    },
+    {
+      "id": "venue-dbbl1-tk-hannover-luchse-women",
+      "name": null,
+      "street": null,
+      "postalCode": null,
+      "city": null,
+      "latitude": null,
+      "longitude": null,
+      "todo": true
+    }
+  ]
+}
