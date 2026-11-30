@@ -31,11 +31,10 @@ final class NearbyModel {
 
     @ObservationIgnored private var didApplyDefaults = false
     @ObservationIgnored private let curatedPlaces: [BasketballPlace]
-    @ObservationIgnored private let placesProvider: any PlacesProvider
+    @ObservationIgnored private let placesSearch = ApplePlacesSearch()
     @ObservationIgnored private var placesCache: [String: [BasketballPlace]] = [:]
 
-    init(placesProvider: any PlacesProvider = OverpassPlacesProvider()) {
-        self.placesProvider = placesProvider
+    init() {
         switch BundleStaticData.loadPlaces() {
         case .success(let places):
             curatedPlaces = places
@@ -97,13 +96,13 @@ final class NearbyModel {
         isLoadingPlaces = true
         defer { isLoadingPlaces = false }
         do {
-            let osm = try await placesProvider.places(around: center, radiusKm: radius)
-            placesCache[key] = osm
-            places = PlaceFinder.combine(curated: curatedPlaces, osm: osm, center: center, radiusKm: radius)
+            let found = try await placesSearch.places(around: center, radiusKm: radius)
+            placesCache[key] = found
+            places = PlaceFinder.combine(curated: curatedPlaces, osm: found, center: center, radiusKm: radius)
             placesError = nil
         } catch {
             places = PlaceFinder.combine(curated: curatedPlaces, osm: [], center: center, radiusKm: radius)
-            placesError = "Plätze aus OpenStreetMap konnten nicht geladen werden. (\((error as? LocalizedError)?.errorDescription ?? error.localizedDescription))"
+            placesError = "Plätze aus Apple Karten konnten nicht geladen werden. (\(error.localizedDescription))"
         }
     }
 }

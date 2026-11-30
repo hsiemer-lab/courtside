@@ -296,7 +296,7 @@ private struct PlacesSection: View {
         } header: {
             Text("Basketball-Orte bis \(Int(model.placesRadiusKm)) km")
         } footer: {
-            Text("Freiplätze und Hallen: © OpenStreetMap-Mitwirkende. Die Daten können unvollständig sein.")
+            Text("Plätze und Hallen aus Apple Karten, besondere Orte aus der Courtside-Liste. Kleine Freiplätze fehlen dort manchmal.")
         }
     }
 }
@@ -610,9 +610,9 @@ struct PlaceDetailView: View {
                         Button { safariLink = IdentifiedURL(url: website) } label: { Label("Website", systemImage: "safari") }
                     }
                 } footer: {
-                    Text(place.place.source == "OpenStreetMap"
-                         ? "Quelle: © OpenStreetMap-Mitwirkende (ODbL)."
-                         : "Quelle: Courtside-Ortsliste, Angaben laut Website des Betreibers.")
+                    Text(place.place.source == "Courtside"
+                         ? "Quelle: Courtside-Ortsliste, Angaben laut Website des Betreibers."
+                         : "Quelle: \(place.place.source).")
                 }
             }
             .navigationTitle(place.place.kind.label)
@@ -648,7 +648,7 @@ struct PlaceDetailView: View {
         place: BasketballPlace(
             id: "p", name: "Beispielplatz", kind: .court,
             coordinate: GeoPoint(latitude: 51.25, longitude: 6.39),
-            hoops: 2, isLit: true, surface: "Asphalt", source: "OpenStreetMap"
+            hoops: 2, isLit: true, surface: "Asphalt", source: "Apple Karten"
         ),
         distanceKm: 1.4
     ))

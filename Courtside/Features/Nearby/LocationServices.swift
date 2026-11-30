@@ -134,7 +134,7 @@ final class PlaceSearch {
     }
 }
 
-/// Street and district for places without an address (most OpenStreetMap courts), resolved
+/// Street and district for places without an address, resolved
 /// on the device via Apple's reverse geocoder, one request at a time and cached.
 @MainActor
 @Observable
@@ -182,5 +182,98 @@ final class PlaceAddressResolver {
                 continuation.resume(returning: text.isEmpty ? nil : text)
             }
         }
+    }
+}
+
+/// Basketball courts and halls from Apple Maps (MapKit), no third-party server.
+/// iOS 18+: points of interest of the category "basketball"; additionally a text search
+/// for "Basketball" (on iOS 17 filtered to names containing "basket").
+@MainActor
+final class ApplePlacesSearch {
+    static let sourceName = "Apple Karten"
+
+    func places(around center: GeoPoint, radiusKm: Double) async throws -> [BasketballPlace] {
+        var results: [BasketballPlace] = []
+        var lastError: (any Error)?
+
+        if #available(iOS 18.0, *) {
+            let request = MKLocalPointsOfInterestRequest(center: center.coordinate, radius: radiusKm * 1000)
+            request.pointOfInterestFilter = MKPointOfInterestFilter(including: [.basketball])
+            do {
+                results += try await run(MKLocalSearch(request: request), requireBasketInName: false)
+            } catch {
+                lastError = error
+            }
+        }
+
+        for query in ["Basketball", "Basketballplatz"] {
+            let request = MKLocalSearch.Request()
+            request.naturalLanguageQuery = query
+            request.resultTypes = .pointOfInterest
+            request.region = MKCoordinateRegion(
+                center: center.coordinate,
+                latitudinalMeters: radiusKm * 2000,
+                longitudinalMeters: radiusKm * 2000
+            )
+            var requireBasketInName = true
+            if #available(iOS 18.0, *) {
+                request.regionPriority = .required
+                request.pointOfInterestFilter = MKPointOfInterestFilter(including: [.basketball])
+                requireBasketInName = false
+            }
+            do {
+                results += try await run(MKLocalSearch(request: request), requireBasketInName: requireBasketInName)
+            } catch {
+                lastError = error
+            }
+        }
+
+        if results.isEmpty, let lastError {
+            throw lastError
+        }
+        var seen: Set<String> = []
+        return results.filter { seen.insert($0.id).inserted }
+    }
+
+    private func run(_ search: MKLocalSearch, requireBasketInName: Bool) async throws -> [BasketballPlace] {
+        try await withCheckedThrowingContinuation { continuation in
+            search.start { response, error in
+                if let error {
+                    let nsError = error as NSError
+                    if nsError.domain == MKErrorDomain && nsError.code == Int(MKError.Code.placemarkNotFound.rawValue) {
+                        continuation.resume(returning: [])
+                    } else {
+                        continuation.resume(throwing: error)
+                    }
+                    return
+                }
+                let places = (response?.mapItems ?? []).compactMap { item in
+                    Self.place(from: item, requireBasketInName: requireBasketInName)
+                }
+                continuation.resume(returning: places)
+            }
+        }
+    }
+
+    nonisolated static func place(from item: MKMapItem, requireBasketInName: Bool) -> BasketballPlace? {
+        if item.pointOfInterestCategory == .store { return nil }
+        let name = item.name
+        let lowercased = (name ?? "").lowercased()
+        if requireBasketInName && !lowercased.contains("basket") { return nil }
+        let placemark = item.placemark
+        let coordinate = placemark.coordinate
+        let street = [placemark.thoroughfare, placemark.subThoroughfare].compactMap { $0 }.joined(separator: " ")
+        let city = [placemark.postalCode, placemark.locality].compactMap { $0 }.joined(separator: " ")
+        let address = [street, city].filter { !$0.isEmpty }.joined(separator: ", ")
+        let isHall = ["halle", "arena", "dome", "center", "centre", "gym"].contains { lowercased.contains($0) }
+        return BasketballPlace(
+            id: "apple-\(Int((coordinate.latitude * 10_000).rounded()))-\(Int((coordinate.longitude * 10_000).rounded()))",
+            name: name,
+            kind: isHall ? .hall : .court,
+            coordinate: GeoPoint(latitude: coordinate.latitude, longitude: coordinate.longitude),
+            address: address.isEmpty ? nil : address,
+            website: item.url,
+            source: sourceName
+        )
     }
 }

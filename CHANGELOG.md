@@ -17,6 +17,8 @@ Nachtrag:
 - **Design „Arena“:** App-Icon und Logo (Basketball über Dreierlinie, `tools/make_brand.py`), dunkle Arena-Flächen mit Spielfeldlinien, Anzeigetafel-Schrift (schmal, fett) für Spielstände und Titel, Anzeigetafel-Kopf im Spieldetail, große Karte „Nächstes Spiel / Jetzt live“ in Meine Spiele, Club-Kopf auf Arena-Hintergrund, Begrüßung mit Wortmarke im Onboarding, gefüllte Tab-Symbole.
 
 - **Basketball-Orte:** Unter jedem Platz steht Straße und Stadtteil (Apple-Geocoder auf dem Gerät, zwischengespeichert). Server-Kette jetzt overpass-api.de → overpass.kumi.systems → overpass.private.coffee (maps.mail.ru entfernt); bei Fehlern zeigt die App den Grund je Server.
+- **Basketball-Orte jetzt aus Apple Karten (MapKit)** statt OpenStreetMap, weil die Overpass-Server auf dem Gerät nicht erreichbar waren: ab iOS 18 Kategorie „Basketball“, zusätzlich Textsuche „Basketball“/„Basketballplatz“ (auf iOS 17 nur Treffer mit „basket“ im Namen). Kein fremder Server, Adresse kommt mit. Der Overpass-Code bleibt im Paket (getestet), wird von der App aber nicht mehr genutzt.
+- **Mini-Spiel mit Perspektive:** Der Ball fliegt in die Tiefe, wird kleiner und erreicht die Korbebene erst kurz vor dem höchsten Punkt; vorher fliegt er vor dem Korb, danach fällt er hinter Ring und Netz. Zu flache Würfe prallen von unten am Ring ab.
 - **Mini-Spiel „Courtside Shootout“:** Tipp auf den Ball oben links in „Meine Spiele“. Ball in 30 Sekunden per Wischgeste in den Korb werfen, ab dem dritten Treffer wandert der Korb, Bestwert wird gespeichert, Haptik bei Treffer und Ringberührung. Physik in `CourtsideCore` (`HoopGame`) mit Tests.
 
 Offen:

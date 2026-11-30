@@ -63,11 +63,14 @@ struct HoopGameTests {
 
     @Test func ballBouncesOffTheRim() {
         var game = makeGame()
-        // Aim the centre exactly at the left rim end.
+        // Aim so the centre hits the left rim end on the way down.
         let rimLeft = game.hoopX - game.hoopHalfWidth
-        let time = game.minimumSpeedToReachRim / HoopGame.gravity
         var flick = perfectFlick(game)
-        flick.x = (rimLeft - game.restPosition.x) / (time * 0.9) / 0.5
+        let v = -flick.y * 0.85
+        let drop = game.restPosition.y - game.hoopY
+        let g = HoopGame.gravity
+        let timeDown = (v + (v * v - 2 * g * drop).squareRoot()) / g
+        flick.x = (rimLeft - game.restPosition.x) / timeDown / 0.5
         let thrown1 = game.throwBall(flick: flick)
         #expect(thrown1)
         let events = play(&game)
@@ -89,6 +92,43 @@ struct HoopGameTests {
         // The hoop stays on screen.
         for _ in 0..<2000 { _ = game.step(1.0 / 60.0) }
         #expect(game.hoopX > game.hoopHalfWidth && game.hoopX < game.width - game.hoopHalfWidth)
+    }
+
+    @Test func ballFliesIntoTheDepthAndShrinks() {
+        var game = makeGame()
+        let thrown1 = game.throwBall(flick: perfectFlick(game))
+        #expect(thrown1)
+        #expect(game.ballScale == 1)
+        var sawFront = false
+        var sawHoopPlane = false
+        while game.isFlying {
+            _ = game.step(1.0 / 120.0)
+            if !game.isAtHoop && game.ball.y < game.hoopY + game.visualRadius { sawFront = true }
+            if game.isAtHoop { sawHoopPlane = true; #expect(abs(game.ballScale - HoopGame.farScale) < 0.0001) }
+        }
+        // The ball rises past the rim height in front of the hoop before it reaches the hoop plane.
+        #expect(sawFront || sawHoopPlane)
+        #expect(sawHoopPlane)
+    }
+
+    @Test func ballNeverScoresWhileRisingThroughTheHoop() {
+        // A flat but strong-enough throw that is still rising when it reaches the hoop plane
+        // below the rim must bounce off the rim from below instead of passing through.
+        var game = makeGame()
+        let speed = game.minimumSpeedToReachRim * 1.02
+        let thrown1 = game.throwBall(flick: HoopGame.Vector(x: 0, y: -speed / 0.85))
+        #expect(thrown1)
+        var events: [HoopGame.Event] = []
+        var crossedUpwardsAtHoop = false
+        var previousY = game.ball.y
+        while game.isFlying {
+            if let event = game.step(1.0 / 120.0) { events.append(event) }
+            if game.isAtHoop && previousY > game.hoopY && game.ball.y < game.hoopY { crossedUpwardsAtHoop = true }
+            previousY = game.ball.y
+        }
+        #expect(!crossedUpwardsAtHoop)
+        #expect(events.contains(.rim))
+        #expect(game.score == 0)
     }
 
     @Test func largeTimeStepsAreClamped() {

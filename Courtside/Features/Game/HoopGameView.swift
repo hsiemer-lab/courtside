@@ -119,23 +119,13 @@ struct HoopGameView: View {
             let square = CGRect(x: hoopX - half * 0.6, y: board.maxY - half * 0.95, width: half * 1.2, height: half * 0.8)
             context.stroke(Path(square), with: .color(.white.opacity(0.85)), lineWidth: 2.5)
 
-            // Ball.
-            let r = game.ballRadius
-            var ballContext = context
-            ballContext.translateBy(x: game.ball.x, y: game.ball.y)
-            ballContext.rotate(by: .radians(game.spin))
-            let image = ballContext.resolve(Image("AppLogo"))
-            ballContext.draw(image, in: CGRect(x: -r, y: -r, width: 2 * r, height: 2 * r))
-
-            // Net in front of the ball.
+            // Net and rim.
             var net = Path()
             let netDepth = half * 1.4
             for index in 0...4 {
                 let t = Double(index) / 4
-                let top = CGPoint(x: hoopX - half + 2 * half * t, y: hoopY)
-                let bottom = CGPoint(x: hoopX - half * 0.6 + 1.2 * half * t, y: hoopY + netDepth)
-                net.move(to: top)
-                net.addLine(to: bottom)
+                net.move(to: CGPoint(x: hoopX - half + 2 * half * t, y: hoopY))
+                net.addLine(to: CGPoint(x: hoopX - half * 0.6 + 1.2 * half * t, y: hoopY + netDepth))
             }
             for row in 1...3 {
                 let t = Double(row) / 3
@@ -144,13 +134,34 @@ struct HoopGameView: View {
                 net.move(to: CGPoint(x: hoopX - half + inset, y: y))
                 net.addLine(to: CGPoint(x: hoopX + half - inset, y: y))
             }
-            context.stroke(net, with: .color(.white.opacity(0.7)), lineWidth: 1.5)
-
-            // Rim.
             var rim = Path()
             rim.move(to: CGPoint(x: hoopX - half, y: hoopY))
             rim.addLine(to: CGPoint(x: hoopX + half, y: hoopY))
-            context.stroke(rim, with: .color(Theme.scoreOrange), style: StrokeStyle(lineWidth: 6, lineCap: .round))
+
+            // Copies of a GraphicsContext draw into the same canvas; avoids capturing the inout parameter.
+            let canvas = context
+            func drawBall() {
+                let r = game.visualRadius
+                var ballContext = canvas
+                ballContext.translateBy(x: game.ball.x, y: game.ball.y)
+                ballContext.rotate(by: .radians(game.spin))
+                let image = ballContext.resolve(Image("AppLogo"))
+                ballContext.draw(image, in: CGRect(x: -r, y: -r, width: 2 * r, height: 2 * r))
+            }
+            func drawHoop() {
+                canvas.stroke(net, with: .color(.white.opacity(0.7)), lineWidth: 1.5)
+                canvas.stroke(rim, with: .color(Theme.scoreOrange), style: StrokeStyle(lineWidth: 6, lineCap: .round))
+            }
+
+            // Depth: in front of the hoop the ball covers it; in the hoop plane it drops
+            // behind the front of the rim and the net.
+            if game.isAtHoop {
+                drawBall()
+                drawHoop()
+            } else {
+                drawHoop()
+                drawBall()
+            }
         }
         .accessibilityHidden(true)
     }
@@ -212,7 +223,7 @@ struct HoopGameView: View {
                 Text("SHOOTOUT")
                     .font(Theme.scoreboard(38, weight: .black))
                     .foregroundStyle(Theme.scoreOrange)
-                Text("30 Sekunden. Wisch den Ball in den Korb – ab dem dritten Treffer bewegt sich der Korb.")
+                Text("30 Sekunden. Wisch den Ball in hohem Bogen in den Korb – ab dem dritten Treffer bewegt sich der Korb.")
                     .multilineTextAlignment(.center)
                     .foregroundStyle(.white.opacity(0.85))
                 if model.bestScore > 0 {
