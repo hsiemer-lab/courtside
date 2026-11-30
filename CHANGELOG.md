@@ -7,4 +7,10 @@
 - `tools/data-spike.sh`: Abrufskript für beide Anbieter, nutzt API-Keys aus Umgebungsvariablen.
 - `Secrets.example.xcconfig` als Vorlage.
 
-Offen: Tests mit echten Keys (API-Basketball, TheSportsDB Premium), danach endgültige Empfehlung pro Liga.
+- API-Basketball mit Free-Key getestet: Liga-IDs 40 (BBL), 41 (DBBL), 42 (ProA), 43 (ProB) bestätigt; Viertelergebnisse vorhanden.
+- **Empfehlung:** API-Basketball (Pro-Tarif) für BBL, ProA und DBBL; ProB vorerst „nur Termine“, weil dort keine Saison 2026-2027 angelegt ist. TheSportsDB als Ersatzquelle.
+
+Offen:
+- Upgrade auf API-Basketball Pro, dann Live-Aktualisierung an einem echten Spieltag messen und Vollständigkeit 2026-2027 prüfen.
+- ProB nach dem Upgrade erneut prüfen.
+- Offizielle Quelle für den ProB-Spielplan (Fallback) klären.

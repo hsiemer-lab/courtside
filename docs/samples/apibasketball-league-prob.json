@@ -1,0 +1,158 @@
+{
+  "id": 43,
+  "name": "Pro B",
+  "type": "League",
+  "logo": "https://media.api-sports.io/basketball/leagues/43.png",
+  "country": {
+    "id": 17,
+    "name": "Germany",
+    "code": "DE",
+    "flag": "https://media.api-sports.io/flags/de.svg"
+  },
+  "seasons": [
+    {
+      "season": "2020-2021",
+      "start": "2020-10-16",
+      "end": "2021-05-16",
+      "coverage": {
+        "games": {
+          "statistics": {
+            "teams": false,
+            "players": false
+          }
+        },
+        "standings": false,
+        "players": false,
+        "odds": false
+      }
+    },
+    {
+      "season": "2021-2022",
+      "start": "2021-09-18",
+      "end": "2022-05-22",
+      "coverage": {
+        "games": {
+          "statistics": {
+            "teams": false,
+            "players": false
+          }
+        },
+        "standings": false,
+        "players": false,
+        "odds": false
+      }
+    },
+    {
+      "season": "2017-2018",
+      "start": "2017-09-23",
+      "end": "2018-05-05",
+      "coverage": {
+        "games": {
+          "statistics": {
+            "teams": false,
+            "players": false
+          }
+        },
+        "standings": false,
+        "players": false,
+        "odds": false
+      }
+    },
+    {
+      "season": "2023-2024",
+      "start": "2023-09-30",
+      "end": "2024-05-26",
+      "coverage": {
+        "games": {
+          "statistics": {
+            "teams": false,
+            "players": false
+          }
+        },
+        "standings": true,
+        "players": false,
+        "odds": false
+      }
+    },
+    {
+      "season": "2019-2020",
+      "start": "2019-09-21",
+      "end": "2020-04-25",
+      "coverage": {
+        "games": {
+          "statistics": {
+            "teams": false,
+            "players": false
+          }
+        },
+        "standings": false,
+        "players": false,
+        "odds": false
+      }
+    },
+    {
+      "season": "2024-2025",
+      "start": "2024-09-27",
+      "end": "2025-05-25",
+      "coverage": {
+        "games": {
+          "statistics": {
+            "teams": false,
+            "players": false
+          }
+        },
+        "standings": true,
+        "players": false,
+        "odds": false
+      }
+    },
+    {
+      "season": "2022-2023",
+      "start": "2022-09-30",
+      "end": "2023-06-03",
+      "coverage": {
+        "games": {
+          "statistics": {
+            "teams": false,
+            "players": false
+          }
+        },
+        "standings": false,
+        "players": false,
+        "odds": false
+      }
+    },
+    {
+      "season": "2025-2026",
+      "start": "2025-09-27",
+      "end": "2026-05-17",
+      "coverage": {
+        "games": {
+          "statistics": {
+            "teams": false,
+            "players": false
+          }
+        },
+        "standings": true,
+        "players": false,
+        "odds": false
+      }
+    },
+    {
+      "season": "2018-2019",
+      "start": "2018-09-22",
+      "end": "2019-05-03",
+      "coverage": {
+        "games": {
+          "statistics": {
+            "teams": false,
+            "players": false
+          }
+        },
+        "standings": false,
+        "players": false,
+        "odds": false
+      }
+    }
+  ]
+}

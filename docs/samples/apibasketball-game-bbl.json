@@ -1,0 +1,58 @@
+{
+  "id": 354355,
+  "date": "2023-09-27T20:00:00+02:00",
+  "time": "20:00",
+  "timestamp": 1695837600,
+  "timezone": "Europe/Berlin",
+  "stage": null,
+  "week": "1",
+  "venue": "Ratiopharm Arena",
+  "status": {
+    "long": "Game Finished",
+    "short": "FT",
+    "timer": null
+  },
+  "league": {
+    "id": 40,
+    "name": "BBL",
+    "type": "League",
+    "season": "2023-2024",
+    "logo": "https://media.api-sports.io/basketball/leagues/40.png"
+  },
+  "country": {
+    "id": 17,
+    "name": "Germany",
+    "code": "DE",
+    "flag": "https://media.api-sports.io/flags/de.svg"
+  },
+  "teams": {
+    "home": {
+      "id": 533,
+      "name": "Ulm",
+      "logo": "https://media.api-sports.io/basketball/teams/533.png"
+    },
+    "away": {
+      "id": 550,
+      "name": "Chemnitz",
+      "logo": "https://media.api-sports.io/basketball/teams/550.png"
+    }
+  },
+  "scores": {
+    "home": {
+      "quarter_1": 31,
+      "quarter_2": 20,
+      "quarter_3": 13,
+      "quarter_4": 26,
+      "over_time": null,
+      "total": 90
+    },
+    "away": {
+      "quarter_1": 24,
+      "quarter_2": 18,
+      "quarter_3": 16,
+      "quarter_4": 27,
+      "over_time": null,
+      "total": 85
+    }
+  }
+}

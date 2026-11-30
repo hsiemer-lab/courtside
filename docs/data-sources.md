@@ -1,80 +1,91 @@
-# Datenquellen – Phase 0 (Entwurf)
+# Datenquellen – Phase 0
 
-Stand: 29.11.2026. **Status: Entwurf.** Echte Abrufe gab es bisher nur über den kostenlosen Test-Key von TheSportsDB (v1). API-Basketball und TheSportsDB Premium (v2, Live) sind noch ungetestet, weil die API-Keys fehlen. Alles, was nicht selbst abgerufen wurde, ist als **ungeprüft** markiert.
+Stand: 30.11.2026. Getestet mit dem kostenlosen Test-Key von TheSportsDB (API v1) und einem Free-Key von API-Basketball. TheSportsDB Premium (v2) ist nicht getestet. Alles, was nicht selbst abgerufen wurde, ist als **ungeprüft** markiert.
 
-## 1. Ergebnis auf einen Blick
+## 1. Empfehlung pro Liga
 
-| Liga | TheSportsDB | API-Basketball (api-sports.io) | Vorläufige Empfehlung |
+| Liga | Provider | Liga-ID | Begründung |
 |---|---|---|---|
-| easyCredit BBL | ✅ Liga 4441, Saison 2026-2027 vorhanden, Hallen gefüllt (getestet) | laut Abdeckungsliste vorhanden (ungeprüft); Liga-ID vermutlich 40 | offen bis zum Live-Test |
-| ProA | ✅ Liga 5132, Saison 2026-2027 vorhanden, Hallen leer (getestet) | laut Abdeckungsliste vorhanden (ungeprüft); Liga-ID vermutlich 42 | offen bis zum Live-Test |
-| ProB | ❌ keine Liga gefunden (Suche „Germany/Basketball“ liefert nur BBL, BBL-Pokal, DBBL, ProA) | laut Abdeckungsliste vorhanden (ungeprüft) | **API-Basketball**, falls der Test die Abdeckung bestätigt; sonst Fallback „nur Termine“ |
-| Toyota 1. DBBL | ✅ Liga 5787, Saison 2026-2027 vorhanden, Hallen leer (getestet) | laut Abdeckungsliste „DBBL Women“ vorhanden (ungeprüft); Liga-ID vermutlich 41 | offen bis zum Live-Test; Rechtelage beachten (§ 5) |
-| BBL-Pokal (später) | Liga 5786 vorhanden (nicht weiter geprüft) | „German Cup“ gelistet (ungeprüft) | – |
+| easyCredit BBL | **API-Basketball** | 40 | Saison 2026-2027 angelegt (18.09.2026–09.05.2027), Viertelergebnisse, Halle meist gefüllt, Tabelle |
+| ProA | **API-Basketball** | 42 | Saison 2026-2027 angelegt (25.09.2026–01.05.2027), Viertelergebnisse, Tabelle |
+| Toyota 1. DBBL | **API-Basketball** | 41 | Saison 2026-2027 angelegt, Spiele vom 29.11.2026 mit Endstand und Vierteln abgerufen |
+| ProB | **Fallback: nur Termine** | (43) | Bei API-Basketball ist **keine Saison 2026-2027 angelegt** (letzte: 2025-2026). TheSportsDB führt die ProB gar nicht. |
+| BBL-Pokal (später) | API-Basketball | 134 | Saison 2026-2027 angelegt, nicht weiter geprüft |
 
-**Tendenz:** API-Basketball als Hauptquelle, weil es vermutlich als einziger Anbieter alle vier Ligen abdeckt und das größere Tageskontingent hat. TheSportsDB als Zweitquelle bzw. für Logos. Die endgültige Empfehlung folgt erst nach den Abrufen mit echten Keys (§ 6).
+**Ersatzquelle:** TheSportsDB (BBL 4441, ProA 5132, DBBL 5787) für den Fall, dass API-Basketball ausfällt oder eine Liga verliert.
 
-## 2. TheSportsDB
+**Voraussetzung:** API-Basketball **Pro-Tarif**. Der Free-Plan reicht für die App nicht (§ 3).
 
-### Getestete Abrufe (kostenloser Test-Key `123`, API v1)
+**ProB:** Der Fallback gilt, bis API-Basketball die Saison 2026-2027 nachträgt. Nach dem Upgrade auf Pro noch einmal prüfen: `/leagues?id=43` und `/games?league=43&season=2026-2027`. Der Fallback „nur Termine“ (§ 5) braucht einen Spielplan aus offizieller Quelle, das klärt der Auftraggeber.
 
-- `lookupleague.php?id=…` liefert die Liga mit `strCurrentSeason = "2026-2027"`, Website und Geschlecht.
-- `search_all_leagues.php?c=Germany&s=Basketball` liefert 4441 German BBL, 5786 German BBL Pokal, 5787 German DBBL und 5132 German ProA. **Keine ProB.**
-- `eventsseason.php?id=…&s=2026-2027` liefert Spiele mit Ergebnis. Der Test-Key ist auf 15 Spiele begrenzt; für den vollen Spielplan braucht es Premium.
+## 2. Offene Prüfpunkte (brauchen den Pro-Tarif)
 
-Beispielantwort: [`samples/thesportsdb-v1-event-bbl.json`](samples/thesportsdb-v1-event-bbl.json)
-
-### Felder (Event)
-
-`idEvent`, `idLeague`, `strSeason`, `intRound`, `idHomeTeam`/`idAwayTeam`, `strHomeTeam`/`strAwayTeam`, `intHomeScore`/`intAwayScore`, `strTimestamp` (UTC), `dateEvent`, `strTimeLocal`, `strVenue`, `strStatus` (gesehen: `FT`, `AOT` = nach Verlängerung), `strPostponed`, Team-Badges.
-
-**Keine Viertelergebnisse** im v1-Event. Ob v2 sie liefert, muss der Premium-Test zeigen.
-
-### Beobachtete Datenqualität
-
-- **Anwurfzeit nur aus `strTimestamp` (UTC) nehmen.** Bei der ProA steht in `strTimeLocal` bei allen Spielen „19:05:00“, unabhängig vom echten Anwurf (z. B. 18:00 UTC und 16:30 UTC). Der Wert ist offensichtlich falsch. Bei BBL und DBBL stimmt `strTimeLocal` (UTC + 2 h im September/Oktober).
-- `strVenue` ist bei der BBL gefüllt, bei ProA und DBBL leer. Das passt zum Plan: Hallen kommen ohnehin aus `clubs.json`.
-- Die Liga-Datensätze enthalten Felder `idAPIfootball` mit den Werten 40 (BBL), 41 (DBBL) und 42 (ProA). Das sind **vermutlich** die Liga-IDs bei api-sports. Der Abgleich mit dem Endpunkt `/leagues` von API-Basketball steht noch aus.
-
-### Kosten und Limits (ungeprüft, aus Drittquellen)
-
-- Premium ca. 9 $/Monat (eine Quelle nennt 6 $); enthält API v2 und Livescores.
-- Livescores laut Doku alle 2 Minuten aktualisiert; nicht basketballspezifisch belegt.
-- v2-Authentifizierung per Header `X-API-KEY`.
-- Rate-Limit laut einer Integrationsanleitung 30 Anfragen/Minute (frei) bzw. 100/Minute (Premium).
+1. **Live-Aktualisierung:** Wie schnell ändern sich Spielstand und Viertel während eines laufenden Spiels? Wird `status.timer` (Spieluhr) geliefert? Messen an einem echten Spieltag.
+2. **Vollständigkeit 2026-2027:** Anzahl Spiele pro Liga gegen den offiziellen Spielplan prüfen, Anwurfzeiten stichprobenartig.
+3. **ProB** erneut prüfen (siehe oben).
 
 ## 3. API-Basketball (api-sports.io)
 
-Noch **nicht getestet** (kein Key).
+### Getestet (Free-Key)
 
-- Die Abdeckungsliste nennt für Deutschland BBL, Pro A, Pro B, DBBL Women und German Cup. Achtung: Unter Frankreich gibt es ebenfalls eine „Pro B“, also beim Suchen immer nach dem Land filtern.
-- Basis-URL `https://v1.basketball.api-sports.io`, Header `x-apisports-key` (bei direktem Konto) bzw. RapidAPI-Header.
-- Kosten (ungeprüft): direkt Free mit 100 Anfragen/Tag; Pro mit 7.500 Anfragen/Tag. RapidAPI nennt für API-Basketball Pro 10 $/Monat (7.500/Tag), Ultra 15 $ (75.000/Tag), Mega 20 $ (150.000/Tag). Das Kontingent setzt sich täglich um 00:00 UTC zurück.
-- Rate-Limit pro Minute steht in den Antwort-Headern (`X-RateLimit-Limit`).
+- `/status`: Free-Plan, 100 Abrufe/Tag. Header: `X-Ratelimit-Limit: 10` (Abrufe/Minute), `X-Ratelimit-Requests-Limit: 100` (pro Tag).
+- `/leagues?country=Germany`: 40 BBL, 41 DBBL Women, 42 Pro A, 43 Pro B, 134 German Cup, 135 Super Cup. Beispiel ProB mit fehlender Saison: [`samples/apibasketball-league-prob.json`](samples/apibasketball-league-prob.json)
+- **Grenzen des Free-Plans:** Saisonabfragen nur für 2022 bis 2024 („Free plans do not have access to this season“), Datumsabfragen nur für gestern bis morgen („try from 2026-11-29 to 2026-12-01“).
+- Datenqualität geprüft an Saison **2023-2024**:
 
-### Rechnung Live-Polling
+| Liga | Spiele | mit Viertelergebnissen | Halle gefüllt (Stichprobe) | Teams |
+|---|---|---|---|---|
+| BBL (40) | 336 | 336 | ja | 18 |
+| DBBL (41) | 160 | 159 | nein | 12 |
+| ProA (42) | 333 | 333 | nein | 18 |
+| ProB (43) | 402 | 402 | teils | 28 |
 
-30-Sekunden-Polling bedeutet 120 Abrufe pro Stunde. Ein Spieltag mit Spielen von 15 bis 22 Uhr kostet damit rund 850 Abrufe, wenn ein einzelner Abruf alle laufenden Spiele liefert. Der Free-Tarif (100/Tag) reicht dafür nicht, Pro (7.500/Tag) reicht deutlich. Voraussetzung: ein Endpunkt liefert alle Live-Spiele auf einmal, nicht ein Abruf pro Spiel. Das prüft der Spike.
+- Aktuelle Saison über `/games?date=2026-11-29`: drei DBBL-Spiele (Freiburg–Osnabrück 69:65, Herne–Keltern 53:92, Saarlouis–halfit Lions 76:59) mit Endstand und Vierteln. BBL und ProA spielten an dem Tag nicht (vermutlich Länderspielfenster). Am 30.11. und 01.12. gab es keine deutschen Spiele.
 
-## 4. Fallback „nur Termine“
+Beispielantwort: [`samples/apibasketball-game-bbl.json`](samples/apibasketball-game-bbl.json)
 
-Gilt für jede Liga, die kein Anbieter live liefert (Kandidat: ProB). Die Ligen veröffentlichen Gesamtspielpläne, etwa die BBL als PDF. Diese würden einmal pro Saison manuell in eine Datei übernommen, ohne Scraping (PLAN.md § 7). Live-Stände und Ergebnisse gäbe es dann nicht.
+### Felder (Game)
 
-## 5. Rechtelage DBBL
+`id`, `date` (ISO 8601 mit Offset, mit `timezone=Europe/Berlin` direkt in Berliner Zeit), `timestamp` (Unix), `week` (Spieltag als String), `stage`, `venue` (oft leer), `status.short` (gesehen: `FT`, `AOT`; laut Doku auch `NS`, `Q1`–`Q4`, `OT`, `BT`, `HT`, `POST`, `CANC` – ungeprüft), `status.timer`, `league`, `teams.home/away` (`id`, `name`, `logo`), `scores.home/away` (`quarter_1`–`quarter_4`, `over_time`, `total`).
 
-Mitte November 2026 wurde gemeldet, dass FeedConstruct mehrjährig die exklusiven weltweiten Daten- und Streamingrechte an allen DBBL-Spielen übernimmt. Die Angabe im Plan stimmt also. Folge: Daten zur DBBL bei Drittanbietern können künftig fehlen oder später kommen. Bei TheSportsDB sind die Spiele der Saison 2026/27 bisher vorhanden. Für die private Nutzung ändert das nichts, für eine Vermarktung ist es wichtig (PLAN.md § 8).
+Mapping auf `GameStatus` und `PeriodScore` ist damit direkt möglich. Teamnamen sind kurz („Ulm“, „Chemnitz“, „Freiburg W“), der Abgleich läuft über die Team-ID in `clubs.json` (`providerIds.apiBasketball`).
+
+### Kosten und Live-Polling (ungeprüft)
+
+- Direkt bei api-sports: Free 100 Abrufe/Tag; Pro 7.500 Abrufe/Tag (Preis laut Drittquellen 10–15 $/Monat). Tageskontingent setzt sich um 00:00 UTC zurück.
+- 30-Sekunden-Polling = 120 Abrufe pro Stunde. Ein Spieltag von 15 bis 22 Uhr kostet damit rund 850 Abrufe, wenn **ein** Abruf (`/games?date=…`) alle laufenden Spiele liefert. Das ist im Pro-Tarif gut machbar, im Free-Plan nicht.
+- Das Minutenlimit (10/Minute im Free-Plan) muss der Live-Poller respektieren.
+
+## 4. TheSportsDB
+
+### Getestet (Test-Key `123`, API v1)
+
+- `search_all_leagues.php?c=Germany&s=Basketball`: 4441 German BBL, 5786 German BBL Pokal, 5787 German DBBL, 5132 German ProA. **Keine ProB.**
+- `eventsseason.php?id=…&s=2026-2027`: Spiele der Saison 2026-2027 vorhanden; der Test-Key liefert nur 15 Spiele.
+- **Anwurfzeit nur aus `strTimestamp` (UTC) nehmen.** Bei der ProA steht in `strTimeLocal` bei allen Spielen „19:05:00“, das ist falsch.
+- `strVenue` bei der BBL gefüllt, bei ProA und DBBL leer.
+- Keine Viertelergebnisse im v1-Event.
+- Die Liga-Datensätze verweisen über `idAPIfootball` auf die api-sports-IDs 40/41/42; das ist bestätigt.
+
+Beispielantwort: [`samples/thesportsdb-v1-event-bbl.json`](samples/thesportsdb-v1-event-bbl.json)
+
+### Kosten und Limits (ungeprüft)
+
+Premium ca. 9 $/Monat mit API v2 und Livescores (laut Doku alle 2 Minuten aktualisiert). Rate-Limit laut einer Integrationsanleitung 100 Abrufe/Minute.
+
+## 5. Fallback „nur Termine“ (ProB)
+
+Ohne Live-Daten: Termine kommen einmal pro Saison aus dem offiziellen Spielplan der 2. Basketball Bundesliga in eine Datei im Bundle (z. B. `Resources/schedule-prob.json`), manuell gepflegt, kein Scraping (PLAN.md § 7). Ergebnisse und Live-Stände gibt es für die ProB dann nicht. Das Protokoll `GameDataProvider` bekommt dafür einen `StaticScheduleProvider`, sodass die ProB später ohne Umbau auf einen Live-Provider umgestellt werden kann.
+
+## 6. Rechtelage DBBL
+
+Mitte November 2026 wurde gemeldet, dass FeedConstruct mehrjährig die exklusiven weltweiten Daten- und Streamingrechte an allen DBBL-Spielen hält. Bei API-Basketball kamen DBBL-Ergebnisse vom 29.11.2026 trotzdem an. Ob das so bleibt, ist offen. Für die private Nutzung unkritisch, für eine Vermarktung wichtig (PLAN.md § 8).
 
 Quellen: [NEXT.io](https://next.io/news/b2b-news/feedconstruct-acquires-exclusive-worldwide-rights-for-germanys-dbbl-in-major-new-partnership/), [EEGaming](https://eegaming.org/latest-news/2026/11/11/53608/feedconstruct-takes-exclusive-global-data-and-streaming-rights-for-germany-s-dbbl/)
 
-## 6. Nächste Schritte (brauchen API-Keys)
+## 7. Skript
 
-1. API-Basketball: `/leagues?country=Germany` abrufen, IDs für BBL, ProA, ProB und DBBL festhalten. Damit ist auch die Vermutung 40/41/42 geprüft.
-2. Pro Liga den vollen Spielplan 2026-2027 abrufen und mit dem offiziellen Spielplan stichprobenartig vergleichen (Anzahl Spiele, Anwurfzeiten).
-3. Während eines echten Spieltags messen, wie schnell sich Live-Stände ändern, und prüfen, ob Viertelergebnisse geliefert werden.
-4. TheSportsDB v2 mit Premium-Key: Livescore-Endpunkt für Basketball und vollständiger Spielplan.
-5. Danach diese Datei finalisieren: Provider pro Liga festlegen.
-
-Hilfsskript dafür: [`tools/data-spike.sh`](../tools/data-spike.sh).
+[`tools/data-spike.sh`](../tools/data-spike.sh) wiederholt alle Abrufe. Ausgabe in `tools/spike-output/` (nicht eingecheckt).
 
 ## Quellen
 

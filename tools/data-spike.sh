@@ -3,6 +3,8 @@
 # Usage:
 #   API_BASKETBALL_KEY=... THESPORTSDB_KEY=... ./tools/data-spike.sh
 # Without keys only the free TheSportsDB v1 checks run (test key "123", max 15 events).
+# If the key is stored as a network secret in the cloud environment, pass any placeholder
+# value (e.g. API_BASKETBALL_KEY=proxy): the proxy replaces the header.
 # Output goes to tools/spike-output/ (git-ignored).
 set -euo pipefail
 
@@ -43,9 +45,9 @@ if [[ -n "${API_BASKETBALL_KEY:-}" ]]; then
   H="x-apisports-key: $API_BASKETBALL_KEY"
   fetch apib-status.json "$AB/status" "$H"
   fetch apib-leagues-germany.json "$AB/leagues?country=Germany" "$H"
-  # League IDs below are a guess (40/41/42 from TheSportsDB cross-reference) and must be
-  # replaced with the IDs found in apib-leagues-germany.json, plus the ProB ID.
-  for id in ${APIB_LEAGUE_IDS:-40 41 42}; do
+  # 40 BBL, 41 DBBL Women, 42 Pro A, 43 Pro B (verified 2026-11-30).
+  # The free plan only allows seasons 2022-2024 and dates from yesterday to tomorrow.
+  for id in ${APIB_LEAGUE_IDS:-40 41 42 43}; do
     fetch "apib-games-$id.json" "$AB/games?league=$id&season=$SEASON_APIB" "$H"
     fetch "apib-standings-$id.json" "$AB/standings?league=$id&season=$SEASON_APIB" "$H"
   done
