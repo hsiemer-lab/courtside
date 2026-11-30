@@ -45,7 +45,10 @@ struct CalendarEventEditor: UIViewControllerRepresentable {
 
     func updateUIViewController(_ controller: EKEventEditViewController, context: Context) {}
 
-    final class Coordinator: NSObject, EKEventEditViewDelegate {
+    /// EventKitUI calls the delegate on the main thread; `@preconcurrency` lets the main-actor
+    /// method satisfy the (not annotated) protocol requirement with a runtime check.
+    @MainActor
+    final class Coordinator: NSObject, @preconcurrency EKEventEditViewDelegate {
         let onDone: @MainActor () -> Void
 
         init(onDone: @escaping @MainActor () -> Void) {
@@ -53,9 +56,7 @@ struct CalendarEventEditor: UIViewControllerRepresentable {
         }
 
         func eventEditViewController(_ controller: EKEventEditViewController, didCompleteWith action: EKEventEditViewAction) {
-            MainActor.assumeIsolated {
-                onDone()
-            }
+            onDone()
         }
     }
 }
