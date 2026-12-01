@@ -13,9 +13,10 @@
 
 Geprüft: `swift test`, 108 Tests grün (Radius, Liga, Favoriten, schon gemeldet, Spiel schon begonnen/zu bald, Folgetag, Sammelmitteilung, Website statt Tickets, täglicher Termin).
 
-Nicht geprüft: App-Build auf dem Mac; Abnahme mit simuliertem Standort im Simulator.
+Abnahme (01.12.2026, Simulator mit Demo-Daten und simuliertem Standort): Build ohne Fehler und Warnungen; genau eine Mitteilung mit funktionierendem Ticket-Button; erneute Prüfung am selben Tag ohne zweite Mitteilung; Karte in „Meine Spiele“; Alarm aus beendet die Hintergrund-Überwachung. Bestätigt durch den Auftraggeber.
 
 Offen:
+- Test mit echten Spielen (API-Basketball Pro) und echtem Ortswechsel auf dem iPhone.
 - „Am Wohnort nicht melden“ (`quietOnHomeLocation`) ist im Modell vorhanden, aber noch ohne Oberfläche (bräuchte einen gespeicherten Wohnort).
 
 ## Phase 4 – Live
