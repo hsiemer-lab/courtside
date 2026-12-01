@@ -202,6 +202,18 @@ final class GameRepository {
         save()
     }
 
+    /// Updates a single game (pull to refresh in the game detail).
+    func refreshGame(id: String) async {
+        guard let existing = games[id], !existing.status.isOver || existing.periodScores.isEmpty else { return }
+        let provider = self.provider
+        let error = await run("Spiel \(id)") {
+            let game = try await provider.game(id: id)
+            try store([game])
+        }
+        state = error.map(LoadState.failed) ?? .idle
+        save()
+    }
+
     // MARK: - Live
 
     /// One request for today's games of the given leagues (live polling). Returns false on error.
