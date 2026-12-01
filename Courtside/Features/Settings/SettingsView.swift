@@ -61,17 +61,34 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    NavigationLink {
+                        AreaAlertSettingsView()
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: "location.circle.fill")
+                                .font(.title2)
+                                .foregroundStyle(.orange)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Area-Alarm")
+                                    .font(.headline)
+                                Text("Heute in deiner Nähe: Spiele im Umkreis melden")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Text(context.preferences.areaAlert.isEnabled ? "an" : "aus")
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+
+                Section {
                     Toggle("Spielbeginn meiner Clubs", isOn: $notifyOnTipOff)
                     Toggle("Endergebnis meiner Clubs", isOn: $notifyOnFinal)
                     if let notificationMessage {
                         Text(notificationMessage)
                             .font(.footnote)
                             .foregroundStyle(.orange)
-                    }
-                    NavigationLink {
-                        AreaAlertSettingsView()
-                    } label: {
-                        LabeledContent("Area-Alarm", value: context.preferences.areaAlert.isEnabled ? "an" : "aus")
                     }
                 } header: {
                     Text("Benachrichtigungen")
