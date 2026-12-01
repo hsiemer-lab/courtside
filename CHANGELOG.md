@@ -10,7 +10,7 @@
 
 Geprüft: `swift test`, 117 Tests grün (RSS/Atom, Entities, Teaser-Kürzung, Duplikate, Altersgrenze, Fehler je Feed). Testfeeds sind synthetisch; echte Club-Feeds waren aus der Entwicklungsumgebung nicht erreichbar.
 
-Nicht geprüft: App-Build auf dem Mac, echte Feeds auf dem Gerät.
+Abnahme (01.12.2026, Simulator): Build ohne Fehler und Warnungen; News-Tab, Spieldetail und Clubseite zeigen aktuelle Meldungen der echten Club-Feeds; Artikel öffnen im Original. Area-Alarm (Phase 4b) mit vollständigem Stand erneut getestet. Bestätigt durch den Auftraggeber.
 
 Offen:
 - Liga-Feeds: keine geprüften Feed-Adressen der Ligen vorhanden (nicht erfunden).
