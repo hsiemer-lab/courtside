@@ -57,20 +57,20 @@
 			);
 			sourceTree = "<group>";
 		};
-		C0A000000000000000000042 /* Config */ = {
-			isa = PBXGroup;
-			children = (
-				C0A000000000000000000041 /* Base.xcconfig */,
-			);
-			path = Config;
-			sourceTree = "<group>";
-		};
 		C0A000000000000000000005 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				C0A000000000000000000002 /* Courtside.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		C0A000000000000000000042 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				C0A000000000000000000041 /* Base.xcconfig */,
+			);
+			path = Config;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
