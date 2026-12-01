@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 import CourtsideCore
 
 struct SettingsView: View {
