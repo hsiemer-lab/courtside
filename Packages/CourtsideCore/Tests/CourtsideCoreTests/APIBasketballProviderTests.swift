@@ -48,8 +48,8 @@ struct StubHTTPClient: HTTPClient {
     }
 }
 
-func loadFixture(_ name: String) throws -> Data {
-    let url = try #require(Bundle.module.url(forResource: name, withExtension: "json", subdirectory: "Fixtures"))
+func loadFixture(_ name: String, ext: String = "json") throws -> Data {
+    let url = try #require(Bundle.module.url(forResource: name, withExtension: ext, subdirectory: "Fixtures"))
     return try Data(contentsOf: url)
 }
 

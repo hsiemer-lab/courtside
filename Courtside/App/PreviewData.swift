@@ -58,6 +58,8 @@ enum PreviewData {
         return repository
     }()
 
+    static let news = NewsStore()
+
     static let areaAlert = AreaAlertService(repository: repository, staticData: staticData, context: container.mainContext)
 
     static var sampleGame: Game? {
@@ -71,6 +73,7 @@ extension View {
         self
             .environment(PreviewData.repository)
             .environment(PreviewData.areaAlert)
+            .environment(PreviewData.news)
             .environment(\.appContext, PreviewData.context)
             .modelContainer(PreviewData.container)
     }

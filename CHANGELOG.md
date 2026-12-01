@@ -1,5 +1,20 @@
 # Changelog
 
+## Phase 5 – News/Berichte
+
+- **Feed-Parser** (`FeedParser` in `CourtsideCore`, `XMLParser`): RSS 2.0 und Atom, Titel, Link, Teaser, Bild (Enclosure, `media:content`/`media:thumbnail` oder erstes `<img>`), Datum (RFC 822 und ISO 8601).
+- **Teaser** höchstens 200 Zeichen aus dem Feed, ohne HTML und ohne WordPress-Zusatz „Der Beitrag … erschien zuerst auf …“. **Keine Volltexte**: Artikeltext (`content:encoded`) wird nur für die Bildadresse gelesen und nicht übernommen; gespeichert wird nichts dauerhaft.
+- **Aufbereitung** (`NewsAggregator`): Duplikate per URL entfernt (geteilte Feeds wie MBC/halfit Lions werden zusammengeführt), höchstens 30 Tage alt, neueste zuerst. Feeds werden parallel geladen, höchstens alle 30 Minuten pro Club; Fehler je Feed sichtbar („Nicht geladen“).
+- **News-Tab:** „Meine Clubs“ oder „Meine Ligen“ (alle Clubs der gewählten Ligen), mit Club-Logo, Quelle, relativer Zeit, Titel, Teaser und Bild. Antippen öffnet den Originalartikel in `SFSafariViewController`. Clubs ohne Feed: „News auf der Club-Website“.
+- **Spieldetail und Clubseite:** Abschnitt „News“ mit den Meldungen der beteiligten Clubs (max. 5) bzw. Link zur Club-Website.
+
+Geprüft: `swift test`, 117 Tests grün (RSS/Atom, Entities, Teaser-Kürzung, Duplikate, Altersgrenze, Fehler je Feed). Testfeeds sind synthetisch; echte Club-Feeds waren aus der Entwicklungsumgebung nicht erreichbar.
+
+Nicht geprüft: App-Build auf dem Mac, echte Feeds auf dem Gerät.
+
+Offen:
+- Liga-Feeds: keine geprüften Feed-Adressen der Ligen vorhanden (nicht erfunden).
+
 ## Phase 4b – Area-Alarm „Heute in deiner Nähe“
 
 - **Opt-in** unter Einstellungen → Benachrichtigungen → Area-Alarm. Beim Einschalten erklärt ein Bildschirm, warum der Standort „Immer“ nötig ist; ohne „Immer“ gibt es statt Mitteilungen nur die Karte in „Meine Spiele“.

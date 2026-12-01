@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic test feed in the format WordPress club sites use. Not real news. -->
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+  <title>Beispielclub</title>
+  <link>https://www.beispielclub.example</link>
+  <item>
+    <title>Heimsieg gegen Musterstadt &#8211; 89:77</title>
+    <link>https://www.beispielclub.example/news/heimsieg/?utm_source=rss</link>
+    <pubDate>Sun, 29 Nov 2026 21:15:00 +0000</pubDate>
+    <description><![CDATA[<p>Die Baskets gewinnen vor 3.000 Zuschauern deutlich &amp; bleiben oben dran.</p> <p>Der Beitrag <a href="https://www.beispielclub.example/news/heimsieg/">Heimsieg</a> erschien zuerst auf <a href="https://www.beispielclub.example">Beispielclub</a>.</p>]]></description>
+    <content:encoded><![CDATA[<p><img src="https://www.beispielclub.example/wp-content/uploads/heimsieg.jpg" alt=""/></p><p>Langer Artikeltext, der nicht übernommen werden darf.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>Kaderupdate: Neuer Center kommt</title>
+    <link>https://www.beispielclub.example/news/kader/</link>
+    <pubDate>Fri, 27 Nov 2026 10:00:00 +0100</pubDate>
+    <description>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit [&#8230;]</description>
+    <enclosure url="https://cdn.example/kader.png" type="image/png" length="1000"/>
+  </item>
+  <item>
+    <title>Uralt-Meldung</title>
+    <link>https://www.beispielclub.example/news/alt/</link>
+    <pubDate>Mon, 01 Sep 2026 10:00:00 +0000</pubDate>
+    <description>Zu alt.</description>
+  </item>
+  <item>
+    <title></title>
+    <link>https://www.beispielclub.example/news/ohne-titel/</link>
+    <pubDate>Mon, 30 Nov 2026 10:00:00 +0000</pubDate>
+  </item>
+</channel>
+</rss>

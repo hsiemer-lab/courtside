@@ -8,6 +8,7 @@ struct ClubView: View {
     @Environment(GameRepository.self) private var repository
     @Environment(\.appContext) private var context
     @Environment(\.modelContext) private var modelContext
+    @Environment(NewsStore.self) private var news
     @State private var safariLink: IdentifiedURL?
     @State private var saveError = ""
     @State private var isShowingSaveError = false
@@ -140,6 +141,8 @@ struct ClubView: View {
                 }
             }
 
+            ClubNewsSection(clubs: [club], safariLink: $safariLink)
+
             if let league = context.staticData.league(club.league) {
                 DemoAdBanner(league: league, placement: "Clubseite")
             }
@@ -195,6 +198,9 @@ struct ClubView: View {
         .task(id: club.id) {
             await repository.refresh(leagues: [club.league], includeToday: false)
             await repository.loadRoster(for: club)
+        }
+        .task(id: "news-\(club.id)") {
+            await news.load([club])
         }
     }
 

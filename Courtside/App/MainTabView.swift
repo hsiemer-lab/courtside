@@ -8,6 +8,7 @@ struct MainTabView: View {
     @Environment(\.appContext) private var context
     @Environment(\.scenePhase) private var scenePhase
     @State private var live = LiveUpdater()
+    @State private var news = NewsStore()
 
     var body: some View {
         TabView {
@@ -23,6 +24,7 @@ struct MainTabView: View {
                 .tabItem { Label("Einstellungen", systemImage: "gearshape.fill") }
         }
         .environment(live)
+        .environment(news)
         .onAppear {
             repository.apply(preferences: context.preferences)
             areaAlert.apply(preferences: context.preferences)

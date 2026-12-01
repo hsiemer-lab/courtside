@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Synthetic Atom test feed. Not real news. -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <title>Liga</title>
+  <entry>
+    <title type="html">Spieltag &lt;b&gt;12&lt;/b&gt; im Überblick</title>
+    <link rel="alternate" href="https://liga.example/spieltag-12"/>
+    <link rel="enclosure" href="https://liga.example/file.pdf"/>
+    <published>2026-11-30T08:30:00.000+01:00</published>
+    <updated>2026-11-30T09:00:00Z</updated>
+    <summary>Alle Ergebnisse&#160;und Stimmen.</summary>
+    <media:thumbnail url="https://liga.example/thumb.jpg"/>
+  </entry>
+</feed>

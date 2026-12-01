@@ -6,6 +6,7 @@ struct GameDetailView: View {
 
     @Environment(GameRepository.self) private var repository
     @Environment(\.appContext) private var context
+    @Environment(NewsStore.self) private var news
     @State private var safariLink: IdentifiedURL?
     @State private var calendarItem: CalendarDraftItem?
 
@@ -59,6 +60,11 @@ struct GameDetailView: View {
             if let league = context.staticData.league(game.league) {
                 DemoAdBanner(league: league, placement: "Spieldetail")
             }
+
+            ClubNewsSection(
+                clubs: [game.homeClubId, game.awayClubId].compactMap { context.staticData.club($0) },
+                safariLink: $safariLink
+            )
 
             Section("Teams") {
                 teamLink(clubId: game.homeClubId, name: homeName, role: "Heim")
@@ -126,6 +132,9 @@ struct GameDetailView: View {
             if let game = repository.game(id: gameId) {
                 await repository.loadBoxScore(for: game, force: game.status.isLive)
             }
+        }
+        .task(id: "news-\(game.id)") {
+            await news.load([game.homeClubId, game.awayClubId].compactMap { context.staticData.club($0) })
         }
         // Box score: once for finished games, every minute while the game is live.
         .task(id: BoxScoreKey(id: game.id, isLive: game.status.isLive, isFinished: game.status == .finished)) {
