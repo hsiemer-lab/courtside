@@ -4,7 +4,8 @@ import Testing
 
 struct HoopGameTests {
     /// iPhone-sized field.
-    func makeGame() -> HoopGame { HoopGame(width: 390, height: 700) }
+    /// Exact physics without aim assist.
+    func makeGame() -> HoopGame { HoopGame(width: 390, height: 700, difficulty: .hard) }
 
     /// Simulates until the throw is over and collects the events.
     func play(_ game: inout HoopGame, maxSteps: Int = 600) -> [HoopGame.Event] {
@@ -129,6 +130,85 @@ struct HoopGameTests {
         #expect(!crossedUpwardsAtHoop)
         #expect(events.contains(.rim))
         #expect(game.score == 0)
+    }
+
+    @Test func difficultyLevels() {
+        let easy = HoopGame(width: 390, height: 700, difficulty: .easy)
+        let medium = HoopGame(width: 390, height: 700, difficulty: .medium)
+        let hard = HoopGame(width: 390, height: 700, difficulty: .hard)
+        #expect(easy.hoopHalfWidth > medium.hoopHalfWidth && medium.hoopHalfWidth > hard.hoopHalfWidth)
+        #expect(HoopGame.Difficulty.allCases.map(\.label) == ["Leicht", "Mittel", "Schwer"])
+    }
+
+    /// A sloppy throw: clearly to the side.
+    func sloppyFlick(_ game: HoopGame) -> HoopGame.Vector {
+        var flick = perfectFlick(game)
+        flick.x = 600
+        return flick
+    }
+
+    @Test func easyAssistTurnsSloppyThrowIntoBasket() {
+        var easy = HoopGame(width: 390, height: 700, difficulty: .easy)
+        easy.throwBall(flick: sloppyFlick(easy))
+        _ = play(&easy)
+        #expect(easy.score == 1)
+
+        var hard = HoopGame(width: 390, height: 700, difficulty: .hard)
+        hard.throwBall(flick: sloppyFlick(hard))
+        _ = play(&hard)
+        #expect(hard.score == 0)
+    }
+
+    @Test func idealThrowScoresOnEveryLevel() {
+        for difficulty in HoopGame.Difficulty.allCases {
+            var game = HoopGame(width: 390, height: 700, difficulty: difficulty)
+            let ideal = game.idealThrow
+            game.throwBall(flick: HoopGame.Vector(x: ideal.x / 0.5, y: ideal.y / 0.85))
+            _ = play(&game)
+            #expect(game.score == 1, "\(difficulty)")
+        }
+    }
+
+    @Test func hoopMovementPerLevel() {
+        var easy = HoopGame(width: 390, height: 700, difficulty: .easy)
+        var medium = HoopGame(width: 390, height: 700, difficulty: .medium)
+        for _ in 0..<5 {
+            for game in [0, 1] {
+                if game == 0 {
+                    let ideal = easy.idealThrow
+                    easy.throwBall(flick: HoopGame.Vector(x: ideal.x / 0.5, y: ideal.y / 0.85))
+                    _ = play(&easy)
+                } else {
+                    let ideal = medium.idealThrow
+                    medium.throwBall(flick: HoopGame.Vector(x: ideal.x / 0.5, y: ideal.y / 0.85))
+                    _ = play(&medium)
+                }
+            }
+        }
+        #expect(easy.score == 5 && easy.hoopSpeed == 0)
+        #expect(medium.score == 5 && medium.hoopSpeed > 0 && medium.hoopSpeed <= 140)
+    }
+
+    /// Share of baskets over a grid of imperfect throws: easy > medium > hard.
+    @Test func hitRatesFollowDifficulty() {
+        var hits: [HoopGame.Difficulty: Int] = [:]
+        for heightFactor in [0.85, 0.92, 1.0, 1.1, 1.2, 1.35] {
+            for sideways in [-900.0, -600, -300, 0, 300, 600, 900] {
+                for difficulty in HoopGame.Difficulty.allCases {
+                    var game = HoopGame(width: 390, height: 700, difficulty: difficulty)
+                    var flick = perfectFlick(game)
+                    flick.y *= heightFactor
+                    flick.x = sideways
+                    game.throwBall(flick: flick)
+                    _ = play(&game)
+                    hits[difficulty, default: 0] += game.score
+                }
+            }
+        }
+        // 42 throws: easy ≈ 90 %, medium ≈ 45 %, hard ≈ 25 %.
+        #expect((hits[.easy] ?? 0) >= 34)
+        #expect((hits[.medium] ?? 0) >= 15 && (hits[.medium] ?? 0) < (hits[.easy] ?? 0))
+        #expect((hits[.hard] ?? 0) < (hits[.medium] ?? 0))
     }
 
     @Test func largeTimeStepsAreClamped() {

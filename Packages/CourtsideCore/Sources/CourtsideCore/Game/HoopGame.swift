@@ -18,6 +18,57 @@ public struct HoopGame: Sendable, Equatable {
         }
     }
 
+    public enum Difficulty: String, CaseIterable, Sendable, Identifiable {
+        case easy
+        case medium
+        case hard
+
+        public var id: Self { self }
+
+        public var label: String {
+            switch self {
+            case .easy: "Leicht"
+            case .medium: "Mittel"
+            case .hard: "Schwer"
+            }
+        }
+
+        /// Half width of the rim relative to the ball radius at the hoop.
+        var rimFactor: Double {
+            switch self {
+            case .easy: 2.7
+            case .medium: 2.25
+            case .hard: 1.9
+            }
+        }
+
+        /// How much a throw is pulled towards the ideal arc, sideways and in height (0 = not at all).
+        public var aimAssist: (sideways: Double, height: Double) {
+            switch self {
+            case .easy: (0.85, 0.7)
+            case .medium: (0.8, 0.55)
+            case .hard: (0, 0)
+            }
+        }
+
+        /// The hoop starts moving after this many baskets (nil = never).
+        public var movingHoopFrom: Int? {
+            switch self {
+            case .easy: nil
+            case .medium: 5
+            case .hard: 3
+            }
+        }
+
+        var maxHoopSpeed: Double {
+            switch self {
+            case .easy: 0
+            case .medium: 140
+            case .hard: 240
+            }
+        }
+    }
+
     public enum Event: Sendable, Equatable {
         case scored
         case rim
@@ -26,8 +77,6 @@ public struct HoopGame: Sendable, Equatable {
 
     public static let gravity = 2400.0
     public static let maxThrowSpeed = 2600.0
-    /// The hoop starts moving after this many baskets.
-    public static let movingHoopFrom = 3
     /// Ball size at the hoop relative to its size at the player.
     public static let farScale = 0.55
     /// The ball reaches the hoop plane at this fraction of the time to the top of its arc.
@@ -35,6 +84,7 @@ public struct HoopGame: Sendable, Equatable {
 
     public let width: Double
     public let height: Double
+    public let difficulty: Difficulty
     /// Radius of the ball at the player (depth 0).
     public let ballRadius: Double
     public let hoopHalfWidth: Double
@@ -53,11 +103,12 @@ public struct HoopGame: Sendable, Equatable {
     private var flightTime = 0.0
     private var timeToHoopPlane = 1.0
 
-    public init(width: Double, height: Double) {
+    public init(width: Double, height: Double, difficulty: Difficulty = .medium) {
         self.width = width
         self.height = height
+        self.difficulty = difficulty
         ballRadius = max(26, min(width, height) * 0.1)
-        hoopHalfWidth = ballRadius * Self.farScale * 1.9
+        hoopHalfWidth = ballRadius * Self.farScale * difficulty.rimFactor
         hoopY = height * 0.3
         hoopX = width / 2
         ball = Vector(x: width / 2, y: height * 0.8)
@@ -74,7 +125,17 @@ public struct HoopGame: Sendable, Equatable {
 
     /// Current horizontal hoop speed in points per second.
     public var hoopSpeed: Double {
-        score < Self.movingHoopFrom ? 0 : min(60 + Double(score - Self.movingHoopFrom) * 15, 240)
+        guard let from = difficulty.movingHoopFrom, score >= from else { return 0 }
+        return min(60 + Double(score - from) * 15, difficulty.maxHoopSpeed)
+    }
+
+    /// Velocity whose arc peaks a little above the rim and drops through the centre of the hoop.
+    public var idealThrow: Vector {
+        let rise = restPosition.y - hoopY + ballRadius * 1.2
+        let vy = -(2 * Self.gravity * rise).squareRoot()
+        let drop = restPosition.y - hoopY
+        let timeDown = (-vy + (vy * vy - 2 * Self.gravity * drop).squareRoot()) / Self.gravity
+        return Vector(x: (hoopX - restPosition.x) / timeDown, y: vy)
     }
 
     /// Throws the ball with the flick velocity of the gesture. Returns false if the ball is
@@ -82,8 +143,14 @@ public struct HoopGame: Sendable, Equatable {
     @discardableResult
     public mutating func throwBall(flick: Vector) -> Bool {
         guard !isFlying, flick.y < -300 else { return false }
-        let vy = max(flick.y * 0.85, -Self.maxThrowSpeed)
-        let vx = min(max(flick.x * 0.5, -900), 900)
+        var vy = max(flick.y * 0.85, -Self.maxThrowSpeed)
+        var vx = min(max(flick.x * 0.5, -900), 900)
+        let assist = difficulty.aimAssist
+        if assist.sideways > 0 || assist.height > 0 {
+            let ideal = idealThrow
+            vx += (ideal.x - vx) * assist.sideways
+            vy += (ideal.y - vy) * assist.height
+        }
         velocity = Vector(x: vx, y: vy)
         isFlying = true
         scoredThisThrow = false

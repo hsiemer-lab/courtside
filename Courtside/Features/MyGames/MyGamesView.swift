@@ -86,6 +86,9 @@ struct MyGamesView: View {
                 }
                 gameSection("Live", systemImage: "dot.radiowaves.left.and.right", color: .red, feed.live, showsDate: false)
                 gameSection("Heute", systemImage: "calendar", feed.today, showsDate: false)
+                if let league = adLeague(feed) {
+                    DemoAdBanner(league: league, placement: "Feed")
+                }
                 gameSection("Nächste Spiele", systemImage: "clock", feed.upcoming, showsDate: true)
                 gameSection("Letzte Ergebnisse", systemImage: "flag.checkered", feed.recent, showsDate: true)
                 Section {
@@ -96,6 +99,12 @@ struct MyGamesView: View {
                 await repository.refresh(leagues: context.favoriteLeagues, includeToday: true)
             }
         }
+    }
+
+    /// League of the featured or first favorite game, for the demo ad slot.
+    private func adLeague(_ feed: GameFeed) -> League? {
+        let game = feed.live.first ?? feed.today.first ?? feed.upcoming.first ?? feed.recent.first
+        return game.flatMap { context.staticData.league($0.league) }
     }
 
     @ViewBuilder

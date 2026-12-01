@@ -56,6 +56,10 @@ struct GameDetailView: View {
 
             BoxScoreSections(game: game, homeName: homeName, awayName: awayName)
 
+            if let league = context.staticData.league(game.league) {
+                DemoAdBanner(league: league, placement: "Spieldetail")
+            }
+
             Section("Teams") {
                 teamLink(clubId: game.homeClubId, name: homeName, role: "Heim")
                 teamLink(clubId: game.awayClubId, name: awayName, role: "Gast")

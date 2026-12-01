@@ -9,7 +9,12 @@
 - **Benachrichtigungen** (Einstellungen): „Spielbeginn meiner Clubs“ als zeitgesteuerte lokale Mitteilung zur Anwurfzeit (zuverlässig, max. 50 geplant); „Endergebnis meiner Clubs“ beim Wechsel auf Endstand, im Hintergrund über `BGAppRefreshTask` (Best Effort, im UI erklärt). Keine Mitteilungen für Ergebnisse, die schon beim ersten Laden fertig waren; jedes Spiel höchstens einmal.
 - **Demo-Modus:** Das Demo-Livespiel zählt mit der Zeit hoch (alle 20 s ein Korb, nach 15 min Endstand), Demo-Kader und -Boxscore.
 
-Geprüft: `swift test`, 94 Tests grün (Boxscore und Kader mit echten API-Antworten, Live-Regeln inkl. Backoff, Benachrichtigungsplanung, Demo-Livespiel).
+Nachtrag:
+- **Mini-Spiel mit drei Stufen:** Leicht (großer Korb, starke Wurfhilfe, Korb steht still), Mittel (Wurfhilfe, Korb wandert ab 5 Treffern), Schwer (wie bisher). Bestwert je Stufe. Treffer bei 42 ungenauen Testwürfen: Leicht ~90 %, Mittel ~45 %, Schwer ~25 % (Test `hitRatesFollowDifficulty`).
+- **Clubseite neu sortiert:** Nächste Spiele (3, aufklappbar), Kader, letzte Ergebnisse (5, aufklappbar), Saisonstatistik (Bilanz, Platz, Siegquote, Punkte/Gegenpunkte pro Spiel, Ø Differenz, Form der letzten 5, Heim/Auswärts, Serie – aus den vorhandenen Spielen, ohne zusätzliche Abrufe), danach Halle und Links.
+- **Demo-Werbeflächen** (nur im Demo-Modus): Platzhalter im Stil der jeweiligen Liga im Feed, auf Liga-, Club- und Spielseite, gekennzeichnet als „Anzeige · Demo“. Bewusst ohne erfundene Werbetexte echter Sponsoren.
+
+Geprüft: `swift test`, 101 Tests grün; vorher 94 Tests grün (Boxscore und Kader mit echten API-Antworten, Live-Regeln inkl. Backoff, Benachrichtigungsplanung, Demo-Livespiel).
 
 Nicht geprüft: App-Build auf dem Mac; Abnahme „Score aktualisiert sich ohne Neuladen“ an einem echten Spieltag braucht API-Basketball Pro; Hintergrund-Aktualisierung lässt sich im Simulator nur eingeschränkt testen.
 

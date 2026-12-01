@@ -13,13 +13,23 @@ final class HoopGameModel {
     }
 
     static let roundLength: TimeInterval = 30
-    static let bestScoreKey = "hoopBestScore"
+    static let difficultyKey = "hoopDifficulty"
+
+    static func bestScoreKey(_ difficulty: HoopGame.Difficulty) -> String { "hoopBestScore.\(difficulty.rawValue)" }
+
+    var difficulty: HoopGame.Difficulty = HoopGame.Difficulty(rawValue: UserDefaults.standard.string(forKey: difficultyKey) ?? "") ?? .easy {
+        didSet {
+            UserDefaults.standard.set(difficulty.rawValue, forKey: Self.difficultyKey)
+            bestScore = UserDefaults.standard.integer(forKey: Self.bestScoreKey(difficulty))
+            game = HoopGame(width: game.width, height: game.height, difficulty: difficulty)
+        }
+    }
 
     private(set) var game = HoopGame(width: 390, height: 700)
     private(set) var phase: Phase = .ready
     private(set) var secondsLeft = Int(roundLength)
     private(set) var rimHits = 0
-    private(set) var bestScore = UserDefaults.standard.integer(forKey: bestScoreKey)
+    private(set) var bestScore = 0
     private(set) var isNewBest = false
 
     @ObservationIgnored private var lastTick: Date?
@@ -33,13 +43,18 @@ final class HoopGameModel {
         guard size.width > 0, size.height > 0 else { return }
         guard abs(game.width - size.width) > 1 || abs(game.height - size.height) > 1 else { return }
         let score = game.score
-        game = HoopGame(width: size.width, height: size.height)
+        game = HoopGame(width: size.width, height: size.height, difficulty: difficulty)
         // Keep the score if the size changes mid-round (rotation is locked, but be safe).
         if score > 0 && isPlaying { phase = .finished }
     }
 
+    init() {
+        bestScore = UserDefaults.standard.integer(forKey: Self.bestScoreKey(difficulty))
+        game = HoopGame(width: 390, height: 700, difficulty: difficulty)
+    }
+
     func start() {
-        game = HoopGame(width: game.width, height: game.height)
+        game = HoopGame(width: game.width, height: game.height, difficulty: difficulty)
         phase = .playing(endsAt: Date().addingTimeInterval(Self.roundLength))
         secondsLeft = Int(Self.roundLength)
         isNewBest = false
@@ -64,7 +79,7 @@ final class HoopGameModel {
             if game.score > bestScore {
                 bestScore = game.score
                 isNewBest = true
-                UserDefaults.standard.set(bestScore, forKey: Self.bestScoreKey)
+                UserDefaults.standard.set(bestScore, forKey: Self.bestScoreKey(difficulty))
             }
         }
     }
@@ -223,11 +238,16 @@ struct HoopGameView: View {
                 Text("SHOOTOUT")
                     .font(Theme.scoreboard(38, weight: .black))
                     .foregroundStyle(Theme.scoreOrange)
-                Text("30 Sekunden. Wisch den Ball in hohem Bogen in den Korb – ab dem dritten Treffer bewegt sich der Korb.")
+                Text("30 Sekunden. Wisch den Ball in hohem Bogen in den Korb.")
                     .multilineTextAlignment(.center)
                     .foregroundStyle(.white.opacity(0.85))
+                difficultyPicker
+                Text(difficultyHint)
+                    .font(.footnote)
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(.white.opacity(0.7))
                 if model.bestScore > 0 {
-                    Text("Bestwert: \(model.bestScore)")
+                    Text("Bestwert (\(model.difficulty.label)): \(model.bestScore)")
                         .font(.subheadline.weight(.bold))
                         .foregroundStyle(.white.opacity(0.7))
                 }
@@ -246,9 +266,10 @@ struct HoopGameView: View {
                     .foregroundStyle(.white)
                 Text("Treffer")
                     .foregroundStyle(.white.opacity(0.8))
-                Text("Bestwert: \(model.bestScore)")
+                Text("Bestwert (\(model.difficulty.label)): \(model.bestScore)")
                     .font(.subheadline.weight(.bold))
                     .foregroundStyle(.white.opacity(0.7))
+                difficultyPicker
                 HStack {
                     Button("Schließen") { dismiss() }
                         .buttonStyle(.bordered)
@@ -259,6 +280,21 @@ struct HoopGameView: View {
             }
         case .playing:
             EmptyView()
+        }
+    }
+
+    private var difficultyPicker: some View {
+        Picker("Schwierigkeit", selection: $model.difficulty) {
+            ForEach(HoopGame.Difficulty.allCases) { Text($0.label).tag($0) }
+        }
+        .pickerStyle(.segmented)
+    }
+
+    private var difficultyHint: String {
+        switch model.difficulty {
+        case .easy: "Großer Korb, starke Wurfhilfe, der Korb bleibt stehen."
+        case .medium: "Etwas Wurfhilfe, ab dem 5. Treffer wandert der Korb."
+        case .hard: "Keine Hilfe, ab dem 3. Treffer wandert der Korb immer schneller."
         }
     }
 

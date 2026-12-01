@@ -71,6 +71,10 @@ struct LeagueDetailView: View {
                 .pickerStyle(.segmented)
             }
 
+            if let league = context.staticData.league(leagueId) {
+                DemoAdBanner(league: league, placement: "Ligaseite")
+            }
+
             switch tab {
             case .matchday:
                 matchdaySection

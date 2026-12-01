@@ -11,6 +11,8 @@ struct ClubView: View {
     @State private var safariLink: IdentifiedURL?
     @State private var saveError = ""
     @State private var isShowingSaveError = false
+    @State private var showsAllUpcoming = false
+    @State private var showsAllResults = false
 
     var body: some View {
         Group {
@@ -34,7 +36,8 @@ struct ClubView: View {
     private func content(_ club: Club) -> some View {
         let games = repository.games(of: club.id)
         let upcoming = games.filter { !$0.status.isOver }
-        let results = games.filter { $0.status == .finished }.reversed()
+        let results = Array(games.filter { $0.status == .finished }.reversed())
+        let stats = ClubSeasonStats.compute(clubId: club.id, games: games, standings: repository.standings[club.league] ?? [])
         let isFavorite = context.isFavorite(club.id)
 
         return List {
@@ -68,26 +71,21 @@ struct ClubView: View {
                 }
             }
 
-            if let venue = context.staticData.venue(for: club) {
-                Section("Halle") {
-                    VenueView(venue: venue)
-                    DirectionsButton(venue: venue)
+            Section {
+                if upcoming.isEmpty {
+                    Text(repository.isLoading ? "Wird geladen …" : "Keine anstehenden Spiele.")
+                        .foregroundStyle(.secondary)
                 }
-            }
-
-            if club.website != nil || club.ticketURL != nil {
-                Section("Links") {
-                    if let ticketURL = club.ticketURL {
-                        Button { safariLink = IdentifiedURL(url: ticketURL) } label: {
-                            Label("Tickets", systemImage: "ticket")
-                        }
-                    }
-                    if let website = club.website {
-                        Button { safariLink = IdentifiedURL(url: website) } label: {
-                            Label("Website", systemImage: "safari")
-                        }
+                ForEach(upcoming.prefix(showsAllUpcoming ? upcoming.count : 3)) { game in
+                    NavigationLink(value: Route.game(game.id)) { GameRow(game: game) }
+                }
+                if upcoming.count > 3 {
+                    Button(showsAllUpcoming ? "Weniger anzeigen" : "Alle \(upcoming.count) Spiele anzeigen") {
+                        showsAllUpcoming.toggle()
                     }
                 }
+            } header: {
+                SectionTitle(title: "Nächste Spiele", systemImage: "clock")
             }
 
             if club.league.hasRosters {
@@ -115,20 +113,55 @@ struct ClubView: View {
                 }
             }
 
-            Section("Nächste Spiele") {
-                if upcoming.isEmpty {
-                    Text(repository.isLoading ? "Wird geladen …" : "Keine anstehenden Spiele.")
+            Section {
+                if results.isEmpty {
+                    Text("Noch keine Ergebnisse in dieser Saison.")
                         .foregroundStyle(.secondary)
                 }
-                ForEach(upcoming) { game in
+                ForEach(results.prefix(showsAllResults ? results.count : 5)) { game in
                     NavigationLink(value: Route.game(game.id)) { GameRow(game: game) }
+                }
+                if results.count > 5 {
+                    Button(showsAllResults ? "Weniger anzeigen" : "Alle \(results.count) Ergebnisse anzeigen") {
+                        showsAllResults.toggle()
+                    }
+                }
+            } header: {
+                SectionTitle(title: "Letzte Ergebnisse", systemImage: "flag.checkered")
+            }
+
+            if stats.played > 0 {
+                Section {
+                    SeasonStatsView(stats: stats)
+                } header: {
+                    SectionTitle(title: "Saisonstatistik", systemImage: "chart.bar.fill")
+                } footer: {
+                    Text("Berechnet aus \(stats.played) beendeten Spielen der Saison \(context.staticData.season).")
                 }
             }
 
-            if !results.isEmpty {
-                Section("Ergebnisse") {
-                    ForEach(Array(results)) { game in
-                        NavigationLink(value: Route.game(game.id)) { GameRow(game: game) }
+            if let league = context.staticData.league(club.league) {
+                DemoAdBanner(league: league, placement: "Clubseite")
+            }
+
+            if let venue = context.staticData.venue(for: club) {
+                Section("Halle") {
+                    VenueView(venue: venue)
+                    DirectionsButton(venue: venue)
+                }
+            }
+
+            if club.website != nil || club.ticketURL != nil {
+                Section("Links") {
+                    if let ticketURL = club.ticketURL {
+                        Button { safariLink = IdentifiedURL(url: ticketURL) } label: {
+                            Label("Tickets", systemImage: "ticket")
+                        }
+                    }
+                    if let website = club.website {
+                        Button { safariLink = IdentifiedURL(url: website) } label: {
+                            Label("Website", systemImage: "safari")
+                        }
                     }
                 }
             }
@@ -177,6 +210,71 @@ struct ClubView: View {
             saveError = "Der Favorit konnte nicht gespeichert werden. (\(error.localizedDescription))"
             isShowingSaveError = true
         }
+    }
+}
+
+private struct SeasonStatsView: View {
+    let stats: ClubSeasonStats
+
+    var body: some View {
+        VStack(spacing: 14) {
+            HStack(spacing: 0) {
+                tile("\(stats.wins):\(stats.losses)", "Bilanz")
+                tile(stats.position.map { "\($0)." } ?? "–", "Platz")
+                tile(stats.winPercentage.map { "\($0) %" } ?? "–", "Siegquote")
+            }
+            HStack(spacing: 0) {
+                tile(format(stats.pointsPerGame), "Punkte/Spiel")
+                tile(format(stats.pointsAgainstPerGame), "Gegner/Spiel")
+                tile(stats.averageMargin.map { String(format: "%+.1f", $0) } ?? "–", "Ø Differenz")
+            }
+            HStack(alignment: .center) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Form (letzte 5)")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    HStack(spacing: 4) {
+                        ForEach(Array(stats.form.enumerated()), id: \.offset) { _, result in
+                            Text(result == .win ? "S" : "N")
+                                .font(.caption.weight(.heavy))
+                                .foregroundStyle(.white)
+                                .frame(width: 24, height: 24)
+                                .background(RoundedRectangle(cornerRadius: 6).fill(result == .win ? Color.green : Color.red))
+                        }
+                    }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Form: " + stats.form.map { $0 == .win ? "Sieg" : "Niederlage" }.joined(separator: ", "))
+                }
+                Spacer()
+                VStack(alignment: .trailing, spacing: 4) {
+                    Text("Heim \(stats.homeWins):\(stats.homeLosses) · Auswärts \(stats.awayWins):\(stats.awayLosses)")
+                        .font(.footnote.monospacedDigit())
+                    if let streak = stats.streakText {
+                        Text(streak)
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(stats.streak > 0 ? .green : .red)
+                    }
+                }
+            }
+        }
+        .padding(.vertical, 6)
+    }
+
+    private func format(_ value: Double?) -> String {
+        value.map { String(format: "%.1f", $0) } ?? "–"
+    }
+
+    private func tile(_ value: String, _ label: String) -> some View {
+        VStack(spacing: 2) {
+            Text(value)
+                .font(Theme.scoreboard(24, weight: .heavy))
+                .monospacedDigit()
+            Text(label)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
     }
 }
 
