@@ -234,6 +234,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Courtside/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Courtside;
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Für den Area-Alarm prüft Courtside bei einem Ortswechsel im Hintergrund, ob heute ein Spiel in deiner Nähe stattfindet.";
 				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "Courtside trägt Spiele, die du auswählst, in deinen Kalender ein.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Courtside nutzt deinen Standort, um dir Basketballspiele in deiner Nähe zu zeigen.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -265,6 +266,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Courtside/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Courtside;
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Für den Area-Alarm prüft Courtside bei einem Ortswechsel im Hintergrund, ob heute ein Spiel in deiner Nähe stattfindet.";
 				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "Courtside trägt Spiele, die du auswählst, in deinen Kalender ein.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Courtside nutzt deinen Standort, um dir Basketballspiele in deiner Nähe zu zeigen.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;

@@ -46,7 +46,7 @@ enum PreviewData {
     static let container: ModelContainer = {
         let configuration = ModelConfiguration(isStoredInMemoryOnly: true)
         return try! ModelContainer(
-            for: StoredPreferences.self, CachedGame.self, CachedStandings.self, FetchRecord.self,
+            for: StoredPreferences.self, CachedGame.self, CachedStandings.self, FetchRecord.self, AreaAlertReport.self,
             configurations: configuration
         )
     }()
@@ -58,6 +58,8 @@ enum PreviewData {
         return repository
     }()
 
+    static let areaAlert = AreaAlertService(repository: repository, staticData: staticData, context: container.mainContext)
+
     static var sampleGame: Game? {
         repository.games.values.first { $0.status.isLive } ?? repository.games.values.first
     }
@@ -68,6 +70,7 @@ extension View {
     func previewEnvironment() -> some View {
         self
             .environment(PreviewData.repository)
+            .environment(PreviewData.areaAlert)
             .environment(\.appContext, PreviewData.context)
             .modelContainer(PreviewData.container)
     }

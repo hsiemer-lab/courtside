@@ -63,6 +63,7 @@ struct MyGamesView: View {
                         .listRowBackground(ArenaBackground())
                     }
                 }
+                AreaAlertCard()
                 if let message = repository.errorMessage {
                     Section {
                         LoadErrorBanner(message: message) { [repository, leagues = context.favoriteLeagues] in

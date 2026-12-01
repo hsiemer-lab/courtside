@@ -1,5 +1,23 @@
 # Changelog
 
+## Phase 4b – Area-Alarm „Heute in deiner Nähe“
+
+- **Opt-in** unter Einstellungen → Benachrichtigungen → Area-Alarm. Beim Einschalten erklärt ein Bildschirm, warum der Standort „Immer“ nötig ist; ohne „Immer“ gibt es statt Mitteilungen nur die Karte in „Meine Spiele“.
+- **Auswahl:** Ligen (Standard ProA und ProB), „Favoriten immer melden“, Umkreis 25/50/75/100 km, Uhrzeit für den täglichen Hinweis.
+- **Auslöser:** täglicher Check per Hintergrund-Aktualisierung ab der gewählten Uhrzeit (mit dem letzten bekannten Standort) und Ortswechsel über `startMonitoringSignificantLocationChanges` (stromsparend, weckt die App). Die Hintergrund-Anfrage wird mit der für Endergebnisse zusammengeführt (`BackgroundScheduler`, frühester Termin gewinnt).
+- **Regeln** (`AreaAlertPlanner` in `CourtsideCore`): Spiele von heute, Anwurf frühestens in 60 min, Halle im Umkreis, Liga gewählt oder Favorit. Jedes Spiel höchstens einmal pro Tag (gemeldete Spiele in SwiftData, `AreaAlertReport`, eine Woche aufbewahrt). Mehrere Treffer in einer Mitteilung („3 Spiele heute in deiner Nähe“).
+- **Mitteilung** „Heute in deiner Nähe 🏀“ mit „ProA: Heim – Gast, 19:30 Uhr, Halle, 23 km“ und den Buttons **Tickets** (öffnet den Ticket-Shop; ohne Shop **Club-Website**), **Route** (Apple Karten) und **Details** (öffnet das Spiel in der App). Antippen öffnet ebenfalls das Spiel.
+- **Karte „Heute in deiner Nähe“** oben in „Meine Spiele“, solange heute ein Spiel im Umkreis ansteht, mit Ticket-Button.
+- **Alarm aus** → keine Standortüberwachung im Hintergrund (Status „Hintergrund-Überwachung: aus“ im Area-Alarm-Bildschirm).
+- Zum Testen: „Jetzt prüfen“ und (Debug) „Heutige Meldungen zurücksetzen“.
+
+Geprüft: `swift test`, 108 Tests grün (Radius, Liga, Favoriten, schon gemeldet, Spiel schon begonnen/zu bald, Folgetag, Sammelmitteilung, Website statt Tickets, täglicher Termin).
+
+Nicht geprüft: App-Build auf dem Mac; Abnahme mit simuliertem Standort im Simulator.
+
+Offen:
+- „Am Wohnort nicht melden“ (`quietOnHomeLocation`) ist im Modell vorhanden, aber noch ohne Oberfläche (bräuchte einen gespeicherten Wohnort).
+
 ## Phase 4 – Live
 
 - **Live-Abfrage** (`LiveUpdater`, Regeln in `LivePollingPolicy`): nur im Vordergrund und nur, wenn ein Spiel läuft oder in ≤ 15 min beginnt (auch wenn der Anbieter den Status verspätet setzt, bis 4 h nach Anwurf). Eine Anfrage für alle Spiele des Tages, alle 30 s; bei Fehlern 60/120/240/300 s. Ohne aktives Spiel keine Anfrage. Status, nächste Abfrage und Anzahl in Einstellungen → Live; jede Abfrage im Abrufprotokoll.

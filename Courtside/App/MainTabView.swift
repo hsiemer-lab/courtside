@@ -3,6 +3,8 @@ import CourtsideCore
 
 struct MainTabView: View {
     @Environment(GameRepository.self) private var repository
+    @Environment(AreaAlertService.self) private var areaAlert
+    @State private var router = DeepLinkRouter.shared
     @Environment(\.appContext) private var context
     @Environment(\.scenePhase) private var scenePhase
     @State private var live = LiveUpdater()
@@ -21,9 +23,24 @@ struct MainTabView: View {
                 .tabItem { Label("Einstellungen", systemImage: "gearshape.fill") }
         }
         .environment(live)
-        .onAppear { repository.apply(preferences: context.preferences) }
+        .onAppear {
+            repository.apply(preferences: context.preferences)
+            areaAlert.apply(preferences: context.preferences)
+        }
         .onChange(of: context.preferences) { _, preferences in
             repository.apply(preferences: preferences)
+            areaAlert.apply(preferences: preferences)
+        }
+        .sheet(item: $router.pendingGame) { link in
+            NavigationStack {
+                GameDetailView(gameId: link.id)
+                    .appRoutes()
+                    .toolbar {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button("Fertig") { router.pendingGame = nil }
+                        }
+                    }
+            }
         }
         // Live polling only while the app is in the foreground.
         .task(id: scenePhase == .active) {
@@ -32,7 +49,12 @@ struct MainTabView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .background {
-                repository.scheduleBackgroundRefresh()
+                BackgroundScheduler.schedule(
+                    [repository.nextBackgroundRefreshDate(), areaAlert.nextBackgroundCheckDate()],
+                    repository: repository
+                )
+            } else if phase == .active {
+                areaAlert.refreshLocationInForeground()
             }
         }
     }

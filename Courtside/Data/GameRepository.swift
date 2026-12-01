@@ -1,7 +1,6 @@
 import Foundation
 import Observation
 import SwiftData
-import BackgroundTasks
 import CourtsideCore
 
 struct FetchLogEntry: Identifiable, Sendable {
@@ -311,36 +310,23 @@ final class GameRepository {
         guard let preferences else { return }
         let leagues = Set(staticData.clubs.filter { preferences.favoriteClubIds.contains($0.id) }.map(\.league))
         await refresh(leagues: leagues, includeToday: true)
-        scheduleBackgroundRefresh()
     }
 
-    /// Asks iOS for the next background refresh: about 2 h after the next favorite tip-off,
-    /// or in 30 minutes while a favorite game is running.
-    func scheduleBackgroundRefresh() {
-        guard let preferences, preferences.notifyOnFinal, !isDemo else { return }
+    /// When the next background refresh is wanted for final results: about 2 h after the
+    /// next favorite tip-off, or in 30 minutes while a favorite game is running. Nil if final
+    /// notifications are off.
+    func nextBackgroundRefreshDate() -> Date? {
+        guard let preferences, preferences.notifyOnFinal, !isDemo else { return nil }
         let now = Date()
         let favoriteGames = games.values.filter { $0.involvesAny(of: preferences.favoriteClubIds) && !$0.status.isOver }
         let running = favoriteGames.contains { $0.status.isLive || ($0.tipOff < now && now.timeIntervalSince($0.tipOff) < 4 * 3600) }
-        let nextEnd = favoriteGames.map { $0.tipOff.addingTimeInterval(2 * 3600) }.filter { $0 > now }.min()
-        let request = BGAppRefreshTaskRequest(identifier: Self.backgroundTaskIdentifier)
-        request.earliestBeginDate = running ? now.addingTimeInterval(30 * 60) : (nextEnd ?? now.addingTimeInterval(6 * 3600))
-        do {
-            try BGTaskScheduler.shared.submit(request)
-        } catch {
-            appendLog("Hintergrund-Aktualisierung planen", error: error.localizedDescription)
-        }
+        if running { return now.addingTimeInterval(30 * 60) }
+        return favoriteGames.map { $0.tipOff.addingTimeInterval(2 * 3600) }.filter { $0 > now }.min()
+            ?? now.addingTimeInterval(6 * 3600)
     }
 
-    /// Updates a single game (pull to refresh in the game detail).
-    func refreshGame(id: String) async {
-        guard let existing = games[id], !existing.status.isOver || existing.periodScores.isEmpty else { return }
-        let provider = self.provider
-        let error = await run("Spiel \(id)") {
-            let game = try await provider.game(id: id)
-            try store([game])
-        }
-        state = error.map(LoadState.failed) ?? .idle
-        save()
+    func logBackgroundError(_ message: String) {
+        appendLog("Hintergrund-Aktualisierung planen", error: message)
     }
 
     // MARK: - Private

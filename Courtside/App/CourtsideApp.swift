@@ -10,19 +10,26 @@ struct CourtsideApp: App {
     init() {
         Theme.applyNavigationBarAppearance()
         UNUserNotificationCenter.current().delegate = NotificationPresenter.shared
+        NotificationService.registerCategories()
     }
 
     private var repository: GameRepository? {
-        if case .ready(_, _, let repository) = bootstrap { return repository }
+        if case .ready(_, _, let repository, _) = bootstrap { return repository }
+        return nil
+    }
+
+    private var areaAlert: AreaAlertService? {
+        if case .ready(_, _, _, let areaAlert) = bootstrap { return areaAlert }
         return nil
     }
 
     var body: some Scene {
         WindowGroup {
             switch bootstrap {
-            case .ready(let container, let staticData, let repository):
+            case .ready(let container, let staticData, let repository, let areaAlert):
                 RootView(staticData: staticData)
                     .environment(repository)
+                    .environment(areaAlert)
                     .modelContainer(container)
             case .failed(let message):
                 ContentUnavailableView(
@@ -32,16 +39,30 @@ struct CourtsideApp: App {
                 )
             }
         }
-        .backgroundTask(.appRefresh(GameRepository.backgroundTaskIdentifier)) { [repository] in
-            await repository?.backgroundRefresh()
+        .backgroundTask(.appRefresh(GameRepository.backgroundTaskIdentifier)) { [repository, areaAlert] in
+            await Self.runBackgroundTask(repository: repository, areaAlert: areaAlert)
         }
+    }
+}
+
+extension CourtsideApp {
+    /// Background app refresh: final results, daily area check, then the next request.
+    @MainActor
+    static func runBackgroundTask(repository: GameRepository?, areaAlert: AreaAlertService?) async {
+        guard let repository else { return }
+        await repository.backgroundRefresh()
+        await areaAlert?.dailyCheckIfDue()
+        BackgroundScheduler.schedule(
+            [repository.nextBackgroundRefreshDate(), areaAlert?.nextBackgroundCheckDate()],
+            repository: repository
+        )
     }
 }
 
 @MainActor
 enum AppBootstrap {
     enum State {
-        case ready(ModelContainer, StaticData, GameRepository)
+        case ready(ModelContainer, StaticData, GameRepository, AreaAlertService)
         case failed(String)
     }
 
@@ -59,7 +80,7 @@ enum AppBootstrap {
         let container: ModelContainer
         do {
             container = try ModelContainer(
-                for: StoredPreferences.self, CachedGame.self, CachedStandings.self, FetchRecord.self
+                for: StoredPreferences.self, CachedGame.self, CachedStandings.self, FetchRecord.self, AreaAlertReport.self
             )
         } catch {
             return .failed("Der lokale Speicher konnte nicht geöffnet werden. (\(error.localizedDescription))")
@@ -72,6 +93,8 @@ enum AppBootstrap {
         #endif
         let repository = GameRepository(context: container.mainContext, staticData: staticData, demo: demo)
         repository.loadCache()
-        return .ready(container, staticData, repository)
+        // Created at launch so that iOS can deliver significant location changes after a relaunch.
+        let areaAlert = AreaAlertService(repository: repository, staticData: staticData, context: container.mainContext)
+        return .ready(container, staticData, repository, areaAlert)
     }
 }

@@ -68,6 +68,11 @@ struct SettingsView: View {
                             .font(.footnote)
                             .foregroundStyle(.orange)
                     }
+                    NavigationLink {
+                        AreaAlertSettingsView()
+                    } label: {
+                        LabeledContent("Area-Alarm", value: context.preferences.areaAlert.isEnabled ? "an" : "aus")
+                    }
                 } header: {
                     Text("Benachrichtigungen")
                 } footer: {
