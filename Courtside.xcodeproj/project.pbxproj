@@ -8,20 +8,56 @@
 
 /* Begin PBXBuildFile section */
 		C0A000000000000000000010 /* CourtsideCore in Frameworks */ = {isa = PBXBuildFile; productRef = C0A000000000000000000011 /* CourtsideCore */; };
+		C0A000000000000000000050 /* CourtsideCore in Frameworks */ = {isa = PBXBuildFile; productRef = C0A00000000000000000005F /* CourtsideCore */; };
+		C0A000000000000000000051 /* CourtsideWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C0A000000000000000000054 /* CourtsideWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C0A000000000000000000052 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C0A000000000000000000009 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C0A00000000000000000005A;
+			remoteInfo = CourtsideWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C0A000000000000000000053 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C0A000000000000000000051 /* CourtsideWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		C0A000000000000000000002 /* Courtside.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Courtside.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C0A000000000000000000041 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		C0A000000000000000000054 /* CourtsideWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CourtsideWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
 		C0A000000000000000000040 /* Exceptions for "Courtside" folder in "Courtside" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				Courtside.entitlements,
 				Info.plist,
 			);
 			target = C0A000000000000000000006 /* Courtside */;
+		};
+		C0A000000000000000000055 /* Exceptions for "CourtsideWidget" folder in "CourtsideWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				CourtsideWidget.entitlements,
+				Info.plist,
+			);
+			target = C0A00000000000000000005A /* CourtsideWidgetExtension */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -32,6 +68,14 @@
 				C0A000000000000000000040 /* Exceptions for "Courtside" folder in "Courtside" target */,
 			);
 			path = Courtside;
+			sourceTree = "<group>";
+		};
+		C0A000000000000000000056 /* CourtsideWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				C0A000000000000000000055 /* Exceptions for "CourtsideWidget" folder in "CourtsideWidgetExtension" target */,
+			);
+			path = CourtsideWidget;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -45,6 +89,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C0A000000000000000000057 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C0A000000000000000000050 /* CourtsideCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -53,6 +105,7 @@
 			children = (
 				C0A000000000000000000042 /* Config */,
 				C0A000000000000000000003 /* Courtside */,
+				C0A000000000000000000056 /* CourtsideWidget */,
 				C0A000000000000000000005 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -61,6 +114,7 @@
 			isa = PBXGroup;
 			children = (
 				C0A000000000000000000002 /* Courtside.app */,
+				C0A000000000000000000054 /* CourtsideWidgetExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -83,10 +137,12 @@
 				C0A000000000000000000007 /* Sources */,
 				C0A000000000000000000004 /* Frameworks */,
 				C0A000000000000000000008 /* Resources */,
+				C0A000000000000000000053 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				C0A00000000000000000005C /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				C0A000000000000000000003 /* Courtside */,
@@ -99,6 +155,29 @@
 			productReference = C0A000000000000000000002 /* Courtside.app */;
 			productType = "com.apple.product-type.application";
 		};
+		C0A00000000000000000005A /* CourtsideWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C0A00000000000000000005B /* Build configuration list for PBXNativeTarget "CourtsideWidgetExtension" */;
+			buildPhases = (
+				C0A000000000000000000058 /* Sources */,
+				C0A000000000000000000057 /* Frameworks */,
+				C0A000000000000000000059 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				C0A000000000000000000056 /* CourtsideWidget */,
+			);
+			name = CourtsideWidgetExtension;
+			packageProductDependencies = (
+				C0A00000000000000000005F /* CourtsideCore */,
+			);
+			productName = CourtsideWidgetExtension;
+			productReference = C0A000000000000000000054 /* CourtsideWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -110,6 +189,9 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					C0A000000000000000000006 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					C0A00000000000000000005A = {
 						CreatedOnToolsVersion = 16.0;
 					};
 				};
@@ -132,12 +214,20 @@
 			projectRoot = "";
 			targets = (
 				C0A000000000000000000006 /* Courtside */,
+				C0A00000000000000000005A /* CourtsideWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		C0A000000000000000000008 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0A000000000000000000059 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -154,7 +244,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C0A000000000000000000058 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C0A00000000000000000005C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C0A00000000000000000005A /* CourtsideWidgetExtension */;
+			targetProxy = C0A000000000000000000052 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		C0A000000000000000000030 /* Debug */ = {
@@ -228,6 +333,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Courtside/Courtside.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
@@ -237,6 +343,7 @@
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Für den Area-Alarm prüft Courtside bei einem Ortswechsel im Hintergrund, ob heute ein Spiel in deiner Nähe stattfindet.";
 				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "Courtside trägt Spiele, die du auswählst, in deinen Kalender ein.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Courtside nutzt deinen Standort, um dir Basketballspiele in deiner Nähe zu zeigen.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -260,6 +367,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Courtside/Courtside.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
@@ -269,6 +377,7 @@
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Für den Area-Alarm prüft Courtside bei einem Ortswechsel im Hintergrund, ob heute ein Spiel in deiner Nähe stattfindet.";
 				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "Courtside trägt Spiele, die du auswählst, in deinen Kalender ein.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Courtside nutzt deinen Standort, um dir Basketballspiele in deiner Nähe zu zeigen.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -280,6 +389,58 @@
 				MARKETING_VERSION = 0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = de.courtside.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		C0A00000000000000000005D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C0A000000000000000000041 /* Base.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = CourtsideWidget/CourtsideWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = CourtsideWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Courtside;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = de.courtside.app.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		C0A00000000000000000005E /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C0A000000000000000000041 /* Base.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = CourtsideWidget/CourtsideWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = CourtsideWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Courtside;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = de.courtside.app.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -307,6 +468,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		C0A00000000000000000005B /* Build configuration list for PBXNativeTarget "CourtsideWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0A00000000000000000005D /* Debug */,
+				C0A00000000000000000005E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
@@ -318,6 +488,10 @@
 
 /* Begin XCSwiftPackageProductDependency section */
 		C0A000000000000000000011 /* CourtsideCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CourtsideCore;
+		};
+		C0A00000000000000000005F /* CourtsideCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = CourtsideCore;
 		};

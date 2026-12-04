@@ -28,10 +28,21 @@ struct MainTabView: View {
         .onAppear {
             repository.apply(preferences: context.preferences)
             areaAlert.apply(preferences: context.preferences)
+            updateWidgetAndActivities()
         }
         .onChange(of: context.preferences) { _, preferences in
             repository.apply(preferences: preferences)
             areaAlert.apply(preferences: preferences)
+            updateWidgetAndActivities()
+        }
+        // Every successful load (including each live poll) updates widget and Live Activities.
+        .onChange(of: repository.lastSuccess) { _, _ in
+            updateWidgetAndActivities()
+        }
+        .onOpenURL { url in
+            // courtside://game/<id> from the widget
+            guard url.scheme == "courtside", url.host == "game", let id = url.pathComponents.dropFirst().first else { return }
+            router.open(gameId: id)
         }
         .sheet(item: $router.pendingGame) { link in
             NavigationStack {
@@ -59,6 +70,13 @@ struct MainTabView: View {
                 areaAlert.refreshLocationInForeground()
             }
         }
+    }
+}
+
+extension MainTabView {
+    private func updateWidgetAndActivities() {
+        WidgetBridge.update(games: Array(repository.games.values), preferences: context.preferences, data: context.staticData)
+        LiveActivityManager.shared.update(with: repository.games)
     }
 }
 

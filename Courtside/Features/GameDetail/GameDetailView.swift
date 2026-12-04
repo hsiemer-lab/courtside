@@ -9,6 +9,7 @@ struct GameDetailView: View {
     @Environment(NewsStore.self) private var news
     @State private var safariLink: IdentifiedURL?
     @State private var calendarItem: CalendarDraftItem?
+    @State private var liveActivities = LiveActivityManager.shared
 
     var body: some View {
         Group {
@@ -46,7 +47,7 @@ struct GameDetailView: View {
                     leagueName: context.staticData.league(game.league)?.shortName
                 )
                 .listRowInsets(EdgeInsets())
-                .listRowBackground(ArenaBackground())
+                .listRowBackground(ClubTintedBackground(colorHex: homeClub?.primaryColorHex))
             }
 
             if !game.periodScores.isEmpty {
@@ -107,6 +108,26 @@ struct GameDetailView: View {
                 }
                 ShareLink(item: GamePresentation.shareText(game, data: context.staticData)) {
                     Label("Teilen", systemImage: "square.and.arrow.up")
+                }
+                if !game.status.isOver && BerlinTime.isSameDay(game.tipOff, Date()) && liveActivities.areActivitiesEnabled {
+                    if liveActivities.isFollowing(game.id) {
+                        Button(role: .destructive) {
+                            liveActivities.stop(gameId: game.id)
+                        } label: {
+                            Label("Live-Aktivität beenden", systemImage: "stop.circle")
+                        }
+                    } else {
+                        Button {
+                            liveActivities.start(game: game, data: context.staticData)
+                        } label: {
+                            Label("Live verfolgen (Sperrbildschirm)", systemImage: "dot.radiowaves.left.and.right")
+                        }
+                    }
+                }
+                if let error = liveActivities.lastError {
+                    Text(error)
+                        .font(.footnote)
+                        .foregroundStyle(.orange)
                 }
             }
 

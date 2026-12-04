@@ -4,6 +4,17 @@
 <dict>
 	<key>APIBasketballKey</key>
 	<string>$(API_BASKETBALL_KEY)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>de.courtside.app</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>courtside</string>
+			</array>
+		</dict>
+	</array>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>

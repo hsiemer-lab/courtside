@@ -11,9 +11,22 @@ enum Theme {
     static let scoreOrange = Color(red: 1.0, green: 0.54, blue: 0.30)
     static let hardwood = Color(red: 0.85, green: 0.63, blue: 0.40)
 
-    /// Condensed heavy type like a scoreboard.
+    /// Condensed heavy type like a scoreboard. Scales with the user's text size (Dynamic Type).
     static func scoreboard(_ size: CGFloat, weight: Font.Weight = .heavy) -> Font {
-        .system(size: size, weight: weight).width(.condensed)
+        let scaled = UIFontMetrics(forTextStyle: .body).scaledValue(for: size)
+        return Font(UIFont.systemFont(ofSize: scaled, weight: uiWeight(weight), width: .condensed))
+    }
+
+    private static func uiWeight(_ weight: Font.Weight) -> UIFont.Weight {
+        switch weight {
+        case .black: .black
+        case .heavy: .heavy
+        case .bold: .bold
+        case .semibold: .semibold
+        case .medium: .medium
+        case .light: .light
+        default: .regular
+        }
     }
 
     /// Navigation bar titles in the same condensed style.
@@ -26,6 +39,32 @@ enum Theme {
         appearance.titleTextAttributes = [
             .font: UIFont.systemFont(ofSize: 18, weight: .bold, width: .condensed)
         ]
+    }
+}
+
+extension Color {
+    /// "#RRGGBB" → Color; nil for anything else.
+    init?(hex: String?) {
+        guard let hex, hex.count == 7, hex.first == "#", let value = UInt32(hex.dropFirst(), radix: 16) else { return nil }
+        self.init(
+            red: Double((value >> 16) & 0xFF) / 255,
+            green: Double((value >> 8) & 0xFF) / 255,
+            blue: Double(value & 0xFF) / 255
+        )
+    }
+}
+
+/// Arena surface tinted with a club colour from the top.
+struct ClubTintedBackground: View {
+    let colorHex: String?
+
+    var body: some View {
+        ZStack {
+            ArenaBackground()
+            if let color = Color(hex: colorHex) {
+                LinearGradient(colors: [color.opacity(0.6), color.opacity(0.15), .clear], startPoint: .top, endPoint: .bottom)
+            }
+        }
     }
 }
 

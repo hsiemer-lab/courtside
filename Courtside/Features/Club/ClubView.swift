@@ -60,7 +60,7 @@ struct ClubView: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 24)
                 .listRowInsets(EdgeInsets())
-                .listRowBackground(ArenaBackground())
+                .listRowBackground(ClubTintedBackground(colorHex: club.primaryColorHex))
                 .accessibilityElement(children: .combine)
             }
 

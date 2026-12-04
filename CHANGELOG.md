@@ -1,5 +1,17 @@
 # Changelog
 
+## Phase 6 – Komfort
+
+- **Widget** (neues Ziel `CourtsideWidgetExtension`, App Group `group.de.courtside.app`): klein (laufendes bzw. nächstes Spiel mit Logos, Live-Stand), mittel (die nächsten drei Spiele), Sperrbildschirm rechteckig und als Zeile. Die App schreibt nach jedem Laden einen kleinen Schnappschuss und die Logos in die App Group (`WidgetBridge`); das Widget geht nicht ins Netz. Aktualisierung zum nächsten Anwurf bzw. alle 30 Minuten. Antippen öffnet das Spiel (`courtside://game/<id>`).
+- **Live Activity** für ein Spiel: im Spieldetail „Live verfolgen (Sperrbildschirm)“. Sperrbildschirm und Dynamic Island mit Logos, Spielstand und Status. Wird bei jeder Aktualisierung der App lokal nachgeführt; ohne eigenen Server nicht im Hintergrund. Endet 15 Minuten nach Spielende.
+- **Vereinsfarben:** aus den offiziellen Logos abgeleitet (`tools/derive_club_colors.py`, 45 von 46 Clubs; Hamburg Towers ohne, da Logo schwarz-weiß). Als Akzent im Club-Kopf, in der Anzeigetafel des Spieldetails, im Widget.
+- **Dynamic Type:** die Anzeigetafel-Schrift wächst jetzt mit der Systemschriftgröße mit.
+- Modelle für Widget und Live Activity in `CourtsideCore` (`WidgetSnapshot`, `WidgetGame`, `GameActivityAttributes`) mit Tests.
+
+Geprüft: `swift test`, 122 Tests grün.
+
+Nicht geprüft: Build des neuen Widget-Ziels und der App Group auf dem Mac; Widget und Live Activity im Simulator; Accessibility-Audit in Xcode.
+
 ## Phase 5 – News/Berichte
 
 - **Feed-Parser** (`FeedParser` in `CourtsideCore`, `XMLParser`): RSS 2.0 und Atom, Titel, Link, Teaser, Bild (Enclosure, `media:content`/`media:thumbnail` oder erstes `<img>`), Datum (RFC 822 und ISO 8601).
